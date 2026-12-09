@@ -1,6 +1,22 @@
 [
   {
-    "title": "Depois da sirene: o sistema trágico coercitivo em Uma Noite de Crime: Anarquia",
+    "title": "Um povo sem fissuras: ideologia em O Triunfo da Vontade, de Leni Riefenstahl",
+    "slug": "um-povo-sem-fissuras-o-triunfo-da-vontade",
+    "date": "2026-12-09",
+    "excerpt": "Em O Triunfo da Vontade, a propaganda está à vista de todos. Uma leitura do filme de Leni Riefenstahl pela ideologia, em Marx, Chauí e Eagleton, atrás daquilo que ele dá como natural: um povo sem classes, uma hierarquia sem história e um líder que fala por todos.",
+    "coverImage": "../assets/images/optimized/um-povo-sem-fissuras-capa.jpg",
+    "coverAlt": "Cartaz original de O Triunfo da Vontade, de 1935: um homem da SA de uniforme pardo segura a bandeira nazista, com a águia e um castelo ao fundo, sobre o título Triumph des Willens em letras góticas.",
+    "coverPosition": "center",
+    "videoUrl": "",
+    "tags": [
+      "cinema",
+      "análise fílmica",
+      "ensaio"
+    ],
+    "draft": false
+  },
+  {
+    "title": "Purgo, logo obedeço: o sistema trágico coercitivo em Uma Noite de Crime: Anarquia",
     "slug": "depois-da-sirene-uma-noite-de-crime-anarquia",
     "date": "2026-12-07",
     "excerpt": "Em Uma Noite de Crime: Anarquia, James DeMonaco denuncia a desigualdade americana, mas conduz o espectador à mesma catarse que parece criticar. Uma leitura do filme pelo sistema trágico coercitivo de Augusto Boal.",

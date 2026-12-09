@@ -93,6 +93,16 @@ test("renders figures with picture, caption and absolute URLs in the feed", (t) 
   assert.ok(feed.includes('src="https://jvdiasfilms.com.br/assets/images/optimized/frame.png"'));
 });
 
+test("accepts quotes inside a figure caption", (t) => {
+  const f = fixture(t);
+  f.write("assets/images/optimized/frame.png", png(640, 360));
+  f.write("ensaios/posts/first.md", '![Letreiro luminoso](../assets/images/optimized/frame.png "Figura 6. \"Heil Hitler\" em lâmpadas")');
+  f.build();
+  const html = f.read("ensaios/first.html");
+  assert.match(html, /<img src="\.\.\/assets\/images\/optimized\/frame\.png" alt="Letreiro luminoso"/);
+  assert.match(html, /<figcaption>Figura 6\. (&quot;|")Heil Hitler(&quot;|") em lâmpadas<\/figcaption>/);
+});
+
 test("versions the stylesheet by content in generated pages, ignoring CRLF", (t) => {
   const f = fixture(t);
   f.write("css/styles.css", "body {\n  color: red;\n}\n");
