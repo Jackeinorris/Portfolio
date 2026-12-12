@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teleprompter JVDias — teleprompter gratuito para Windows</title>
-  <meta name="description" content="Teleprompter JVDias é um app gratuito para Windows: leia roteiros com rolagem suave, ajuste de fonte, modo espelhado e controle remoto pelo celular na mesma rede Wi-Fi.">
+  <!-- O Edge consulta a transição antes de terminar de carregar o CSS externo. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <title>Teleprompter JVDias | Aplicativo gratuito para Windows</title>
+  <meta name="description" content="Leia o roteiro no Windows e controle a rolagem pelo celular. Teste a leitura e o modo espelhado no navegador ou baixe o aplicativo gratuito de J. V. Dias.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://jvdiasfilms.com.br/teleprompter/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jvdiasfilms.com.br/teleprompter/">
-  <meta property="og:title" content="Teleprompter JVDias — teleprompter gratuito para Windows">
-  <meta property="og:description" content="Teleprompter JVDias é um app gratuito para Windows: leia roteiros com rolagem suave, ajuste de fonte, modo espelhado e controle remoto pelo celular na mesma rede Wi-Fi.">
+  <meta property="og:title" content="Teleprompter JVDias | Aplicativo gratuito para Windows">
+  <meta property="og:description" content="Leia o roteiro no Windows e controle a rolagem pelo celular. Teste a leitura e o modo espelhado no navegador ou baixe o aplicativo gratuito de J. V. Dias.">
   <meta property="og:image" content="https://jvdiasfilms.com.br/assets/images/optimized/og-jvdias.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -79,13 +85,15 @@
 
   <link rel="icon" type="image/png" href="/assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=4ab7591f0b">
+  <link rel="stylesheet" href="/css/teleprompter.css?v=20261212-1">
+  <script defer src="/js/teleprompter.js?v=20261212-1"></script>
 </head>
 <body>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--portfolio">
     <nav class="nav">
       <a href="/" class="logo visible">J. V. Dias</a>
       <ul class="nav-links">
@@ -98,82 +106,140 @@
     </nav>
   </header>
 
-  <main class="teleprompter-page" id="conteudo">
+  <main class="project-page prompter-page" id="conteudo">
+    <a class="back-link" href="/#product">← Portfólio</a>
 
-    <section class="teleprompter-masthead" aria-labelledby="teleprompter-title">
-      <p class="teleprompter-kicker">App Windows</p>
-      <h1 id="teleprompter-title" class="teleprompter-title">Teleprompter JVDias</h1>
-      <p class="teleprompter-subtitle">Um teleprompter gratuito para Windows, feito para ler roteiros em gravações, aulas, vídeos e apresentações com mais conforto.</p>
-      <p class="teleprompter-intro">Cole ou abra seu roteiro, ajuste fonte e velocidade, entre em tela cheia e leia com rolagem suave. Se quiser, controle tudo pelo celular usando a mesma rede Wi-Fi.</p>
-      <a class="teleprompter-availability" href="https://apps.microsoft.com/detail/9PMJD1Q6Z6L0" target="_blank" rel="noopener noreferrer">Baixar na Microsoft Store</a>
-    </section>
+    <div class="project-opening">
+      <div class="project-intro">
+        <p class="home-label">Gratuito para Windows</p>
+        <h1 class="project-title">Teleprompter JVDias</h1>
+        <p class="project-credit">Leia o roteiro no computador e controle a rolagem pelo celular, sem sair da frente da câmera.</p>
+        <p class="project-summary">Funciona offline, sem conta e sem anúncios.</p>
+        <div class="project-actions">
+          <a class="hero-action hero-action--primary" href="https://apps.microsoft.com/detail/9PMJD1Q6Z6L0" target="_blank" rel="noopener noreferrer">Baixar na Microsoft Store <span aria-hidden="true">→</span></a>
+          <a class="home-link" href="#para-que-serve">Como fiz <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
 
-    <div class="teleprompter-content">
-      <section class="teleprompter-section" aria-labelledby="para-que-serve">
-        <h2 id="para-que-serve">Para que serve</h2>
-        <p>O Teleprompter JVDias foi pensado para gravação de vídeos, aulas, apresentações e locuções longas, quando o roteiro precisa acompanhar a fala sem interromper o ritmo da gravação.</p>
-        <p>Também funciona em setups com teleprompter físico de vidro, usando o modo espelhado, e permite controlar a rolagem pelo celular sem tocar no computador durante a captação.</p>
-      </section>
+      <section class="prompter-demo" id="demonstracao" aria-labelledby="demo-title">
+        <div class="demo-heading">
+          <h2 class="home-label" id="demo-title">Demonstração</h2>
+          <button type="button" id="demo-edit" aria-controls="demo-editor" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1L21 6.5 17.5 3 5 15.5Z"/></svg>
+            Editar texto
+          </button>
+        </div>
+        <div id="demo-reader">
+          <div class="demo-screen">
+            <p id="demo-script">Imagine um corredor vazio.
+Uma porta se abre ao fundo.
 
-      <section class="teleprompter-section" aria-labelledby="recursos-principais">
-        <h2 id="recursos-principais">Recursos principais</h2>
-        <ul class="teleprompter-feature-list">
-          <li>Editor de roteiro integrado</li>
-          <li>Modo teleprompter com rolagem suave</li>
-          <li>Ajuste de velocidade e tamanho da fonte</li>
-          <li>Modo espelhado para teleprompter físico</li>
-          <li>Modo invertido</li>
-          <li>Controle remoto pelo celular via Wi-Fi local</li>
-          <li>Pareamento por QR Code</li>
-          <li>Suporte a acentos e símbolos especiais</li>
-          <li>Funciona offline, sem conta e sem anúncios</li>
-        </ul>
-      </section>
+No cinema, posso cortar para o outro lado da porta.
 
-      <section class="teleprompter-section" aria-labelledby="controle-pelo-celular">
-        <h2 id="controle-pelo-celular">Controle pelo celular</h2>
-        <p>Use seu telefone como controle remoto sem instalar nada extra. O app mostra um QR Code, um PIN e um endereço local. Com o celular na mesma rede Wi-Fi do computador, você pode pausar, ajustar a velocidade e navegar pelo roteiro direto pelo navegador.</p>
-      </section>
+Num jogo, posso deixar você decidir se quer entrar.
 
-      <section class="teleprompter-section" aria-labelledby="privacidade">
-        <h2 id="privacidade">Privacidade</h2>
-        <p>Privacidade simples: o Teleprompter JVDias não exige login, não tem anúncios, não usa analytics e não coleta dados pessoais. Seus roteiros e preferências ficam no seu computador.</p>
-        <a class="teleprompter-text-link" href="/teleprompter/privacy">Política de Privacidade →</a>
-      </section>
-
-      <section class="teleprompter-section" aria-labelledby="como-baixar">
-        <h2 id="como-baixar">Como baixar</h2>
-        <p>O Teleprompter JVDias é gratuito e está disponível na Microsoft Store.</p>
-        <a class="teleprompter-text-link" href="https://apps.microsoft.com/detail/9PMJD1Q6Z6L0" target="_blank" rel="noopener noreferrer">Baixar na Microsoft Store →</a>
-      </section>
-
-      <section class="teleprompter-section" aria-labelledby="perguntas-frequentes">
-        <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
-        <dl class="teleprompter-faq">
-          <div>
-            <dt>O Teleprompter JVDias é gratuito?</dt>
-            <dd>Sim, totalmente gratuito e sem anúncios.</dd>
+O que muda quando a câmera passa para as suas mãos?</p>
           </div>
-          <div>
-            <dt>Preciso criar conta?</dt>
-            <dd>Não. O app funciona offline e não exige login.</dd>
+          <div class="demo-controls" hidden>
+            <button type="button" id="demo-play" aria-controls="demo-script">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              <span>Iniciar</span>
+            </button>
+            <button type="button" id="demo-reset" aria-label="Voltar ao início" title="Voltar ao início" aria-controls="demo-script">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .5 6"/></svg>
+            </button>
+            <div class="demo-speed">
+              <label for="demo-speed">Velocidade</label>
+              <output for="demo-speed">1×</output>
+              <input type="range" id="demo-speed" min="0.5" max="2" step="0.1" value="1" aria-controls="demo-script">
+            </div>
+            <button type="button" id="demo-mirror" aria-pressed="false" aria-controls="demo-script">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5v14H2ZM16 5v14h6Z"/></svg>
+              Espelhar
+            </button>
           </div>
-          <div>
-            <dt>Como funciona o controle pelo celular?</dt>
-            <dd>O computador mostra um QR Code, um PIN e um endereço local; com o celular na mesma rede Wi-Fi, você controla tudo pelo navegador, sem instalar app extra.</dd>
+          <noscript><p>Ative o JavaScript para testar a rolagem nesta página.</p></noscript>
+        </div>
+        <div id="demo-editor" hidden>
+          <label for="demo-text">Seu roteiro de teste</label>
+          <textarea id="demo-text" rows="6" maxlength="3000" autocomplete="off" aria-describedby="demo-help"></textarea>
+          <p id="demo-help">Até 3.000 caracteres. A demonstração usa o texto só nesta aba.</p>
+          <div class="demo-edit-actions">
+            <button type="button" id="demo-apply">Usar texto</button>
+            <button type="button" id="demo-cancel">Cancelar</button>
+            <button type="button" id="demo-example">Restaurar exemplo</button>
           </div>
-          <div>
-            <dt>Meus roteiros são enviados para algum servidor?</dt>
-            <dd>Não. Roteiros e configurações ficam no seu computador; o controle remoto usa apenas comunicação local na sua rede Wi-Fi.</dd>
-          </div>
-          <div>
-            <dt>Funciona em macOS ou no celular?</dt>
-            <dd>Não. É um app para Windows; o celular atua apenas como controle remoto.</dd>
-          </div>
-        </dl>
+        </div>
       </section>
     </div>
 
+    <section class="project-breakdown" id="para-que-serve" aria-labelledby="origem">
+      <div class="project-story project-case-section">
+        <p class="home-label">Origem do projeto</p>
+        <h2 id="origem">Quem vai operar?</h2>
+        <p>Eu estava gravando um vídeo-ensaio sozinho e não conseguia decorar o texto inteiro. Os teleprompters que encontrei eram pagos. Resolvi programar o meu.</p>
+        <p>No primeiro teste, percebi que faltava alguém para operar o teleprompter. Como voltar algumas linhas sem sair da frente da câmera?</p>
+        <p>Foi aí que criei o controle remoto. Se erro uma frase, posso usar o celular para voltar ao trecho e refazer a fala.</p>
+      </div>
+      <div class="remote-guide" id="controle-pelo-celular">
+        <h2>Controle pelo celular</h2>
+        <ol>
+          <li>Conecte o computador e o celular à mesma rede Wi-Fi.</li>
+          <li>No app para Windows, selecione <strong>Controle no celular</strong>.</li>
+          <li>Escaneie o QR Code ou abra o endereço indicado no navegador do celular e digite o PIN.</li>
+        </ol>
+        <p>Você pode pausar, ajustar a velocidade e avançar ou voltar no texto. O controle funciona no navegador, sem instalar outro app.</p>
+      </div>
+    </section>
+
+    <div class="project-breakdown">
+      <section class="project-story project-case-section" id="recursos-principais" aria-labelledby="desenvolvimento">
+        <p class="home-label">Desenvolvimento</p>
+        <h2 id="desenvolvimento">Como manter a leitura fluida</h2>
+        <p>Para ler de longe, preciso de letras grandes. Com a fonte grande, redesenhar o texto a cada quadro fazia a rolagem engasgar.</p>
+        <p>Desenvolvi o app em Python com Tkinter. Usei a biblioteca Pillow para transformar trechos do roteiro em imagens. Enquanto uma imagem sobe pela tela, o app prepara a próxima em segundo plano.</p>
+        <div class="project-links">
+          <a class="home-link" href="/about">Minha trajetória <span aria-hidden="true">→</span></a>
+          <a class="home-link" href="/#contact">Contato <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="prompter-faq" id="perguntas-frequentes" aria-labelledby="duvidas">
+        <h2 id="duvidas">Perguntas frequentes</h2>
+        <details>
+          <summary>Como abro meu roteiro?</summary>
+          <p>No editor do app, cole o texto ou abra um arquivo .txt ou .md. Selecione <strong>Iniciar Teleprompter</strong> e pressione a barra de espaço para começar ou pausar. Ajuste o tamanho da letra e a velocidade enquanto lê.</p>
+        </details>
+        <details>
+          <summary>Funciona com teleprompter de vidro?</summary>
+          <p>Sim. Use <strong>Espelhar</strong> para ler o reflexo no vidro. Se precisar virar a imagem na vertical, use <strong>Inverter</strong>.</p>
+        </details>
+        <details>
+          <summary>Preciso de internet para gravar?</summary>
+          <p>Você pode ler o roteiro offline. Para usar o controle remoto, o computador e o celular precisam estar na mesma rede Wi-Fi, mesmo que ela esteja sem internet.</p>
+        </details>
+        <details>
+          <summary>Posso instalar no celular ou no Mac?</summary>
+          <p>O aplicativo é para Windows. O celular funciona como controle remoto pelo navegador.</p>
+        </details>
+        <details id="privacidade">
+          <summary>Onde ficam os meus roteiros?</summary>
+          <p>O app mantém roteiros e preferências no computador. Ele não coleta dados pessoais. Os comandos do celular circulam apenas na rede local.</p>
+          <a class="home-link" href="/teleprompter/privacy">Política de privacidade <span aria-hidden="true">→</span></a>
+        </details>
+      </section>
+    </div>
+
+    <section class="prompter-download" id="como-baixar" aria-labelledby="baixar">
+      <div>
+        <p class="home-label">Gratuito para Windows</p>
+        <h2 id="baixar">Teleprompter JVDias</h2>
+      </div>
+      <div class="product-actions">
+        <a class="hero-action hero-action--primary" href="https://apps.microsoft.com/detail/9PMJD1Q6Z6L0" target="_blank" rel="noopener noreferrer">Baixar na Microsoft Store <span aria-hidden="true">→</span></a>
+        <a class="home-link" href="/teleprompter/privacy">Privacidade <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

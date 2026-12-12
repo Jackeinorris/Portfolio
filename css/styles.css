@@ -53,7 +53,7 @@ html {
 }
 
 body {
-  background: #0a0a0a;
+  background: #080808;
   color: #eae6df;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
@@ -178,7 +178,6 @@ h1, h2, h3,
 .not-found-actions a,
 .footer-nav a,
 .footer-links a,
-.teleprompter-availability,
 .teleprompter-text-link {
   display: inline-flex;
   align-items: center;
@@ -2498,109 +2497,19 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 
 }
 
-/* --- Teleprompter page --- */
+/* --- Política de privacidade do Teleprompter --- */
 .teleprompter-page {
   max-width: 900px;
   margin: 0 auto;
   padding: 3rem 2rem 4rem;
 }
 
-.teleprompter-masthead {
-  margin-bottom: 5rem;
-}
-
-.teleprompter-kicker {
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.55;
-  margin-bottom: 1rem;
-}
-
 .teleprompter-title {
   font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 300;
   line-height: 1.08;
   margin-bottom: 1rem;
-}
-
-.teleprompter-subtitle {
-  max-width: 62ch;
-  font-family: "Libre Baskerville", Baskerville, Georgia, serif;
-  font-size: 1.08rem;
-  line-height: 1.75;
-  opacity: 0.84;
-  margin-bottom: 1.2rem;
-}
-
-.teleprompter-intro {
-  max-width: 65ch;
-  line-height: 1.7;
-  opacity: 0.78;
-}
-
-.teleprompter-availability {
-  width: fit-content;
-  margin-top: 2rem;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid rgba(234, 230, 223, 0.18);
-  color: #eae6df;
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.78;
-}
-
-a.teleprompter-availability {
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-
-a.teleprompter-availability:hover,
-a.teleprompter-availability:focus-visible {
-  border-color: rgba(234, 230, 223, 0.6);
-}
-
-.teleprompter-content {
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
-}
-
-.teleprompter-section {
-  max-width: 65ch;
-}
-
-.teleprompter-section h2 {
-  font-family: "Libre Baskerville", Baskerville, Georgia, serif;
-  font-size: 1.1rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin-bottom: 1.2rem;
-}
-
-.teleprompter-section p,
-.teleprompter-feature-list,
-.teleprompter-faq dd {
-  line-height: 1.75;
-  opacity: 0.82;
-}
-
-.teleprompter-feature-list {
-  display: grid;
-  gap: 0.7rem;
-  padding-left: 1.2rem;
-}
-
-.teleprompter-feature-list li::marker {
-  color: rgba(234, 230, 223, 0.45);
 }
 
 .teleprompter-text-link {
@@ -2613,28 +2522,6 @@ a.teleprompter-availability:focus-visible {
 .teleprompter-text-link:is(:hover, :focus-visible) {
   border-color: #eae6df;
   opacity: 1;
-}
-
-.teleprompter-faq {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.teleprompter-faq dt {
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.45rem;
-}
-
-.teleprompter-faq dd {
-  margin: 0;
-}
-
-.teleprompter-page--privacy .teleprompter-title {
-  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .teleprompter-updated {
@@ -2652,17 +2539,8 @@ a.teleprompter-availability:focus-visible {
     padding: 0.5rem 1.25rem 3rem;
   }
 
-  .teleprompter-masthead {
-    margin-bottom: 4rem;
-  }
-
-  .teleprompter-title,
   .teleprompter-page--privacy .teleprompter-title {
     font-size: 1.8rem;
-  }
-
-  .teleprompter-content {
-    gap: 3rem;
   }
 }
 
@@ -2741,7 +2619,7 @@ a.teleprompter-availability:focus-visible {
   }
 }
 
-/* --- Camada cinema: view transitions + grain fílmico --- */
+/* --- Transições entre páginas --- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -2753,33 +2631,13 @@ a.teleprompter-availability:focus-visible {
   }
 }
 
-body::after {
+/* A textura estática fica atrás do conteúdo, sem alterar a cor dos quadros. */
+body::before {
   content: "";
   position: fixed;
-  inset: -100%;
-  z-index: 9999;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
   background: url("/assets/images/optimized/grain.png") repeat;
-  background-size: 160px 160px;
-  opacity: 0.055;
-  mix-blend-mode: overlay;
-  animation: grain-shift 0.9s steps(8) infinite;
-}
-
-@keyframes grain-shift {
-  0% { transform: translate(0, 0); }
-  12.5% { transform: translate(-2%, -3%); }
-  25% { transform: translate(1%, -1%); }
-  37.5% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, 3%); }
-  62.5% { transform: translate(-1%, 1%); }
-  75% { transform: translate(3%, -2%); }
-  87.5% { transform: translate(-2%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-@media (max-width: 720px) {
-  body::after {
-    animation: none;
-  }
+  opacity: .016;
 }

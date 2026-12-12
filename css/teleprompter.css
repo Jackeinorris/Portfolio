@@ -1,0 +1,375 @@
+@media (min-width: 961px) {
+  .prompter-page .project-title {
+    font-size: min(4.12vw, 3.8rem);
+  }
+}
+
+/* A demonstração usa o âmbar e o fundo de leitura do app para Windows. */
+.prompter-demo {
+  --amber: #e0a96d;
+  min-width: 0;
+  container-type: inline-size;
+  background: #161616;
+  border: 1px solid #393631;
+}
+
+.prompter-demo [hidden] {
+  display: none;
+}
+
+/* A linha de leitura é posicionada pelo próprio controle de reprodução. */
+.prompter-demo * {
+  transition-property: none;
+}
+
+.demo-heading,
+.demo-controls,
+.demo-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: 1rem;
+}
+
+.demo-heading {
+  justify-content: space-between;
+  min-height: 3.4rem;
+  border-bottom: 1px solid #292929;
+}
+
+.prompter-page .demo-heading h2 {
+  font: 500 .72rem/1.5 "Inter", Arial, sans-serif;
+  letter-spacing: .12em;
+  color: var(--amber);
+}
+
+.prompter-demo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  color: #eae6df;
+  background: transparent;
+  font: 500 .86rem/1.35 "Inter", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.prompter-demo svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.prompter-demo button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--amber);
+}
+
+#demo-mirror[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .32em;
+}
+
+.demo-screen {
+  position: relative;
+  overflow: hidden;
+  height: clamp(14rem, 22vw, 19rem);
+  background: #000;
+  mask-image: linear-gradient(transparent, black 20%, black 72%, transparent);
+}
+
+.demo-screen::before,
+.demo-screen::after {
+  content: "";
+  position: absolute;
+  top: 32%;
+  transform: translateY(-50%);
+  border-block: .4rem solid transparent;
+}
+
+.demo-screen::before {
+  left: 3%;
+  border-left: .5rem solid var(--amber);
+}
+
+.demo-screen::after {
+  right: 3%;
+  border-right: .5rem solid var(--amber);
+}
+
+.demo-screen.mirrored {
+  transform: scaleX(-1);
+}
+
+#demo-script {
+  position: absolute;
+  inset: 32% 8% auto;
+  transform: translateY(-.68em);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font: 600 clamp(1rem, 5.35cqw, 2.2rem)/1.36 "Segoe UI", Arial, sans-serif;
+  color: #f5f5f5;
+}
+
+.demo-controls,
+.demo-edit-actions {
+  flex-wrap: wrap;
+  padding-block: .85rem;
+}
+
+#demo-play,
+#demo-apply {
+  min-width: 7.1rem;
+  background: var(--amber);
+  color: #161310;
+}
+
+.prompter-demo :is(#demo-play, #demo-apply):is(:hover, :focus-visible) {
+  background: #eebb84;
+}
+
+#demo-play svg {
+  stroke: none;
+  fill: currentColor;
+  width: 1rem;
+}
+
+#demo-play:not(.playing) path:last-child,
+#demo-play.playing path:first-child {
+  display: none;
+}
+
+.demo-speed {
+  display: grid;
+  flex: 1 1 8rem;
+  grid-template-columns: 1fr auto;
+  margin-inline: .7rem 1.2rem;
+  font-size: .78rem;
+  color: #d7d4ce;
+}
+
+.demo-speed output {
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+
+.demo-speed input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin-block: -.45rem -.65rem;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.prompter-demo :is(input, textarea):focus-visible,
+.prompter-faq summary:focus-visible {
+  outline: 2px solid #efeae1;
+  outline-offset: 3px;
+}
+
+.prompter-page :is(summary, input, textarea) {
+  scroll-margin-top: 6rem;
+}
+
+#demo-editor,
+.prompter-demo noscript p {
+  padding: 1rem;
+  font-size: .85rem;
+}
+
+#demo-text {
+  display: block;
+  width: 100%;
+  margin-block: .55rem;
+  padding: .7rem;
+  background: #090909;
+  border: 1px solid #58544e;
+  color: #f5f5f5;
+  font: 1rem/1.5 "Inter", Arial, sans-serif;
+  resize: vertical;
+}
+
+#demo-help {
+  color: #c4c0b9;
+}
+
+.demo-edit-actions {
+  padding: 1rem 0 0;
+  column-gap: 1.2rem;
+}
+
+#demo-example {
+  margin-left: auto;
+}
+
+#demo-apply:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.prompter-page .project-breakdown {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.prompter-page .project-story h2 {
+  margin: .7rem 0 1.25rem;
+  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+}
+
+.remote-guide {
+  scroll-margin-top: 6rem;
+}
+
+.remote-guide ol {
+  margin: 1.1rem 0;
+  padding-left: 1.75rem;
+  list-style: decimal-leading-zero;
+}
+
+.remote-guide li,
+.remote-guide p,
+.prompter-faq p {
+  color: #c4c0b9;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.remote-guide li {
+  padding-left: .7rem;
+  margin-bottom: .8rem;
+}
+
+.remote-guide li::marker {
+  color: #d0ae83;
+  font-size: .85rem;
+}
+
+.prompter-page strong {
+  font-weight: 500;
+  color: #efeae1;
+}
+
+.prompter-faq h2 {
+  margin-bottom: 1rem;
+}
+
+.prompter-faq details {
+  border-bottom: 1px solid #343331;
+  scroll-margin-top: 6rem;
+  padding-bottom: .85rem;
+}
+
+.prompter-faq summary {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-top: .85rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 500;
+}
+
+.prompter-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.prompter-faq summary::after {
+  content: "+";
+  color: #d0ae83;
+  font-size: 1.2rem;
+}
+
+.prompter-faq details[open] summary::after {
+  content: "−";
+}
+
+.prompter-faq summary:is(:hover, :focus-visible) {
+  color: #d0ae83;
+}
+
+.prompter-faq p {
+  margin-top: .65rem;
+  font-size: .95rem;
+}
+
+.prompter-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+  border-top: 1px solid rgba(234,230,223,.18);
+}
+
+.prompter-download h2 {
+  margin-top: .5rem;
+  font-size: clamp(1.95rem, 3vw, 2.95rem);
+}
+
+@media (max-width: 850px) {
+  .prompter-page .project-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .prompter-page .project-actions {
+    gap: .35rem .9rem;
+  }
+
+  .prompter-page .project-actions a {
+    font-size: .84rem;
+  }
+
+  .prompter-page .project-actions .hero-action {
+    padding-inline: .85rem;
+    gap: .5rem;
+  }
+}
+
+@container (width < 30rem) {
+  .demo-screen {
+    height: 11rem;
+  }
+
+  .demo-heading,
+  .demo-controls {
+    padding-inline: .75rem;
+  }
+
+  .demo-controls {
+    padding-block: .65rem;
+    row-gap: .85rem;
+  }
+
+  #demo-play {
+    min-width: 6rem;
+  }
+
+  #demo-mirror {
+    margin-left: auto;
+  }
+
+  .demo-speed {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0 .25rem;
+  }
+
+  #demo-example {
+    margin: 0;
+  }
+}

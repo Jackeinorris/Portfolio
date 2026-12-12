@@ -47,6 +47,8 @@ Site estático em pt-BR, sem framework: HTML escrito à mão, CSS e JavaScript v
 ### Páginas
 
 - Escritas à mão: `index.html`, `about.html`, `404.html`, `projects/*.html` e `teleprompter/*.html`.
+- Para atualizar o mapa, confira as mídias de `mapa/media/` e rode `npm run build:map -- ../Mapa` com as dependências dos dois projetos instaladas. O comando lê o projeto React de origem, gera os pares de miniaturas em `assets/images/optimized/` e recompila a entrada do portfólio. Os painéis continuam usando as mídias originais. Confira os arquivos com hash em `mapa/assets/` e remova apenas os antigos que ficaram sem referência. Copiar o `dist` diretamente substituiria essa integração.
+- O build e o deploy habituais usam a versão compilada do mapa que está no Git e dispensam o repositório React.
 - Geradas: `ensaios/index.html`, `ensaios/<slug>.html`, `ensaios/feed.xml`, `sitemap.xml` e `robots.txt`.
 - Fonte dos ensaios: `ensaios/posts/posts.json` e `ensaios/posts/*.md`. Nunca edite os HTMLs gerados diretamente. O campo opcional `coverAlt` descreve a capa para leitores de tela (índice e post); sem ele o build usa `alt=""` — nunca repita o título no alt.
 - A cada publicação, atualize também a chamada em `index.html`, na seção `#perfil`. Complete “No último ensaio, falo de…” com o tema em poucas palavras e confira se o link leva ao primeiro ensaio de `/ensaios/`.
@@ -93,7 +95,8 @@ Preserve `alt` nas imagens, `aria-current` na navegação de cabeçalho e `prefe
 ## Próximos passos possíveis
 
 - [x] Refinar as páginas dos projetos e a página Sobre para quem recebe o link diretamente.
-- [ ] Integrar o Teleprompter JVDias e o Museu da Ilusão ao portfólio.
+- [x] Integrar o Teleprompter JVDias à home e à página Sobre. A demonstração em `/teleprompter/#demonstracao` usa um roteiro temporário no navegador. O controle pelo celular é um recurso do aplicativo para Windows.
+- [ ] Dedicar uma etapa própria à revisão de interface e experiência do Museu da Ilusão antes de destacá-lo no portfólio. Trabalhar no projeto de origem do mapa e verificar a navegação e a leitura em telas pequenas.
 - [ ] **Revamp dos ensaios, para depois da revisão do portfólio.** Rever a leitura longa, as figuras e legendas no celular, as referências, a descoberta de textos no arquivo, a navegação entre ensaios, o compartilhamento e as opções de assinatura. Manter os ensaios fáceis de encontrar na navegação.
 - Criar e adicionar um showreel quando houver material finalizado.
 - Adicionar screenshots do Teleprompter JVDias quando houver imagens prontas.
