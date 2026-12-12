@@ -1,6 +1,18 @@
 # AI_HANDOFF.md — portfólio J. V. Dias
 
-## Estado atual
+## Prioridade do site
+
+Em 11 de dezembro de 2026, João definiu como prioridade principal ter um portfólio profissional fácil de enviar a possíveis empregadores. Quem recebe o link deve conseguir identificar a área de atuação de J. V. Dias, ver os trabalhos mais relevantes, entender o que ele fez em cada projeto e encontrar o contato, inclusive pelo celular.
+
+Os ensaios continuam importantes para apresentar o olhar autoral de João sobre cinema e videogames. A próxima revisão de UX deve priorizar o caminho de quem recebe o portfólio, da home ou de um projeto compartilhado diretamente até o contato.
+
+## Portfólio de 12 de dezembro de 2026
+
+A home abre com a sala do trailer de Versão Brasileira. Os quatro projetos selecionados são Versão Brasileira, Aprendi Vivendo, VR Zen Garden e Coelho Vermelho. A seção de experiência e formação fica em `/#perfil` e o contato em `/#contact`.
+
+Ao reordenar os trabalhos, mantenha a mesma sequência na home, no `ItemList` do JSON-LD e nos links Anterior e Próximo de cada projeto. O link Voltar aponta para `/#works` nos destaques e `/#archive` nos demais.
+
+## Histórico da versão publicada em julho
 
 Atualizado em **19 de julho de 2026**.
 
@@ -10,7 +22,7 @@ Em 2026-07-19 foram implementados, commitados, **pushados e deployados** três c
 
 Ainda em 2026-07-19, segunda rodada na galeria do Aprendi Vivendo: os recortes do A1 haviam sido feitos em fatias fixas de 480px, mas as emendas reais da composição 2400×864 ficam em x=486/973/1429/1915 (larguras desiguais; o ep3 tem 456px) — os arquivos carregavam fatias dos cartazes vizinhos. Recortados de novo nas emendas reais (`b570853`), com dimensões verdadeiras no HTML e colunas do grid desktop proporcionais (`483fr 481fr 450fr 480fr 482fr`). No mobile o carrossel mostra um cartaz inteiro por tela e **avança sozinho a cada 4s** (`js/main.js`): interação apenas zera o cronômetro — o ciclo nunca para —, só é suspenso fora da viewport, em telas >720px ou com `prefers-reduced-motion`. Altura dos cartazes igualada no mobile via `height: min(143vw, 574px)`. Fechados também A8 (microcopy), A9 (`coverAlt` nos ensaios) e A10 (gatilho dos players documentado) — commits `564be9b`, `b11ee9d`, `250bff0`. **A4 (grão fílmico) foi pulado por decisão do mantenedor** — se algum dia houver sintoma de jank, medir com profiler antes de mexer.
 
-Sobre o cache de 1 dia: `projects/aprendi-vivendo.html` referencia `styles.css?v=20260719-7` e `main.js?v=20260719-2` — ao mudar CSS/JS que afete essa página, **bumpe as duas queries**; as demais páginas se curam em até 24h.
+O CSS e o JavaScript têm cache de um dia. Ao alterar esses arquivos, atualize os parâmetros de versão na home e em `projects/aprendi-vivendo.html` quando a mudança afetar essas páginas. O build cuida da versão do CSS nos ensaios.
 
 Antes de começar qualquer trabalho, confira `git status` e `git log --oneline -6`.
 
@@ -31,6 +43,7 @@ Site estático em pt-BR, sem framework: HTML escrito à mão, CSS e JavaScript v
 - Escritas à mão: `index.html`, `about.html`, `404.html`, `projects/*.html` e `teleprompter/*.html`.
 - Geradas: `ensaios/index.html`, `ensaios/<slug>.html`, `ensaios/feed.xml`, `sitemap.xml` e `robots.txt`.
 - Fonte dos ensaios: `ensaios/posts/posts.json` e `ensaios/posts/*.md`. Nunca edite os HTMLs gerados diretamente. O campo opcional `coverAlt` descreve a capa para leitores de tela (índice e post); sem ele o build usa `alt=""` — nunca repita o título no alt.
+- A cada publicação, atualize também a chamada em `index.html`, na seção `#perfil`. Complete “No último ensaio, falo de…” com o tema em poucas palavras e confira se o link leva ao primeiro ensaio de `/ensaios/`.
 
 `scripts/build-site.mjs` mantém canonicals, sitemap, feed e JSON-LD. Novas páginas de topo precisam ser registradas em `TOP_LEVEL_PAGES`; páginas em `projects/` são descobertas automaticamente.
 
@@ -65,7 +78,7 @@ Não há lint nem CI. `npm test` roda os testes do build, do Worker de vídeos e
 
 ## Estilo e acessibilidade
 
-O site é editorial, escuro e contido: fundo `#0a0a0a`, texto `#eae6df`, Fraunces para títulos e Inter para interface. Evite linguagem promocional genérica; os créditos devem ser factuais e em pt-BR.
+O site tem fundo `#0a0a0a` e texto `#eae6df`. A home usa Cormorant Garamond no peso 450 nos títulos e no e-mail de contato. As páginas internas mantêm Fraunces nos títulos. A interface usa Inter. Evite linguagem promocional genérica e mantenha os créditos factuais em pt-BR.
 
 Regras de microcopy (decididas em 2026-07-19): títulos e headings em sentence case (minúscula após dois-pontos); termos de mercado (**Branded content, Lead Artist, Producer, Game VR**) ficam em inglês nos créditos e labels, com o texto corrido em português; sem o prefixo "Case de" em meta descriptions.
 
@@ -73,6 +86,9 @@ Preserve `alt` nas imagens, `aria-current` na navegação de cabeçalho e `prefe
 
 ## Próximos passos possíveis
 
+- [ ] Refinar as páginas dos projetos e a página Sobre para quem recebe o link diretamente.
+- [ ] Integrar o Teleprompter JVDias e o Museu da Ilusão ao portfólio.
+- [ ] **Revamp dos ensaios, para depois da revisão do portfólio.** Rever a leitura longa, as figuras e legendas no celular, as referências, a descoberta de textos no arquivo, a navegação entre ensaios, o compartilhamento e as opções de assinatura. Manter os ensaios fáceis de encontrar na navegação.
 - Criar e adicionar um showreel quando houver material finalizado.
 - Adicionar screenshots do Teleprompter JVDias quando houver imagens prontas.
 - Atualizar currículo e páginas de projeto quando entrarem novos créditos verificáveis.

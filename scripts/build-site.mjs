@@ -442,11 +442,11 @@ function renderEssayIndex(posts) {
       : "";
 
     return `      <!-- ENSAIO: ${post.slug} -->
-      <a href="${post.slug}" class="ensaio-entry">
+      <a href="${post.slug}" class="ensaio-entry" aria-labelledby="titulo-${post.slug}">
         ${cover}
         <div class="ensaio-entry-content">
           <time class="ensaio-date" datetime="${post.date}">${formatDate(post.date)}</time>
-          <h2 class="ensaio-entry-title">${escapeHtml(post.title)}</h2>
+          <h2 class="ensaio-entry-title" id="titulo-${post.slug}">${escapeHtml(post.title)}</h2>
           <p class="ensaio-excerpt">${escapeHtml(post.excerpt)}</p>
           <div class="ensaio-meta">
             ${post.tags.map((tag) => `<span class="ensaio-tag">${escapeHtml(tag)}</span>`).join("\n            ")}
@@ -473,9 +473,6 @@ function renderEssayIndex(posts) {
   <meta name="twitter:card" content="summary_large_image">
   ${structuredDataScript(essayIndexStructuredData(posts))}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400&family=Inter:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">
@@ -555,9 +552,6 @@ function renderStaticPost(post, index, published, md) {
   <meta name="twitter:card" content="summary_large_image">
   ${structuredDataScript(essayPostStructuredData(post, md, readTime))}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400&family=Inter:wght@400;500&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">

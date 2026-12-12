@@ -103,6 +103,17 @@ test("accepts quotes inside a figure caption", (t) => {
   assert.match(html, /<figcaption>Figura 6\. (&quot;|")Heil Hitler(&quot;|") em lâmpadas<\/figcaption>/);
 });
 
+test("each essay card is named by its own heading when focused", (t) => {
+  const f = fixture(t);
+  f.build();
+  const html = f.read("ensaios/index.html");
+  for (const { slug, title } of f.posts) {
+    const card = html.split(`<a href="${slug}"`)[1]?.split("</a>")[0];
+    assert.ok(card?.includes(`aria-labelledby="titulo-${slug}"`));
+    assert.ok(card.includes(`id="titulo-${slug}">${title}</h2>`));
+  }
+});
+
 test("versions the stylesheet by content in generated pages, ignoring CRLF", (t) => {
   const f = fixture(t);
   f.write("css/styles.css", "body {\n  color: red;\n}\n");
