@@ -225,7 +225,7 @@ def build(output):
         *section("RESUMO PROFISSIONAL"),
         Paragraph(
             "Profissional audiovisual e estudante de Cinema e Audiovisual, com experiência em assistência de direção, "
-            "direção de fotografia, câmera, iluminação e assistência de produção e set. Créditos incluem um documentário "
+            "fotografia, câmera, iluminação e assistência de produção e set. Créditos incluem um documentário "
             "lançado pela Farol Filmes, uma série documental da AMB Digital e branded content com Ana Maria Braga. "
             "Atua também com logística de equipamentos, monitor de direção, teleprompter, organização de mídia e pós-produção.",
             STYLES["summary"],
@@ -234,7 +234,7 @@ def build(output):
         entry(
             '2026 | ASSISTENTE DE DIREÇÃO, PRODUTOR ASSISTENTE, CÂMERA E FOTOGRAFIA | '
             '<link href="https://jvdiasfilms.com.br/projects/versao-brasileira" color="#181818">VERSÃO BRASILEIRA</link>',
-            "Assistência de direção e direção de fotografia no documentário de 6 minutos sobre dublagem brasileira, "
+            "Assistência de direção e fotografia no documentário de 6 minutos sobre dublagem brasileira, "
             "com atuação também como produtor assistente e operador de câmera. Concepção da identidade visual e criação "
             "do trailer 3D. Publicado pela Farol Filmes em jun. 2026.",
             after=3.3,
@@ -248,9 +248,9 @@ def build(output):
             after=3.3,
         ),
         entry(
-            '2026 | CÂMERA E DIREÇÃO DE FOTOGRAFIA | '
+            '2026 | CÂMERA E FOTOGRAFIA | '
             '<link href="https://jvdiasfilms.com.br/projects/coelho-vermelho" color="#181818">COELHO VERMELHO</link> | Curta-metragem',
-            "Operação da Sony A6400, direção de fotografia, montagem de iluminação, maquinaria e decupagem em produção concluída em duas horas.",
+            "Operação da Sony A6400, fotografia, montagem de iluminação, maquinaria e decupagem em produção concluída em duas horas.",
             after=3.3,
         ),
         entry(

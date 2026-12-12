@@ -8,7 +8,13 @@ Os ensaios continuam importantes para apresentar o olhar autoral de João sobre 
 
 ## Portfólio de 12 de dezembro de 2026
 
-A home abre com a sala do trailer de Versão Brasileira. Os quatro projetos selecionados são Versão Brasileira, Aprendi Vivendo, VR Zen Garden e Coelho Vermelho. A seção de experiência e formação fica em `/#perfil` e o contato em `/#contact`.
+A home abre com a sala do trailer de Versão Brasileira. Os quatro projetos selecionados são Máquina de Guerra, Versão Brasileira, Aprendi Vivendo e VR Zen Garden. A seção de experiência e formação fica em `/#perfil` e o contato em `/#contact`.
+
+João prefere o crédito “fotografia”. Preserve as funções específicas de cada trabalho, inclusive a direção de arte em Máquina de Guerra e a assistência de direção em Versão Brasileira.
+
+Em Máquina de Guerra, os objetos de cena levaram uma semana, a gravação ocupou uma diária e o color grading levou três dias. A cronologia de luz indica as horas no set. Já os tempos das dez comparações em `#cor` indicam a posição no clipe.
+
+Os originais em `assets/Comparativos/` ficam só na máquina local. Ao gerar as imagens para a web, preserve duas exceções verificadas no vídeo `MaquinaDeGuerra_color_v1_web.mp4`. No Frame9, o arquivo marcado como `NaoEditado` corresponde ao resultado final e o marcado como `Editado` é o antes. Para o Frame10, o depois veio do quadro 976 do vídeo (contagem a partir de zero, 00:40,707). As cenas aparecem no site na ordem 5, 10, 1, 9, 3, 2, 8, 6, 7, 4.
 
 Ao reordenar os trabalhos, mantenha a mesma sequência na home, no `ItemList` do JSON-LD e nos links Anterior e Próximo de cada projeto. O link Voltar aponta para `/#works` nos destaques e `/#archive` nos demais.
 
@@ -29,7 +35,7 @@ Antes de começar qualquer trabalho, confira `git status` e `git log --oneline -
 ## Conteúdo publicado recentemente
 
 - **Aprendi Vivendo** — página da série documental da AMB Digital com Ana Maria Braga. Crédito: assistência geral; cinco diárias, apoio a direção e produção, logística de equipamentos, set, monitor de direção, baterias e organização de mídia.
-- **Versão Brasileira** — página do documentário da Farol Filmes. Créditos: assistência de direção, produtor assistente, operador de câmera e direção de fotografia; concepção da identidade visual e trailer 3D.
+- **Versão Brasileira** — página do documentário da Farol Filmes. Créditos: assistência de direção, produtor assistente, operador de câmera e fotografia; concepção da identidade visual e trailer 3D.
 - Os demais projetos receberam uma apresentação mais consistente: contexto, crédito, função, links e navegação entre trabalhos.
 - O visual ganhou uma camada discreta de transição entre páginas, grão fílmico e vinheta no hero. Respeita `prefers-reduced-motion`; em telas pequenas o grão fica estático.
 - `scripts/build-cv.py` gera o currículo audiovisual em PDF. O arquivo de saída padrão fica em `output/pdf/`, que é propositalmente ignorado pelo Git e pelo deploy.
@@ -78,7 +84,7 @@ Não há lint nem CI. `npm test` roda os testes do build, do Worker de vídeos e
 
 ## Estilo e acessibilidade
 
-O site tem fundo `#0a0a0a` e texto `#eae6df`. A home usa Cormorant Garamond no peso 450 nos títulos e no e-mail de contato. As páginas internas mantêm Fraunces nos títulos. A interface usa Inter. Evite linguagem promocional genérica e mantenha os créditos factuais em pt-BR.
+O site tem fundo `#0a0a0a` e texto `#eae6df`. A home, o Sobre e os projetos usam Cormorant Garamond no peso 450 nos títulos. As demais páginas mantêm Fraunces nos títulos. A interface usa Inter. Evite linguagem promocional genérica e mantenha os créditos factuais em pt-BR.
 
 Regras de microcopy (decididas em 2026-07-19): títulos e headings em sentence case (minúscula após dois-pontos); termos de mercado (**Branded content, Lead Artist, Producer, Game VR**) ficam em inglês nos créditos e labels, com o texto corrido em português; sem o prefixo "Case de" em meta descriptions.
 
@@ -86,7 +92,7 @@ Preserve `alt` nas imagens, `aria-current` na navegação de cabeçalho e `prefe
 
 ## Próximos passos possíveis
 
-- [ ] Refinar as páginas dos projetos e a página Sobre para quem recebe o link diretamente.
+- [x] Refinar as páginas dos projetos e a página Sobre para quem recebe o link diretamente.
 - [ ] Integrar o Teleprompter JVDias e o Museu da Ilusão ao portfólio.
 - [ ] **Revamp dos ensaios, para depois da revisão do portfólio.** Rever a leitura longa, as figuras e legendas no celular, as referências, a descoberta de textos no arquivo, a navegação entre ensaios, o compartilhamento e as opções de assinatura. Manter os ensaios fáceis de encontrar na navegação.
 - Criar e adicionar um showreel quando houver material finalizado.

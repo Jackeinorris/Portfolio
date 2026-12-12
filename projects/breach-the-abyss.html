@@ -34,7 +34,7 @@
       "name": "J. V. Dias",
       "url": "https://jvdiasfilms.com.br/",
       "image": "https://jvdiasfilms.com.br/assets/images/optimized/foto-sobre.jpg",
-      "jobTitle": "Diretor visual, filmmaker e artista 3D",
+      "jobTitle": "Estudante de cinema e artista 3D",
       "email": "mailto:joaodias@jvdias.com",
       "sameAs": [
         "https://www.linkedin.com/in/JvDiasM"
@@ -43,7 +43,7 @@
         "cinema",
         "direção visual",
         "3D",
-        "direção de fotografia",
+        "fotografia",
         "produção audiovisual",
         "pipeline de render"
       ]
@@ -142,13 +142,13 @@
 
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=20261212-2">
 </head>
 <body>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header">
+  <header class="site-header site-header--portfolio">
     <nav class="nav">
       <a href="/" class="logo visible">J. V. Dias</a>
       <ul class="nav-links">
@@ -162,80 +162,86 @@
   </header>
 
   <main class="project-page" id="conteudo">
+    <a href="/#archive" class="back-link">← Outros projetos</a>
 
-    <a href="/#archive" class="back-link">&larr; Voltar</a>
-
-    <div id="video" class="project-hero work-lazy" data-vimeo="1182460343">
-      <picture>
-            <source srcset="../assets/images/optimized/breach-thumb.webp" type="image/webp">
-            <img src="../assets/images/optimized/breach-thumb.jpg" alt="Personagem armado diante de um cenário fantástico ao lado do logotipo Breach the Abyss" decoding="async" width="1200" height="800">
-          </picture>
-      <button class="play-btn" type="button" aria-label="Reproduzir trailer: Breach the Abyss">
-        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
-      </button>
-    </div>
-
-    <div class="project-info">
-      <h1 class="project-title">Breach the Abyss</h1>
-      <p class="project-credit">Game · 2024 · Producer — outreach, marketing e conferências</p>
-
-      <p class="project-intro">
-        Atuei como producer de Breach the Abyss, responsável pelo posicionamento
-        do projeto, divulgação estratégica, busca de financiamento e
-        representação em conferências da indústria de games.
-      </p>
-
-      <a href="#video" class="project-watch" data-play-video>Assistir trailer ↗</a>
-
-      <section class="project-case-section" aria-labelledby="estrategia-posicionamento">
-        <h2 id="estrategia-posicionamento">Estratégia e posicionamento</h2>
-        <p>
-          Como producer de Breach the Abyss, assumi a responsabilidade pelo
-          posicionamento do projeto no mercado. Conduzi a estratégia de
-          outreach e marketing, coordenei a comunicação com mídia especializada e
-          articulei possibilidades de financiamento para apoiar o desenvolvimento.
-        </p>
-      </section>
-
-      <section class="project-case-section" aria-labelledby="representacao-projeto">
-        <h2 id="representacao-projeto">Representação do projeto</h2>
-        <p>
-          Apresentei o projeto em conferências da indústria de games, preparei
-          materiais de apresentação, realizei networking e representei o jogo em
-          ambientes profissionais. O foco era ampliar sua visibilidade e criar
-          oportunidades de contato dentro da indústria.
-        </p>
-      </section>
-
-      <div class="project-details">
-        <div class="detail">
-          <span class="detail-label">Funções</span>
-          <span class="detail-value">Producer</span>
-          <span class="detail-value">Outreach e marketing</span>
-          <span class="detail-value">Busca de financiamento</span>
-          <span class="detail-value">Coordenação de mídia</span>
-          <span class="detail-value">Representação em conferências</span>
-        </div>
-        <div class="detail">
-          <span class="detail-label">Frentes de trabalho</span>
-          <span class="detail-value">Estratégia de comunicação</span>
-          <span class="detail-value">Materiais de pitch</span>
-          <span class="detail-value">Relacionamento com mídia</span>
-          <span class="detail-value">Networking profissional</span>
-        </div>
-        <div class="detail">
-          <span class="detail-label">Formato</span>
-          <span class="detail-value">Jogo independente</span>
-          <span class="detail-value">2024</span>
+    <div class="project-opening">
+      <div class="project-intro">
+        <p class="home-label">Jogo independente · 2024</p>
+        <h1 class="project-title">Breach the Abyss</h1>
+        <p class="project-credit">Producer · Divulgação e representação em eventos</p>
+        <p class="project-summary">Representei a Digital Firewood em conferências e apresentei o jogo à imprensa especializada.</p>
+        <div class="project-actions">
+          <a href="https://vimeo.com/1182460343" class="project-watch hero-action hero-action--primary" data-play-video="video" target="_blank" rel="noopener noreferrer">Assistir ao trailer</a>
+          <a href="#ficha-tecnica" class="home-link">Ficha técnica <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-
-      <nav class="project-nav" aria-label="Outros projetos">
-        <a href="/projects/ana-maria-friboi" class="project-nav-link project-nav-prev"><span class="project-nav-label">&larr; Anterior</span><span class="project-nav-title">Ana Maria Braga &amp; Friboi Reserva</span></a>
-        <a href="/projects/versao-brasileira" class="project-nav-link project-nav-next"><span class="project-nav-label">Próximo &rarr;</span><span class="project-nav-title">Versão Brasileira</span></a>
-      </nav>
+      <div id="video" class="project-hero work-lazy" data-vimeo="1182460343" data-title="Breach the Abyss">
+        <picture>
+          <source srcset="../assets/images/optimized/breach-thumb.webp" type="image/webp">
+          <img src="../assets/images/optimized/breach-thumb.jpg" alt="Personagem armado diante de um cenário fantástico ao lado do logotipo Breach the Abyss" decoding="async" width="1200" height="800">
+        </picture>
+        <button class="play-btn" type="button" aria-label="Reproduzir trailer: Breach the Abyss">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+        </button>
+      </div>
     </div>
 
+    <div class="project-breakdown">
+      <div class="project-story">
+        <section class="project-case-section" aria-labelledby="estrategia-posicionamento">
+          <h2 id="estrategia-posicionamento">Apresentar um jogo em desenvolvimento</h2>
+          <p>Conduzi a divulgação de <em>Breach the Abyss</em> e coordenei o contato com a imprensa especializada. Também busquei oportunidades de financiamento para o desenvolvimento do jogo.</p>
+        </section>
+        <section class="project-case-section" aria-labelledby="representacao-projeto">
+          <h2 id="representacao-projeto">Da apresentação às conferências</h2>
+          <p>Preparei os materiais de apresentação e representei a equipe em eventos. Meu trabalho incluía apresentar o projeto e abrir conversas com profissionais da indústria.</p>
+        </section>
+      </div>
+      <section class="project-details" aria-labelledby="ficha-tecnica">
+        <h2 id="ficha-tecnica">Ficha técnica</h2>
+        <dl>
+          <div>
+            <dt>Estúdio</dt>
+            <dd>Digital Firewood</dd>
+          </div>
+          <div>
+            <dt>Função</dt>
+            <dd>Producer</dd>
+          </div>
+          <div>
+            <dt>Frentes de trabalho</dt>
+            <dd>Posicionamento, divulgação, relacionamento com a imprensa e busca de financiamento.</dd>
+          </div>
+        </dl>
+        <div class="project-links">
+          <a href="/about" class="home-link">Sobre J. V. Dias <span aria-hidden="true">→</span></a>
+          <a href="/#contact" class="home-link">Contato <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+
+    <nav class="project-nav" aria-label="Outros projetos">
+      <a href="/projects/ana-maria-friboi" class="project-nav-link project-nav-prev">
+        <picture>
+          <source srcset="../assets/images/optimized/friboi-thumb.webp" type="image/webp">
+          <img src="../assets/images/optimized/friboi-thumb.jpg" alt="" style="object-position: center 3%;" loading="lazy" decoding="async" width="900" height="1200">
+        </picture>
+        <span class="project-nav-copy">
+          <span class="project-nav-label">← Anterior</span>
+          <span class="project-nav-title">Ana Maria Braga &amp; Friboi Reserva</span>
+        </span>
+      </a>
+      <a href="/projects/maquina-de-guerra" class="project-nav-link project-nav-next">
+        <picture>
+          <source srcset="../assets/images/optimized/maquina-de-guerra-capa.webp" type="image/webp">
+          <img src="../assets/images/optimized/maquina-de-guerra-capa.jpg" alt="" loading="lazy" decoding="async" width="1440" height="810">
+        </picture>
+        <span class="project-nav-copy">
+          <span class="project-nav-label">Próximo →</span>
+          <span class="project-nav-title">Máquina de Guerra</span>
+        </span>
+      </a>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -258,7 +264,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261212-2"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>
 </body>

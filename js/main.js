@@ -30,8 +30,13 @@ function loadVideo(el) {
   iframe.frameBorder = "0";
   el.replaceChildren(iframe);
   el.classList.remove("work-lazy");
+  // Depois de abrir o vídeo, ofereça o link direto se a plataforma bloquear a incorporação.
+  const externalLink = el.closest(".project-opening")?.querySelector("[data-play-video]");
+  if (externalLink) {
+    externalLink.textContent = youtubeId ? "Abrir no YouTube ↗" : "Abrir no Vimeo ↗";
+  }
   // No trailer, mantenha o foco inicial no botão Fechar do diálogo.
-  if (!el.closest("dialog")) iframe.focus();
+  if (!el.closest("dialog")) iframe.focus({ preventScroll: Boolean(externalLink) });
 }
 
 // O gatilho semântico/de teclado é o <button class="play-btn"> interno (dispara
@@ -72,6 +77,92 @@ if (copyEmail && navigator.clipboard?.writeText) {
       status.textContent = "Selecione o endereço acima para copiá-lo.";
     }
   });
+}
+
+// As imagens continuam disponíveis em pares se os controles não carregarem.
+const gradeViewer = document.querySelector(".grade-viewer");
+if (gradeViewer) {
+  const scenes = gradeViewer.querySelector(".grade-scenes");
+  const buttons = [...scenes.querySelectorAll("button")];
+  const pairs = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+  const tools = gradeViewer.querySelector(".grade-tools");
+  const status = tools.querySelector("[role=status]");
+  const expand = tools.querySelector(".grade-expand");
+  const dialog = document.querySelector(".grade-dialog");
+  const slider = document.createElement("input");
+  const divider = document.createElement("span");
+  const note = gradeViewer.querySelector(".grade-note");
+  slider.type = "range";
+  slider.value = "50";
+  divider.className = "grade-divider";
+  divider.setAttribute("aria-hidden", "true");
+  note.id = "grade-help";
+  note.textContent = "Arraste a linha ou use as setas. Selecione Antes ou Depois para ver o quadro inteiro.";
+  slider.setAttribute("aria-describedby", note.id);
+
+  function updateGradeSplit() {
+    const before = slider.valueAsNumber;
+    slider.parentElement.style.setProperty("--split", before + "%");
+    slider.setAttribute("aria-valuetext", before + "% antes, " + (100 - before) + "% depois");
+    beforeButton.setAttribute("aria-pressed", String(before === 100));
+    afterButton.setAttribute("aria-pressed", String(before === 0));
+    divider.hidden = before === 0 || before === 100;
+  }
+
+  slider.addEventListener("input", updateGradeSplit);
+  function gradeButton(label, value) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "grade-choice";
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      slider.value = slider.valueAsNumber === value ? 50 : value;
+      updateGradeSplit();
+    });
+    return button;
+  }
+  const beforeButton = gradeButton("Antes", 100);
+  const afterButton = gradeButton("Depois", 0);
+
+  function showGradePair(current) {
+    pairs.forEach((pair, index) => {
+      pair.hidden = index !== current;
+      buttons[index].setAttribute("aria-pressed", String(index === current));
+    });
+    const selected = pairs[current];
+    status.textContent = "Cena " + (current + 1) + " de " + pairs.length;
+    selected.querySelector(".grade-images").append(slider, divider, beforeButton, afterButton);
+    slider.setAttribute("aria-label", "Comparar a cor de " + buttons[current].getAttribute("aria-label"));
+    updateGradeSplit();
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => showGradePair(index));
+  });
+  tools.hidden = false;
+  scenes.hidden = false;
+  showGradePair(Math.max(0, pairs.findIndex(pair => "#" + pair.id === location.hash)));
+
+  // O mesmo comparador mantém a cena e a posição da linha ao ampliar.
+  if (dialog?.showModal) {
+    expand.hidden = false;
+    expand.addEventListener("click", () => {
+      if (dialog.open) {
+        dialog.close();
+        return;
+      }
+      dialog.append(gradeViewer);
+      expand.textContent = "Fechar";
+      expand.removeAttribute("aria-haspopup");
+      dialog.showModal();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.before(gradeViewer);
+      expand.textContent = "Ampliar";
+      expand.setAttribute("aria-haspopup", "dialog");
+      expand.focus({ preventScroll: true });
+    });
+  }
 }
 
 // Manual poster navigation; swipe remains available without JavaScript controls.
@@ -115,16 +206,14 @@ if (posterStrip) {
   updateStatus();
 }
 
-// "Assistir projeto" button on project pages
+// O filme e o trailer podem estar na mesma página. Cada link controla seu próprio vídeo.
 document.querySelectorAll("[data-play-video]").forEach((link) => {
   link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const player = document.getElementById(link.dataset.playVideo);
+    if (!player?.classList.contains("work-lazy")) return;
     event.preventDefault();
-    const projectHero = document.querySelector(".project-hero");
-    if (!projectHero) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    projectHero.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    if (projectHero.classList.contains("work-lazy")) {
-      loadVideo(projectHero);
-    }
+    loadVideo(player);
+    player.scrollIntoView({ block: "nearest" });
   });
 });

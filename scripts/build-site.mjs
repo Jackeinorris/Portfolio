@@ -276,10 +276,10 @@ function personNode() {
     name: "J. V. Dias",
     url: `${SITE_URL}/`,
     image: PROFILE_IMAGE,
-    jobTitle: "Diretor visual, filmmaker e artista 3D",
+    jobTitle: "Estudante de cinema e artista 3D",
     email: "mailto:joaodias@jvdias.com",
     sameAs: ["https://www.linkedin.com/in/JvDiasM"],
-    knowsAbout: ["cinema", "direção visual", "3D", "direção de fotografia", "produção audiovisual", "pipeline de render"],
+    knowsAbout: ["cinema", "direção visual", "3D", "fotografia", "produção audiovisual", "pipeline de render"],
   };
 }
 

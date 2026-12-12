@@ -30,6 +30,7 @@ assets/images/design-canvas.jsx
 assets/images/export.html
 
 # Original heavy/source images; production pages use assets/images/optimized/.
+assets/Comparativos/**
 assets/images/Carlota.jpg
 assets/images/12_532.avif
 assets/images/12_532.png
