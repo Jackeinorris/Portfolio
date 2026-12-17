@@ -2,7 +2,7 @@
 // npm run build:map -- ../Mapa
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,15 +13,25 @@ const fromMap = createRequire(path.join(source, "package.json"));
 const { build } = fromMap("vite");
 const react = fromMap("@vitejs/plugin-react").default;
 
-// Só as imagens dos cartões. Painéis, créditos, SVGs e animações usam os originais.
+// Miniaturas dos cartões e reproduções para leitura. Nas fichas de pessoas,
+// os arquivos mais pesados ficam reservados à ampliação do acervo.
 const groups = [
   [160, "people/", ["christiaan-huygens.jpeg", "john-ayrton-paris.jpg", "joseph-plateau.jpg",
     "emile-reynaud.jpg", "simon-von-stampfer.jpg", "daedalus-and-icarus.png"]],
-  [240, "mechanisms/", ["tambor-espelhos.png", "tira-zootropio.jpg", "uso-fenaquistoscopio.jpg"]],
+  [240, "mechanisms/", ["projecao-luminosa.svg", "tambor-espelhos.png", "tira-zootropio.jpg", "uso-fenaquistoscopio.jpg"]],
   [384, "", ["lanterna.jpg", "taumatropio.png", "fenaquistoscopio.jpg", "zootropio.jpg", "praxinoscopio.jpg"]],
 ];
 
 const thumbnails = {};
+const archiveMedia = {
+  "media/people/christiaan-huygens.jpeg": ["P-001", 960],
+  "media/people/john-ayrton-paris.jpg": ["P-002", 960],
+  "media/people/simon-von-stampfer.jpg": ["P-004", 960],
+  "media/people/daedalus-and-icarus.png": ["P-006", 960],
+  "media/mechanisms/uso-fenaquistoscopio.jpg": ["T-004", 768],
+  "media/mechanisms/tira-zootropio.jpg": ["T-005", 768],
+};
+const archiveImages = {};
 for (const [width, folder, files] of groups) {
   for (const file of files) {
     const relative = "media/" + folder + file;
@@ -33,6 +43,18 @@ for (const [width, folder, files] of groups) {
     execFileSync(process.execPath, ["scripts/optimize-image.mjs", input, name, String(width)],
       { cwd: root, stdio: "inherit" });
     thumbnails[relative] = "/assets/images/optimized/" + name;
+    const archive = archiveMedia[relative];
+    if (archive) {
+      const [archiveId, maxWidth] = archive;
+      execFileSync(process.execPath, ["scripts/optimize-image.mjs", input, name + "-acervo", String(maxWidth)],
+        { cwd: root, stdio: "inherit" });
+      const base = thumbnails[relative] + "-acervo";
+      const jpg = base + ".jpg";
+      const webp = base + ".webp";
+      const size = async url => (await stat(path.join(root, url))).size;
+      // Gravuras com muitas hachuras às vezes ficam menores em JPEG.
+      archiveImages[archiveId] = await size(webp) < await size(jpg) ? { jpg, webp } : { jpg };
+    }
   }
 }
 
@@ -43,8 +65,14 @@ const result = await build({
   root: source,
   base: "/mapa/",
   configFile: false,
-  publicDir: false,
-  build: { write: false },
+  define: { "import.meta.env.VITE_ARCHIVE_IMAGES": JSON.stringify(archiveImages) },
+  build: { write: false, copyPublicDir: false },
+  // A edição integrada usa as fontes já disponíveis e em cache no portfólio.
+  experimental: {
+    renderBuiltUrl(filename, { type }) {
+      if (type === "public" && filename.startsWith("assets/fonts/")) return "/" + filename;
+    },
+  },
   plugins: [
     {
       name: "portfolio-map-thumbnails",
@@ -85,4 +113,10 @@ for (const file of result.output) {
       (await readFile(output, "utf8")).replaceAll("\r\n", "\n") === content) continue;
   await writeFile(output, content);
 }
-await writeFile(path.join(dest, "index.html"), html.source);
+// O Vite mistura quebras do checkout Windows com as geradas ao mover o script.
+const entry = Buffer.from(html.source).toString("utf8").replace(/\r+\n/g, "\n");
+// A recuperação da entrada precisa funcionar mesmo quando o módulo do Vite falha.
+if (entry.includes('src="/mapa/entrada.js"')) {
+  await writeFile(path.join(dest, "entrada.js"), await readFile(path.join(source, "public", "entrada.js")));
+}
+await writeFile(path.join(dest, "index.html"), entry);

@@ -5,13 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Prova técnica do mapa conceitual Museu da Ilusão sobre aparelhos do Pré-Cinema."
+      content="Explore cinco aparelhos do pré-cinema e descubra como a luz, os desenhos e os espelhos criam a ilusão de movimento."
     />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/mapa/assets/museu-e374MBwk.svg" />
+    <script defer src="/mapa/entrada.js"></script>
+    <style>
+      #map-start {
+        position:fixed; inset:0; overflow:auto; display:flex; padding:16px; text-align:center;
+        background:radial-gradient(ellipse at center,#fffaf0,#efe1c5); color:#182e2f;
+        font:1rem/1.5 Inter,system-ui,sans-serif;
+      }
+      #map-start div { margin:auto }
+      #map-start svg, #map-start small { color:#814719 }
+      #map-start small { display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:.18em }
+      #map-start h1 { margin:6px 0 16px; font:650 clamp(2.1rem,7vw,4rem)/1.05 "Cormorant Garamond",Georgia,serif }
+      #map-start p { margin:0 auto 10px; max-width:32ch }
+      #map-start button { display:block; padding:10px 20px; margin:12px auto 4px; background:#193d3b; color:#fff9ea; font:inherit; border:0; border-radius:3px }
+      #map-start button[hidden] { display:none }
+      #map-start a { display:inline-block; padding:12px; font-size:.9rem; color:#75411e; text-underline-offset:.2em }
+      #map-start :focus-visible { outline:3px solid #8e350e; outline-offset:3px }
+      @media (max-height:360px) { #map-start svg { display:none } #map-start h1 { font-size:2rem; margin-bottom:8px } }
+    </style>
+    <noscript><style>#map-start [role=status] { display:none }</style></noscript>
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Museu da Ilusão — Pré-Cinema</title>
-    <script type="module" crossorigin src="/mapa/assets/index-DLWcXuhZ.js"></script>
-    <link rel="stylesheet" crossorigin href="/mapa/assets/index-BJVu6CWj.css">
+    <script type="module" crossorigin src="/mapa/assets/index-x02upVid.js"></script>
+    <link rel="stylesheet" crossorigin href="/mapa/assets/index-CpUheZPX.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="map-start">
+        <div>
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="32" cy="32" r="30"/>
+            <circle cx="32" cy="32" r="27" stroke-dasharray="1 2.53"/>
+            <path id="petal" d="M32 9 Q18 22 28 34 M32 9 L32 16"/>
+            <use href="#petal" transform="rotate(30 32 32)"/>
+            <use href="#petal" transform="rotate(60 32 32)"/>
+            <use href="#petal" transform="rotate(90 32 32)"/>
+            <use href="#petal" transform="rotate(120 32 32)"/>
+            <use href="#petal" transform="rotate(150 32 32)"/>
+            <use href="#petal" transform="rotate(180 32 32)"/>
+            <use href="#petal" transform="rotate(210 32 32)"/>
+            <use href="#petal" transform="rotate(240 32 32)"/>
+            <use href="#petal" transform="rotate(270 32 32)"/>
+            <use href="#petal" transform="rotate(300 32 32)"/>
+            <use href="#petal" transform="rotate(330 32 32)"/>
+            <circle cx="32" cy="32" r="3" fill="currentColor"/>
+          </svg>
+          <small>Pré-cinema</small>
+          <h1>Museu da Ilusão</h1>
+          <p role="status">Abrindo o mapa…</p>
+          <noscript><p>Ative o JavaScript para explorar o mapa.</p></noscript>
+          <button type="button" hidden>Tentar novamente</button>
+          <a href="/">Voltar ao portfólio</a>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
