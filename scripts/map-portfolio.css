@@ -1,0 +1,93 @@
+/* Vinho para sair da visita. Dourado para voltar de uma ficha ao mapa. */
+.portfolio-return {
+  --stamp:#713340;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:44px;
+  min-height:44px;
+  margin-inline:-8px 0;
+  color:var(--stamp);
+  font-size:.75rem;
+  line-height:1.15;
+  font-weight:500;
+  text-decoration:none;
+}
+.reading .museum-nav > .back-to-map {
+  color:var(--brass-bright);
+  text-decoration:none;
+  gap:8px;
+}
+.portfolio-return svg, .reading .museum-nav .back-to-map svg {
+  width:26px;
+  height:26px;
+  flex:none;
+  padding:4px;
+  border-radius:50%;
+  color:#fff2d8;
+  background:var(--stamp);
+}
+.reading .museum-nav .back-to-map svg {
+  color:#19342f;
+  background:var(--brass-bright);
+}
+.portfolio-return:is(:hover,:active) { --stamp:#4f1d2c }
+.reading .museum-nav > .back-to-map:is(:hover,:active) { --brass-bright:#ffdfa1 }
+.portfolio-return:focus-visible, .reading .back-to-map:focus-visible { outline-offset:1px }
+.portfolio-return:is(:hover,:focus-visible) span, .reading .back-to-map:is(:hover,:focus-visible) span {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media (forced-colors:active) {
+  .portfolio-return svg, .reading .museum-nav .back-to-map svg { color:inherit; background:none }
+}
+
+@media (min-width:560px) {
+  .portfolio-return { margin-inline:0 5px; flex-direction:row; gap:7px; font-size:.85rem }
+}
+/* A legenda ocupa o espaço entre a assinatura com o retorno e os botões de busca. */
+@media (min-width:1000px) {
+  .museum-nav .category-legend { left:calc(50% + 4.5rem) }
+}
+@media (min-width:1000px) and (max-width:1120px) {
+  .portfolio-return + .museum-mark { max-width:40px }
+}
+@media (max-width:410px) {
+  .portfolio-return + .museum-mark { display:none }
+}
+@media (max-width:370px) {
+  .app-shell:not(.reading) .museum-nav { right:7px }
+  .app-shell:not(.reading) .museum-masthead .eyebrow { letter-spacing:normal }
+}
+
+/* No celular deitado a seta ocupa a faixa lateral, fora da área de arraste. */
+@media (orientation:landscape) and (max-height:560px) and (max-width:999px),
+       (orientation:landscape) and (max-height:560px) and (pointer:coarse) {
+  .portfolio-return {
+    position:absolute;
+    bottom:100%;
+    margin:0;
+    flex-direction:column;
+    font-size:.75rem;
+    gap:2px;
+  }
+  .portfolio-return:focus-visible { outline-offset:0; outline-width:2px }
+  @media (max-height:295px) {
+    .portfolio-return { position:static }
+    .portfolio-return + .museum-mark { display:none }
+  }
+  /* O mapa original esconde o cabeçalho aqui. Centralize a seta e os três
+     controles na mesma coluna sem alterar o tamanho da câmera. */
+  @media (max-height:248px) {
+    .app-shell:not(.reading) .experience { --tool:min(44px, 25dvh - 2px) }
+    .app-shell:not(.reading) .museum-masthead {
+      display:flex; height:var(--tool); top:calc(50% - 2 * var(--tool) - 4px)
+    }
+    .app-shell:not(.reading) .museum-nav { top:calc(50% + var(--tool) / 2) }
+    .app-shell:not(.reading) .museum-nav > button, .portfolio-return {
+      min-height:var(--tool); height:var(--tool)
+    }
+  }
+}

@@ -6,6 +6,14 @@ Em 11 de dezembro de 2026, João definiu como prioridade principal ter um portf�
 
 Os ensaios continuam importantes para apresentar o olhar autoral de João sobre cinema e videogames. A próxima revisão de UX deve priorizar o caminho de quem recebe o portfólio, da home ou de um projeto compartilhado diretamente até o contato.
 
+## Home e Museu da Ilusão em 17 de dezembro de 2026
+
+João aprovou a abertura compacta com a Rubrica. O desenho em uso está no SVG dentro de `.hero-title` em `index.html`. O arquivo `assets/images/logo.svg` preserva a marca anterior. Mantenha o nome acessível no título e o desenho oculto dos leitores de tela.
+
+O Museu fica em `/#museu`, entre Projetos selecionados e Outros projetos. João concebeu o mapa, desenhou a interface, desenvolveu a navegação e apresentou o vídeo do taumatrópio. A home usa os arquivos `museu-taumatropio.svg` e `museu-cantoneiras.svg` de `assets/images/optimized/`. O aplicativo abre em `/mapa/`.
+
+O retorno ao portfólio é uma adaptação de `scripts/build-map.mjs` e `scripts/map-portfolio.css`. Confira as duas rotas ao recompilar. “Voltar ao mapa” fecha a ficha e “Portfólio” leva à seção do Museu na home. Versione a entrada `mapa/index.html` e os arquivos compilados que ela usa juntos.
+
 ## Portfólio de 12 de dezembro de 2026
 
 A home abre com a sala do trailer de Versão Brasileira. Os quatro projetos selecionados são Máquina de Guerra, Versão Brasileira, Aprendi Vivendo e VR Zen Garden. A seção de experiência e formação fica em `/#perfil` e o contato em `/#contact`.

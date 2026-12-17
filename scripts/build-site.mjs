@@ -32,6 +32,7 @@ const TOP_LEVEL_PAGES = [
   { file: "index.html", loc: "/", priority: "1.0" },
   { file: "about.html", loc: "/about", priority: "0.8" },
   { loc: "/ensaios/", priority: "0.8" },
+  { loc: "/mapa/", priority: "0.8" },
   { file: "teleprompter/index.html", loc: "/teleprompter/", priority: "0.8" },
   { file: "teleprompter/privacy.html", loc: "/teleprompter/privacy", priority: "0.3" },
 ];
@@ -422,6 +423,10 @@ function renderFooter() {
         <a href="/ensaios/">Ensaios</a>
         <span class="footer-sep">·</span>
         <a href="/teleprompter/">Teleprompter</a>
+        <span class="footer-sep">·</span>
+        <a href="/mapa/">Museu da Ilusão</a>
+        <span class="footer-sep">·</span>
+        <a href="/">Início</a>
         <span class="footer-sep">·</span>
         <a href="/about">Sobre</a>
       </nav>

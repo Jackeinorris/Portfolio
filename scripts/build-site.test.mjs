@@ -64,6 +64,17 @@ function fixture(t) {
   return { posts, save, build, read, write, exists, snapshot };
 }
 
+test("links to the museum from essay footers and lists the map once in the sitemap", (t) => {
+  const f = fixture(t);
+  f.build();
+  for (const file of ["ensaios/index.html", "ensaios/first.html"]) {
+    const footer = f.read(file).match(/<footer\b[^>]*class="site-footer"[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes('href="/mapa/">Museu da Ilusão</a>'), file);
+  }
+  const urls = f.read("sitemap.xml").match(/<loc>https:\/\/jvdiasfilms\.com\.br\/mapa\/<\/loc>/g);
+  assert.equal(urls?.length, 1);
+});
+
 test("renders reference links with emphasis and escaped attributes in HTML and RSS", (t) => {
   const f = fixture(t);
   f.write("ensaios/posts/first.md", 'Before [*Film*](https://example.com/watch?a=1&b=2) after.\n\n[Unsafe](javascript:alert) <script>alert(1)</script>\n\n[Label](https://example.com/"quoted")');

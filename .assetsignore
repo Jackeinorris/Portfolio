@@ -9,6 +9,7 @@ docs/**
 CLAUDE.md
 .codex
 .agents
+.impeccable
 AGENTS.md
 .wrangler
 

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="508" viewBox="0 0 720 508">
+  <title>Taumatrópio com as duas faces separadas e a árvore completa</title>
+  <!-- Matriz de ThaumatropeArt.tsx e limbo.svg do próprio Museu.
+       A home usa as camadas separadas. O SVG sozinho mostra a imagem combinada. -->
+  <defs>
+    <path id="optical-twig" fill="none" stroke="var(--traco, #50331c)" stroke-width="1.05" stroke-linecap="round"
+      d="M0 2Q-2-6 3-17M0-6L-10-13M-1-2L9-7L13-12M-4-9L-5-16M1-11L-1-18M-1 0L-10-3L-15-1M4-5L11-2" />
+    <g id="optical-leaf" stroke="var(--traco, #41361f)" stroke-width=".65" stroke-linejoin="round">
+      <path fill="currentColor" d="M0 0C-8-6-4-12 1-17C2-11 10-7 0 0Z" />
+      <path fill="var(--tinta, #f9d592)" fill-opacity=".38" stroke="none" d="M0 0Q-6-9 1-17L-1-8Z" />
+      <path fill="none" d="M0 1Q-2-7 1-14M0-5L3-9M-1-9L-2-12" />
+    </g>
+    <g id="optical-foliage">
+      <use href="#optical-leaf" transform="translate(0 -9) rotate(15) scale(.96)" />
+      <use href="#optical-leaf" transform="translate(-4 -9) rotate(-24) scale(.79)" color="var(--tinta, #9b7128)" />
+      <use href="#optical-leaf" transform="translate(-2 -5) rotate(-59)" />
+      <use href="#optical-leaf" transform="translate(4 -4) rotate(49) scale(.93)" color="var(--tinta, #576732)" />
+      <use href="#optical-leaf" transform="translate(-4 -2) rotate(-103) scale(.88)" color="var(--tinta, #496035)" />
+      <use href="#optical-leaf" transform="translate(3 -3) rotate(103) scale(.85)" />
+      <use href="#optical-leaf" transform="translate(2 2) rotate(-11) scale(.75)" color="var(--tinta, #8b893b)" />
+    </g>
+    <g id="optical-branches">
+      <g stroke="var(--tinta, #442e1b)" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M71 237q21-6 39-5t34-3m-64 12q20-4 37-4l38-4 37 1 32 4m-136 5 29-3 70-2 27 4m-118 3q43-5 88-3l18 3m-93 3 33-3 48 1m-65 4 34-2 14 2m-48-15-31 2m70-7 25-1 26 4m-90 10-19 1m38 9h14" />
+      <path stroke-width="1.6" d="M89 238l41-4m-19 4 20-1m4 4 39-2m15-2 14 2m-84 5 11-1m27 2 22-1" />
+      <path d="M97 232q-9-11-15-9 9 1 12 10l-9-4m13 3-1-13 3 12q3-10 8-11l-6 11 9-5m5 3q-1-8-6-10 7 1 9 8l1-12 2 11 4-6m63 9-5-9 8 8q0-11 6-15l-3 14 9-9-5 10 10-4-7 6m7 1 1-10 2 11q3-8 10-7l-7 7" />
+      <path stroke-width="1.45" d="M121 160Q98 162 76 147m30 12-6-19m-4 5-15-5-12-7m23-8-6-12m5 4q-13-5-17-14m30 30q-3-17-10-42m18 34-1-16m8 6q-7-16-6-40m13 21 5-7m19-5-12-20m13 18 1-21m3 23 16-15m-14 44-6-13m12 11 5-15m7 5 14-15m-18 34 17-9m11 2 12-16m-8 24 13-4m-33 28 11-11m4 13 26-8m-47 29-1-18m18 11 7-10m-2 17 13-1m-31 6 14 5m-62-30-9-16m4 42-11-5m-8 1-22 4" />
+      <path d="M86 150l-1 4-9 3m22-9-6-13 1-8m20 24q4-7 1-13m-14-22 6-17m19-6-7-9m28 8-10-10m22 5 11-5m10 36 3-11m-26 31 4-10 9-3m9 14-4-10m30 15 4-14m12 13 8 3m-43 16 4-8m16 12 3-9m-93 15-11 9-6-2m6-11-7-6m39-8-5-8m22 23 10-1 2-9" />
+      <use href="#optical-twig" transform="translate(76 147) rotate(-101) scale(-0.89 0.89)"/>
+        <use href="#optical-twig" transform="translate(69 133) rotate(-68) scale(0.94 0.94)"/>
+        <use href="#optical-twig" transform="translate(100 140) rotate(-21) scale(-0.73 0.73)"/>
+        <use href="#optical-twig" transform="translate(86 113) rotate(-74) scale(1 1)"/>
+        <use href="#optical-twig" transform="translate(74 103) rotate(-27) scale(-0.8 0.8)"/>
+        <use href="#optical-twig" transform="translate(94 91) rotate(-34) scale(0.98 0.98)"/>
+        <use href="#optical-twig" transform="translate(111 109) rotate(12) scale(-0.82 0.82)"/>
+        <use href="#optical-twig" transform="translate(113 75) rotate(-40) scale(0.84 0.84)"/>
+        <use href="#optical-twig" transform="translate(131 89) rotate(12) scale(-0.94 0.94)"/>
+        <use href="#optical-twig" transform="translate(138 64) rotate(-25) scale(0.82 0.82)"/>
+        <use href="#optical-twig" transform="translate(152 61) rotate(7) scale(-1.05 1.05)"/>
+        <use href="#optical-twig" transform="translate(171 69) rotate(35) scale(0.84 0.84)"/>
+        <use href="#optical-twig" transform="translate(151 100) rotate(-34) scale(-0.7 0.7)"/>
+        <use href="#optical-twig" transform="translate(168 96) rotate(10) scale(0.85 0.85)"/>
+        <use href="#optical-twig" transform="translate(189 86) rotate(31) scale(-1.02 1.02)"/>
+        <use href="#optical-twig" transform="translate(188 111) rotate(76) scale(0.82 0.82)"/>
+        <use href="#optical-twig" transform="translate(211 97) rotate(24) scale(-0.92 0.92)"/>
+        <use href="#optical-twig" transform="translate(216 117) rotate(57) scale(1.02 1.02)"/>
+        <use href="#optical-twig" transform="translate(194 134) rotate(-11) scale(-0.77 0.77)"/>
+        <use href="#optical-twig" transform="translate(224 139) rotate(83) scale(0.97 0.97)"/>
+        <use href="#optical-twig" transform="translate(201 151) rotate(37) scale(-0.8 0.8)"/>
+        <use href="#optical-twig" transform="translate(212 167) rotate(94) scale(0.98 0.98)"/>
+        <use href="#optical-twig" transform="translate(176 150) rotate(-16) scale(-0.85 0.85)"/>
+        <use href="#optical-twig" transform="translate(124 132) rotate(-12) scale(0.77 0.77)"/>
+        <use href="#optical-twig" transform="translate(117 169) rotate(-74) scale(-0.8 0.8)"/>
+        <use href="#optical-twig" transform="translate(87 174) rotate(-110) scale(0.93 0.93)"/>
+        <use href="#optical-twig" transform="translate(195 178) rotate(112) scale(-0.71 0.71)"/>
+      <path fill="var(--tinta, #50331c)" d="M105 235c12-4 23-5 30-15 10-17 11-28 5-38-11-16-24-7-38-13l-11-7c16 8 27 3 37 6-11-11-27-18-35-40l-8-18c10 13 13 28 25 36l-7-16-4-16c7 16 12 27 21 35-7-17-4-25-3-33 3 16 3 31 21 43l-5-19-4-10-6-21-3-21c7 15 6 29 16 40-1-13 8-23 5-37l-1-15c6 12 2 21 6 26l5-25-1 21c-1 14-15 25-8 43 6 11 8 25 9 32 10-17 4-32 5-48 3-15 14-22 25-32l-9 14c3 1 10-2 15-5-7 8-24 8-23 30l10-11 11-5c11-7 9-20 19-27-3 9-5 15-4 19l13-9-12 15c-7 9-21 13-26 21l10-2c10-8 16-3 28-5-9 4-18 2-25 9-7 6-16 3-20 16l-2 11c16-9 22 4 38 3-15 7-24-5-36 4-12 10-13 27-6 46 5 12 10 12 17 13l20 6c-13 2-29-5-37-2l12 6c-18 0-18-7-30-2l-17 3 10-8c-10 3-16-1-33 2Z" />
+      <path fill="var(--tinta, #b4884c)" d="M125 231c20-9 18-28 23-39 1 17-3 23-9 32l5-3c10-23-2-33 15-51-7 18-8 34-6 41l5 14 9 6-14-5 1 6-7-3-10 6 4-8zm21-45c-5-10-18-13-23-16 14 1 16 6 20 6-3-12-23-19-31-37l9 10c2 9 21 15 25 25 1-22-13-38-11-43 8 11 13 34 14 43z" />
+      <path stroke="var(--tinta, #efd199)" stroke-width="1.1" d="M134 231q11-6 12-19m-4 20 6-8 2-6m4 13-3-7m-4-21q6-18 2-29m-4 0-9-9m-7-6-13-10m22 26-10-4m32 2 7-5 10-2m-16-19 2-9" />
+      <path stroke-width="1.1" d="M146 186q4 16-6 32l-2 6m15-45q-6 17-3 32t-14 22m15-23q3 18 12 19m-6-61 6-15m10 77-9-8m-30 11-8 3 14-2" />
+    </g>
+    </g>
+    <g id="optical-leaves">
+        <use href="#optical-foliage" transform="translate(76 147) rotate(-101) scale(-0.89 0.89)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(69 133) rotate(-68) scale(0.94 0.94)" color="var(--tinta, #748040)"/>
+        <use href="#optical-foliage" transform="translate(100 140) rotate(-21) scale(-0.73 0.73)" color="var(--tinta, #a26125)"/>
+        <use href="#optical-foliage" transform="translate(86 113) rotate(-74) scale(1 1)" color="var(--tinta, #42624a)"/>
+        <use href="#optical-foliage" transform="translate(74 103) rotate(-27) scale(-0.8 0.8)" color="var(--tinta, #687332)"/>
+        <use href="#optical-foliage" transform="translate(94 91) rotate(-34) scale(0.98 0.98)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(111 109) rotate(12) scale(-0.82 0.82)" color="var(--tinta, #748040)"/>
+        <use href="#optical-foliage" transform="translate(113 75) rotate(-40) scale(0.84 0.84)" color="var(--tinta, #a26125)"/>
+        <use href="#optical-foliage" transform="translate(131 89) rotate(12) scale(-0.94 0.94)" color="var(--tinta, #42624a)"/>
+        <use href="#optical-foliage" transform="translate(138 64) rotate(-25) scale(0.82 0.82)" color="var(--tinta, #687332)"/>
+        <use href="#optical-foliage" transform="translate(152 61) rotate(7) scale(-1.05 1.05)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(171 69) rotate(35) scale(0.84 0.84)" color="var(--tinta, #748040)"/>
+        <use href="#optical-foliage" transform="translate(151 100) rotate(-34) scale(-0.7 0.7)" color="var(--tinta, #a26125)"/>
+        <use href="#optical-foliage" transform="translate(168 96) rotate(10) scale(0.85 0.85)" color="var(--tinta, #42624a)"/>
+        <use href="#optical-foliage" transform="translate(189 86) rotate(31) scale(-1.02 1.02)" color="var(--tinta, #687332)"/>
+        <use href="#optical-foliage" transform="translate(188 111) rotate(76) scale(0.82 0.82)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(211 97) rotate(24) scale(-0.92 0.92)" color="var(--tinta, #748040)"/>
+        <use href="#optical-foliage" transform="translate(216 117) rotate(57) scale(1.02 1.02)" color="var(--tinta, #a26125)"/>
+        <use href="#optical-foliage" transform="translate(194 134) rotate(-11) scale(-0.77 0.77)" color="var(--tinta, #42624a)"/>
+        <use href="#optical-foliage" transform="translate(224 139) rotate(83) scale(0.97 0.97)" color="var(--tinta, #687332)"/>
+        <use href="#optical-foliage" transform="translate(201 151) rotate(37) scale(-0.8 0.8)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(212 167) rotate(94) scale(0.98 0.98)" color="var(--tinta, #748040)"/>
+        <use href="#optical-foliage" transform="translate(176 150) rotate(-16) scale(-0.85 0.85)" color="var(--tinta, #a26125)"/>
+        <use href="#optical-foliage" transform="translate(124 132) rotate(-12) scale(0.77 0.77)" color="var(--tinta, #42624a)"/>
+        <use href="#optical-foliage" transform="translate(117 169) rotate(-74) scale(-0.8 0.8)" color="var(--tinta, #687332)"/>
+        <use href="#optical-foliage" transform="translate(87 174) rotate(-110) scale(0.93 0.93)" color="var(--tinta, #30513a)"/>
+        <use href="#optical-foliage" transform="translate(195 178) rotate(112) scale(-0.71 0.71)" color="var(--tinta, #748040)"/>
+    </g>
+    <g id="optical-rim" fill="none" stroke="var(--tinta, #805128)">
+      <circle cx="150" cy="150" r="145" stroke-width="1.6" />
+      <circle cx="150" cy="150" r="141.5" stroke-width=".85" />
+      <circle cx="150" cy="150" r="136" stroke-width="4" stroke-dasharray="1.1 3.65" opacity=".65" />
+      <circle cx="150" cy="150" r="131" stroke-width=".75" />
+      <path d="M118 265Q150 276 182 265M130 271Q150 278 170 271" />
+      <path d="M144 270l6-5 6 5-6 5Z" fill="var(--tinta, #805128)" />
+      <g stroke="var(--tinta, #613916)" stroke-width="1.4">
+        <circle cx="24" cy="150" r="7" fill="var(--tinta, #d5a55d)" />
+        <circle cx="276" cy="150" r="7" fill="var(--tinta, #d5a55d)" />
+        <circle cx="24" cy="150" r="4" fill="var(--tinta, #132519)" />
+        <circle cx="276" cy="150" r="4" fill="var(--tinta, #132519)" />
+      </g>
+    </g>
+
+    <path id="escala" d="M0-370v18 M6.46-370v7 M12.92-369.8v7 M19.36-369.5v7 M25.8-369.1v7 M32.25-368.6l-1.1 12 M38.68-368l-.8 7 M45.1-367.2l-.8 7 M51.49-366.4l-1 7 M57.9-365.4l-1.1 7"/>
+    <g id="trinta"><use href="#escala"/><use href="#escala" transform="rotate(10)"/><use href="#escala" transform="rotate(20)"/></g>
+    <g id="setor">
+      <use href="#trinta"/><use href="#trinta" transform="rotate(30)"/><use href="#trinta" transform="rotate(60)"/>
+      <path d="M0-393V-19 M0-281L43-157 0-46-43-157Z M0-230 40-157 0-110 -40-157Z"/>
+      <path d="M0-349L6-334 0-319 -6-334Z M0-337 2-334 0-331 -2-334Z"/>
+      <path stroke-dasharray="6 5" d="M18-69 84-313 M50-50 229-229 M69-18 313-84"/>
+      <path d="M0-320Q98-129 0 0Q-98-129 0-320Z" transform="rotate(45)"/>
+      <path d="M0-322l0 276" transform="rotate(30)"/><path d="M0-322l0 276" transform="rotate(60)"/>
+      <circle cx="0" cy="-287" r="11" transform="rotate(45)"/>
+      <path d="M-9-287H9M0-296v18" transform="rotate(45)"/>
+    </g>
+    <g id="limbo">
+    <g fill="none" stroke="#e3ba78" stroke-width="1" opacity=".48">
+    <circle r="390"/><circle r="386" stroke-width=".55"/><circle r="372" stroke-width="1.4"/><circle r="351"/>
+    <circle r="347" stroke-width=".5"/><circle r="321"/><circle r="318" stroke-width=".55"/>
+    <circle r="287" stroke-width=".7" stroke-dasharray="4 6"/><circle r="244" opacity=".6"/>
+    <circle r="161"/><circle r="154" stroke-width="1.3"/><circle r="148" stroke-width=".7" stroke-dasharray="3 4"/>
+    <circle r="88"/><circle r="84"/><circle r="46"/><circle r="19"/>
+    <g transform="rotate(18)" stroke-width=".85">
+      <use href="#setor"/><use href="#setor" transform="rotate(90)"/>
+      <use href="#setor" transform="rotate(180)"/><use href="#setor" transform="rotate(270)"/>
+    </g>
+  </g>
+    </g>
+    <radialGradient id="papel" cx=".4" cy=".31" r=".7">
+      <stop stop-color="#fff9e2"/><stop offset=".6" stop-color="#f6e4b7"/>
+      <stop offset=".89" stop-color="#e7c689"/><stop offset="1" stop-color="#bc8c51"/>
+    </radialGradient>
+    <radialGradient id="sombra">
+      <stop offset=".69" stop-color="#030d09" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#030d09" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fio" x2="0" y2="1">
+      <stop stop-color="#e7bd73"/><stop offset=".3" stop-color="#ffedb1"/>
+      <stop offset=".77" stop-color="#c08f4f"/><stop offset="1" stop-color="#59371a"/>
+    </linearGradient>
+    <pattern id="trama" width="5" height="6" patternUnits="userSpaceOnUse">
+      <rect width="5" height="6" fill="url(#fio)"/>
+      <path d="M-1 1 0 0M0 6 5 0M5 6 6 5" stroke="#633714" stroke-width="1.6"/>
+      <path d="M-1 5 4 0M4 6 6 4" stroke="#9d5f1f" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="seda">
+      <stop stop-color="#fff"/><stop offset=".82" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fim"><rect width="720" height="508" fill="url(#seda)"/></mask>
+    <g id="eixo">
+      <rect x="-7" y="3" width="235" height="6" rx="3" fill="#0d0d04" opacity=".48"/>
+      <rect x="-7" width="235" height="6" rx="3" fill="url(#trama)"/>
+      <path d="M212 0v6m3-6v6m3-6v6m3-6v6" stroke="#76461d" stroke-width="2"/>
+      <path d="M213 0v5m3-5v5m3-5v5m3-5v5" stroke="#f9d991"/>
+    </g>
+    <g id="registro" fill="none" stroke="#e8c688">
+      <circle r="56" stroke-width=".9"/>
+      <circle r="52" stroke-width=".55"/>
+      <path d="M0-62v12M0 62V50M-62 0h12M62 0H50"/>
+      <path d="M56 0h51" stroke-dasharray="2.5 3.5"/>
+      <circle cx="108" r="2.5" fill="#edce8a"/>
+    </g>
+    <!-- O centro do papel e os dois ilhoses pertencem ao eixo y=0. -->
+    <g id="papelao">
+      <circle cy="5" r="168" fill="#593d23"/>
+      <circle cy="2.5" r="168" fill="#b88b55"/>
+      <circle r="168" fill="url(#papel)" stroke="#fbdfac" stroke-width="1.5"/>
+      <use href="#optical-rim" transform="translate(-168 -168) scale(1.12)"/>
+    </g>
+    <g id="galhos">
+      <use href="#papelao"/>
+      <use href="#optical-branches" transform="translate(-168 -168) scale(1.12)"/>
+    </g>
+    <g id="folhas">
+      <use href="#optical-leaves" transform="translate(-168 -168) scale(1.12)"/>
+    </g>
+    <g id="verso">
+      <use href="#papelao"/>
+      <use href="#folhas"/>
+    </g>
+  </defs>
+
+  <!-- As duas faces, em tinta clara, compartilham o mesmo registro. -->
+  <g id="amostras" opacity=".78">
+    <use href="#registro" x="98" y="126"/>
+    <use href="#registro" x="98" y="382"/>
+    <g style="--tinta:#f3d394;--traco:#f3d394">
+      <use href="#optical-branches" transform="translate(38 66) scale(.4)"/>
+    </g>
+    <g style="--tinta:#f3d394;--traco:#554a29">
+      <use href="#optical-leaves" transform="translate(38 325) scale(.4)"/>
+    </g>
+  </g>
+
+  <!-- O instrumento e as divisões gravadas ao redor da peça. -->
+  <g id="mostrador" transform="translate(370 254)">
+    <use href="#limbo" transform="scale(.56)"/>
+    <g stroke="#edcb7e" fill="none" stroke-width=".75">
+      <circle r="255" opacity=".32"/>
+      <circle r="260" opacity=".25" stroke-dasharray="1.5 6"/>
+      <path opacity=".44" d="M0-246V246M-9-222l9-9 9 9-9 9Z M-9 222l9-9 9 9-9 9Z"/>
+      <circle cy="-222" r="2.6" fill="#f2cf8b"/><circle cy="222" r="2.6" fill="#f2cf8b"/>
+    </g>
+  </g>
+  <circle id="sombra-disco" cx="370" cy="270" r="205" fill="url(#sombra)"/>
+  <g transform="translate(370 254)">
+    <use href="#galhos"/>
+    <use href="#folhas"/>
+  </g>
+  <g id="fios" mask="url(#fim)">
+    <use href="#eixo" transform="translate(0 251)"/>
+    <use href="#eixo" transform="translate(740 251) scale(-1 1)"/>
+  </g>
+</svg>

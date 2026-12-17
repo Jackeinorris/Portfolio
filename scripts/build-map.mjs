@@ -58,9 +58,28 @@ for (const [width, folder, files] of groups) {
   }
 }
 
-// Adapta apenas NodeThumbnail antes de compilar. Não modificar o projeto acadêmico
-// nem substituir URLs no JS minificado, que também contém as imagens dos painéis.
+// As adaptações são exclusivas da edição do portfólio. O projeto acadêmico e
+// a navegação entre o mapa e as fichas continuam independentes desta saída.
+const portfolioUrl = "/#museu";
+const portfolioCss = await readFile(new URL("./map-portfolio.css", import.meta.url), "utf8");
+const backIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>`;
+const portfolioLink = `{!selectedNode && <a className="portfolio-return" href="${portfolioUrl}"
+          aria-label="Voltar ao portfólio">
+          ${backIcon}<span>Portfólio</span>
+        </a>}`;
+
+function replaceOnce(source, target, replacement) {
+  if (source.split(target).length !== 2) {
+    throw new Error("A entrada do museu mudou. Revise o retorno ao portfólio em " + target);
+  }
+  return source.replace(target, replacement);
+}
+
 let adapted = false;
+let styled = false;
 const result = await build({
   root: source,
   base: "/mapa/",
@@ -75,10 +94,18 @@ const result = await build({
   },
   plugins: [
     {
-      name: "portfolio-map-thumbnails",
+      name: "portfolio-map",
       enforce: "pre",
       transform(code, id) {
+        if (id.endsWith("/src/styles.css")) {
+          styled = true;
+          return code + "\n" + portfolioCss;
+        }
         if (!id.endsWith("/src/App.tsx")) return;
+        code = replaceOnce(code, "<MuseumMark/>", portfolioLink + "\n        <MuseumMark/>");
+        // Preserve o botão da ficha, inclusive o foco e o histórico de returnFromExhibit.
+        code = replaceOnce(code, ">← Voltar ao mapa</button>",
+          `>${backIcon}<span>Voltar ao mapa</span></button>`);
         const component = code.match(/function NodeThumbnail\([\s\S]*?\n\}/)?.[0];
         const target = /<img src=\{import\.meta\.env\.BASE_URL \+ media\.localPath\}[^\n]*?alt=""[^\n]*?\/>/g;
         const images = component?.match(target);
@@ -101,9 +128,19 @@ const result = await build({
 });
 
 if (!adapted) throw new Error("O mapa foi compilado sem miniaturas.");
+if (!styled) throw new Error("A folha de estilos do mapa mudou. Revise o retorno ao portfólio.");
 const dest = path.join(root, "mapa");
 const html = result.output.find(file => file.fileName === "index.html");
 if (!html) throw new Error("O Vite não gerou a entrada do mapa.");
+// O Vite mistura quebras do checkout Windows com as geradas ao mover o script.
+const page = replaceOnce(Buffer.from(html.source).toString("utf8").replace(/\r+\n/g, "\n"),
+  '<a href="/">Voltar ao portfólio</a>', `<a href="${portfolioUrl}">Voltar ao portfólio</a>`);
+// A entrada precisa aceitar a transição da home antes do carregamento do CSS.
+// As transições entre fichas continuam sob controle do próprio mapa.
+const entry = replaceOnce(page, "    <style>", `    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }`);
 for (const file of result.output) {
   if (file.fileName === "index.html") continue;
   const output = path.join(dest, file.fileName);
@@ -113,8 +150,6 @@ for (const file of result.output) {
       (await readFile(output, "utf8")).replaceAll("\r\n", "\n") === content) continue;
   await writeFile(output, content);
 }
-// O Vite mistura quebras do checkout Windows com as geradas ao mover o script.
-const entry = Buffer.from(html.source).toString("utf8").replace(/\r+\n/g, "\n");
 // A recuperação da entrada precisa funcionar mesmo quando o módulo do Vite falha.
 if (entry.includes('src="/mapa/entrada.js"')) {
   await writeFile(path.join(dest, "entrada.js"), await readFile(path.join(source, "public", "entrada.js")));

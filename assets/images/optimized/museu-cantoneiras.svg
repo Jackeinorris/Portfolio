@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none">
+  <!-- Cantoneiras da prancha. O quadrante graduado e a folha retomam o taumatrópio. -->
+  <defs>
+    <linearGradient id="latao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+      <stop stop-color="#835729"/>
+      <stop offset=".24" stop-color="#f3ce85"/>
+      <stop offset=".5" stop-color="#e0b067" stop-opacity=".75"/>
+      <stop offset=".97" stop-color="#ba8c47" stop-opacity="0"/>
+    </linearGradient>
+    <g id="folha" stroke="#eac581" stroke-linecap="round">
+      <path d="M0 0C-10-7-5-15 1-22C2-14 12-7 0 0Z" fill="#dbaa5f" fill-opacity=".23"/>
+      <path d="M0 1Q2-10 1-18 M1-6l4-5 M1-10l-4-5"/>
+    </g>
+    <g id="canto" stroke="url(#latao)">
+      <path d="M1 128V55A54 54 0 0 1 55 1H128" stroke-width="1.5"/>
+      <path d="M6 128V55A49 49 0 0 1 55 6H128"/>
+      <path d="M12 55A43 43 0 0 1 55 12" stroke-width="5" stroke-dasharray="1 3.15"/>
+      <path d="M19 53A34 34 0 0 1 53 19 M15 56H24M56 15V24 M25 25L49 49" stroke-width="1.25"/>
+      <g transform="translate(47 47) rotate(-45)">
+        <use href="#folha" transform="scale(.78)"/>
+        <use href="#folha" transform="rotate(60) scale(.59)"/>
+        <use href="#folha" transform="rotate(-60) scale(.59)"/>
+      </g>
+      <circle transform="translate(52 52)" r="1.5" fill="#f2c179" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#canto"/>
+  <use href="#canto" transform="translate(320 0) scale(-1 1)"/>
+  <use href="#canto" transform="translate(0 320) scale(1 -1)"/>
+  <use href="#canto" transform="translate(320 320) scale(-1 -1)"/>
+</svg>

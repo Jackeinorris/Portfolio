@@ -2,7 +2,7 @@
 const logo = document.querySelector(".logo");
 const hero = document.querySelector(".hero");
 
-if (hero && logo) {
+if (hero && logo && "IntersectionObserver" in window) {
   const threshold = 0.2;
   const observer = new IntersectionObserver(
     ([entry]) => {
@@ -11,6 +11,57 @@ if (hero && logo) {
     { threshold }
   );
   observer.observe(hero);
+}
+
+// Uma demonstração por passagem. O link para o mapa continua ativo durante o giro.
+const plate = document.querySelector(".museum-art");
+if (plate && "IntersectionObserver" in window) {
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  // Na volta pelo link Portfólio, deixe a árvore completa até a próxima passagem.
+  const returning = location.hash === "#museu" && document.referrer.startsWith(location.origin + "/mapa/");
+  if (returning) {
+    document.getElementById("museu").scrollIntoView({ behavior: "instant" });
+  }
+  let played = returning;
+  let pending;
+  const spin = () => {
+    played = true;
+    plate.classList.add("is-spinning");
+  };
+  const stop = () => {
+    cancelAnimationFrame(pending);
+    plate.classList.remove("is-spinning");
+  };
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries[entries.length - 1];
+    if (!entry.isIntersecting) {
+      stop();
+      played = false;
+    } else if (entry.intersectionRatio < 0.6) {
+      cancelAnimationFrame(pending);
+    } else if (!played && motion.matches && !document.hidden) {
+      // Deixe a primeira pintura terminar antes de iniciar o relógio do giro.
+      pending = requestAnimationFrame(() => {
+        pending = requestAnimationFrame(spin);
+      });
+    }
+  }, { threshold: [0, 0.6] });
+
+  plate.addEventListener("animationend", (event) => {
+    if (event.animationName === "turn-disc") stop();
+  });
+  const watch = () => {
+    if (document.hidden || !motion.matches) {
+      observer.disconnect();
+      stop();
+    } else {
+      observer.observe(plate);
+    }
+  };
+  // Espera as duas faces do SVG, inclusive ao abrir a página direto em #museu.
+  window.addEventListener("load", watch, { once: true });
+  document.addEventListener("visibilitychange", watch);
+  motion.addEventListener?.("change", watch);
 }
 
 // Lazy-load video players: show thumbnail first, replace with iframe on click
@@ -28,6 +79,8 @@ function loadVideo(el) {
   iframe.title = `Vídeo: ${el.dataset.title || el.querySelector("img")?.alt || "player de vídeo"}`;
   iframe.loading = "lazy";
   iframe.frameBorder = "0";
+  const archiveWork = el.closest(".archive .work");
+  archiveWork?.classList.add("work--playing");
   el.replaceChildren(iframe);
   el.classList.remove("work-lazy");
   // Depois de abrir o vídeo, ofereça o link direto se a plataforma bloquear a incorporação.
@@ -35,8 +88,16 @@ function loadVideo(el) {
   if (externalLink) {
     externalLink.textContent = youtubeId ? "Abrir no YouTube ↗" : "Abrir no Vimeo ↗";
   }
-  // No trailer, mantenha o foco inicial no botão Fechar do diálogo.
-  if (!el.closest("dialog")) iframe.focus({ preventScroll: Boolean(externalLink) });
+  // Aguarde a linha assumir o tamanho do vídeo antes de ajustar a rolagem.
+  if (archiveWork) {
+    iframe.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      iframe.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+  } else if (!el.closest("dialog")) {
+    // No trailer, mantenha o foco inicial no botão Fechar do diálogo.
+    iframe.focus({ preventScroll: Boolean(externalLink) });
+  }
 }
 
 // O gatilho semântico/de teclado é o <button class="play-btn"> interno (dispara
