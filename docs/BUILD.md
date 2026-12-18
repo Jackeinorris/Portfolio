@@ -31,6 +31,28 @@ Edite a barra em `renderHeader`, em `scripts/build-site.mjs`. O comando `npm run
 
 Rode o build também depois de editar os arquivos em `css/` ou `js/`, a rubrica ou o PDF do currículo. O gerador calcula a versão pelo conteúdo, inclusive no Teleprompter e no redirecionador de ensaios. Os nomes com hash de `mapa/assets/` continuam sob controle do Vite.
 
+## Chamada do último ensaio
+
+Edite `ensaios/posts/posts.json` e o Markdown. Rode `npm run build`. A home, a lista e o RSS usam a mesma ordem de publicação, da data mais recente para a mais antiga. Em caso de empate, vale a ordem no JSON. Para preparar um texto sem publicá-lo, use `draft: true`. Uma data futura por si só não agenda a publicação.
+
+O campo opcional `homeTeaser` completa “No último ensaio, falo de…” no perfil. Escreva apenas a continuação, sem o link. Asteriscos simples marcam itálico e duplos marcam negrito.
+
+```json
+{
+  "homeTeaser": "como a catarse pode esvaziar a crítica social de *Uma Noite de Crime: Anarquia*"
+}
+```
+
+Se o campo estiver ausente ou em branco, a chamada usa a pergunta de `openingQuestion`. Se ela também estiver vazia, usa o título. Ao retirar o último ensaio, o anterior volta ao destaque. Com a lista vazia, o link leva a `/ensaios/`.
+
+Mantenha um único `<p data-latest-essay>` em `index.html`. O build substitui o conteúdo desse parágrafo. Confira `/#perfil`, `/ensaios/` e `/ensaios/feed.xml` na prévia.
+
+## Currículo Fotogramas
+
+A matriz editável de 18 de dezembro de 2026 está no arquivo privado `curriculo-fotogramas-2026-12-18.zip`, guardado fora do repositório. O ZIP contém HTML, CSS, fontes, licenças, imagens, PDF de referência e instruções de impressão e conferência. Preserve uma cópia por edição. Um clone do portfólio só traz o PDF final.
+
+Extraia a matriz em uma pasta privada. Siga o `LEIA-ME.md` para imprimir com Node e um navegador Chromium local. Confira o texto, as imagens e os links em uma única página A4. Para trocar o download, copie somente o PDF aprovado para `assets/docs/curriculo-j-v-dias.pdf`, rode `npm run build` e teste o link em `/about`. O gerador legado `scripts/build-cv.py` preserva o modelo anterior.
+
 ## Leitura dos ensaios
 
 Em `ensaios/posts/posts.json`, use `openingQuestion` para a pergunta de abertura e `openingText` para a frase que a contextualiza. Se faltar a frase, o gerador usa `excerpt`, que continua sendo o resumo da lista, dos metadados e do RSS. O primeiro `: ` do título separa o subtítulo. Uma ficha ou aviso em itálico no primeiro parágrafo desloca a capitular para o parágrafo seguinte.
@@ -78,7 +100,9 @@ Execute `npm run build` ao alterar o componente para atualizar as versões dos a
 ## Publicação e remoção de ensaios
 
 - `slug` deve ser único e conter apenas letras minúsculas sem acentos, números e hífens. `index` e `post` são reservados.
-- Ensaios publicados precisam de título, resumo, data válida em `YYYY-MM-DD`, lista de tags e arquivo `<slug>.md`.
+- Ensaios publicados precisam de título, resumo, data válida em `YYYY-MM-DD`, lista de tags e arquivo `<slug>.md` com conteúdo.
+- Coloque cada figura em sua própria linha, por exemplo `![Descrição](../assets/images/optimized/cena.jpg "Legenda")`. Use caminhos sem espaços. Se a figura for inválida, a mensagem indica o arquivo e a linha.
+- Cada chave em `montages` precisa corresponder ao nome de uma figura no Markdown. Confira a extensão, as dimensões e as descrições dos quadros antes de publicar.
 - Imagens de capa devem apontar para arquivos existentes do site, com caminho relativo à pasta `ensaios`. O vídeo opcional deve usar uma URL de vídeo do Vimeo.
 - Rascunhos podem ter conteúdo editorial incompleto; precisam de slug válido e único e `draft: true`.
 - Remover uma entrada do JSON, trocar seu slug ou marcar como rascunho remove o HTML antigo gerado no próximo build bem-sucedido. O Markdown original é preservado.

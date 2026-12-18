@@ -71,7 +71,7 @@ Site estático em pt-BR, sem framework: HTML escrito à mão, CSS e JavaScript v
 - O build e o deploy habituais usam a versão compilada do mapa que está no Git e dispensam o repositório React.
 - Geradas: `ensaios/index.html`, `ensaios/<slug>.html`, `ensaios/feed.xml`, `sitemap.xml` e `robots.txt`.
 - Fonte dos ensaios: `ensaios/posts/posts.json` e `ensaios/posts/*.md`. Nunca edite os HTMLs gerados diretamente. O campo opcional `coverAlt` descreve a capa para leitores de tela (índice e post); sem ele o build usa `alt=""` — nunca repita o título no alt.
-- A cada publicação, atualize também a chamada em `index.html`, na seção `#perfil`. Complete “No último ensaio, falo de…” com o tema em poucas palavras e confira se o link leva ao primeiro ensaio de `/ensaios/`.
+- A [chamada do último ensaio](BUILD.md#chamada-do-último-ensaio) em `/#perfil` acompanha a lista e o RSS a cada build. Use `homeTeaser` em `posts.json` para completar “No último ensaio, falo de…”. Sem esse campo, entra a pergunta ou o título. Preserve o marcador `data-latest-essay` na home.
 
 `scripts/build-site.mjs` mantém canonicals, sitemap, feed e JSON-LD. Novas páginas de topo precisam ser registradas em `TOP_LEVEL_PAGES`; páginas em `projects/` são descobertas automaticamente.
 
@@ -93,7 +93,7 @@ npm run deploy
 - `npm run serve` abre a prévia em `http://localhost:3000` e simula URLs sem extensão.
 - `npm run check:site` valida o pacote da edição local. `npm run preview` serve esse pacote isolado na porta 3001, com o Worker local. Consulte [a conferência do pacote](BUILD.md#como-conferir-o-pacote) para os critérios de inclusão e a diferença entre a prévia e a publicação.
 - Imagens de produção devem ir para `assets/images/optimized/`, normalmente pelo comando `optimize-image`.
-- O currículo do Sobre usa a opção B, Fotogramas. O subtítulo é “Câmera, arte e pós-produção”. Preserve o crédito de direção de arte em Máquina de Guerra e a composição dos cinco cartazes de Aprendi Vivendo. O estudo editável fica em `output/curriculo/` na máquina local, com instruções em `LEIA-ME.md`. O script `scripts/build-cv.py` gera a versão anterior.
+- O currículo do Sobre usa a opção B, [Fotogramas](BUILD.md#currículo-fotogramas). O subtítulo é “Câmera, arte e pós-produção”. Preserve o crédito de direção de arte em Máquina de Guerra e a composição dos cinco cartazes de Aprendi Vivendo. A matriz portátil está no acervo privado, fora da árvore servida. O estudo original fica em `output/curriculo/`. O script legado `scripts/build-cv.py` gera a versão anterior.
 - Para atualizar o download do Sobre, copie o PDF revisado para `assets/docs/curriculo-j-v-dias.pdf` e rode `npm run build`. O build atualiza a versão do link em `about.html` a partir do conteúdo do PDF. Confira o download local em `/about`.
 
 Não há lint nem CI. `npm test` roda os testes do build, do Worker de vídeos e da trava de deploy. Para mudanças de site, rode `npm run build`, `git diff --check` e faça uma prévia local; depois commit, `git push` e `npm run deploy`.

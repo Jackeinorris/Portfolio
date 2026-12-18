@@ -1,3 +1,5 @@
+"""Gerador legado do currículo anterior a Fotogramas. Veja docs/BUILD.md."""
+
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -302,7 +304,7 @@ def build(output):
 
 
 def main():
-    parser = ArgumentParser(description="Gera o currículo audiovisual em PDF.")
+    parser = ArgumentParser(description="Gera apenas o modelo antigo do currículo, anterior a Fotogramas.")
     parser.add_argument(
         "--output",
         type=Path,
@@ -310,7 +312,10 @@ def main():
         help=f"Arquivo de saída (padrão: {DEFAULT_OUTPUT})",
     )
     args = parser.parse_args()
-    build(args.output.resolve())
+    output = args.output.resolve()
+    if output == (ROOT / "assets" / "docs" / "curriculo-j-v-dias.pdf").resolve():
+        parser.error("Este gerador legado não pode substituir o currículo do Sobre. Use a matriz privada Fotogramas.")
+    build(output)
 
 
 if __name__ == "__main__":

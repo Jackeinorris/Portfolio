@@ -89,6 +89,50 @@ function siteImageExists(relative) {
   return image.startsWith(ROOT + path.sep) && fs.existsSync(image) && fs.statSync(image).isFile();
 }
 
+function validateMontage(imagePath, montage, fail) {
+  const { widths, height, alts } = montage ?? {};
+  const source = imageDimensions(imagePath);
+  if (!source) fail("Não foi possível ler as dimensões da imagem.");
+  const valid = (n) => Number.isSafeInteger(n) && n > 0;
+  if (!Array.isArray(widths) || widths.length !== 2 || !widths.every(valid) || widths[0] + widths[1] > source.width) {
+    fail(`Informe em widths duas larguras inteiras positivas que caibam nos ${source.width} px da imagem.`);
+  }
+  if (!Array.isArray(alts) || ![2, 4].includes(alts.length) || !alts.every((a) => typeof a === "string" && a.trim())) {
+    fail("Preencha alts com uma descrição para cada um dos dois ou quatro quadros.");
+  }
+  if (!valid(height) || height * alts.length / 2 > source.height) {
+    fail(`Informe em height uma altura inteira positiva por quadro. As linhas devem caber nos ${source.height} px da imagem.`);
+  }
+}
+
+function validateEssayBody(post, text, fail) {
+  const file = `ensaios/posts/${post.slug}.md`;
+  if (!text.trim()) fail(`${file}:1 O ensaio está vazio. Escreva o texto ou marque draft como true.`);
+  const { montages = {} } = post;
+  if (!montages || typeof montages !== "object" || Array.isArray(montages)) {
+    fail("Em posts.json, use um objeto com os nomes das imagens como chaves de montages.");
+  }
+  const unused = new Set(Object.keys(montages));
+  for (const [index, line] of text.split(/\r?\n/).entries()) {
+    if (!line.includes("![")) continue;
+    const at = `${file}:${index + 1}`;
+    const figure = line.trim().match(FIGURE_LINE);
+    if (!figure) {
+      fail(`${at} Figura inválida. Use uma linha só para ![descrição](../assets/images/optimized/foto.jpg "Legenda"), sem espaços no caminho.`);
+    }
+    const image = figure[2];
+    if (!siteImageExists(image)) fail(`${at} Imagem da figura não encontrada em ${image}.`);
+    const name = path.basename(image);
+    if (Object.hasOwn(montages, name)) {
+      unused.delete(name);
+      validateMontage(image, montages[name], (reason) => fail(`${at} Confira montages["${name}"] em posts.json. ${reason}`));
+    }
+  }
+  for (const name of unused) {
+    fail(`Em posts.json, montages["${name}"] não corresponde a nenhuma figura de ${file}. Use o nome exato da imagem, sem a pasta.`);
+  }
+}
+
 function validatePosts(posts) {
   if (!Array.isArray(posts)) throw new Error("posts.json must contain an array.");
   const slugs = new Set();
@@ -110,7 +154,7 @@ function validatePosts(posts) {
       ? new Date(`${post.date}T12:00:00Z`) : null;
     if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== post.date) fail("invalid date; use YYYY-MM-DD.");
     if (!Array.isArray(post.tags) || post.tags.some((tag) => typeof tag !== "string" || !tag.trim())) fail("tags must be an array of non-empty strings.");
-    for (const field of ["coverImage", "coverAlt", "coverPosition", "coverCaption", "openingQuestion", "openingText", "indexTopic", "searchTerms", "videoUrl", "location"]) {
+    for (const field of ["coverImage", "coverAlt", "coverPosition", "coverCaption", "openingQuestion", "openingText", "homeTeaser", "indexTopic", "searchTerms", "videoUrl", "location"]) {
       if (post[field] !== undefined && typeof post[field] !== "string") fail(`${field} must be a string.`);
     }
     if (post.coverImage && !siteImageExists(post.coverImage)) fail("coverImage must reference an existing site image.");
@@ -121,17 +165,11 @@ function validatePosts(posts) {
         fail("coverCropWidth must fit the cover image.");
       }
     }
-    if (post.montages !== undefined && (!post.montages || typeof post.montages !== "object" || Array.isArray(post.montages))) {
-      fail("montages must be an object keyed by image filename.");
-    }
     if (post.videoUrl && !/^https?:\/\/(?:www\.)?vimeo\.com\/\d+(?:[/?#].*)?$/.test(post.videoUrl)) fail("videoUrl must be a Vimeo video URL.");
     const file = path.join(POSTS_DIR, `${post.slug}.md`);
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) fail("missing markdown file.");
     const text = fs.readFileSync(file, "utf8");
-    for (const line of text.split(/\r?\n/)) {
-      const figure = line.trim().match(FIGURE_LINE);
-      if (figure && !siteImageExists(figure[2])) fail(`figure image not found: ${figure[2]}`);
-    }
+    validateEssayBody(post, text, fail);
     markdown.set(post.slug, text);
   }
   return markdown;
@@ -274,9 +312,16 @@ function absoluteUrl(url) {
   return `${SITE_URL}/${url.replace(/^\.\.\//, "").replace(/^\.\//, "")}`;
 }
 
+// A lista, o texto e o RSS reutilizam as mesmas dimensões só durante este build.
+const dimensions = new Map();
 function imageDimensions(imagePath) {
   if (!imagePath) return null;
   const local = path.normalize(path.join(ENSAIOS_DIR, imagePath));
+  if (!dimensions.has(local)) dimensions.set(local, readImageDimensions(local));
+  return dimensions.get(local);
+}
+
+function readImageDimensions(local) {
   if (!fs.existsSync(local)) return null;
 
   const buffer = fs.readFileSync(local);
@@ -760,13 +805,6 @@ function frameSequence(imagePath, montage) {
   if (!montage) return "";
   const { widths, height, alts } = montage;
   const source = imageDimensions(imagePath);
-  const valid = (n) => Number.isSafeInteger(n) && n > 0;
-  if (!source || !Array.isArray(widths) || widths.length !== 2 || !widths.every(valid) ||
-      widths[0] + widths[1] > source.width || !valid(height) || !Array.isArray(alts) ||
-      ![2, 4].includes(alts.length) || !alts.every((a) => typeof a === "string" && a.trim()) ||
-      height * alts.length / 2 > source.height) {
-    throw new Error(`Invalid montage dimensions or descriptions for ${imagePath}`);
-  }
   const frames = alts.map((alt, index) => {
     const width = widths[index % 2];
     const style = `aspect-ratio:${width}/${height};--frame-width:${source.width / width * 100}%;--x:${index % 2 ? 100 : 0}%;--y:${index > 1 ? 100 : 0}%`;
@@ -1033,6 +1071,27 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 }
 
+function latestEssayText(post) {
+  if (!post) return 'Escrevo sobre cinema. <a href="/ensaios/">Ver ensaios</a>.';
+  const intro = "Toda semana escrevo sobre cinema.";
+  const link = (text) => `<a href="/ensaios/${post.slug}">${text}</a>`;
+  const end = (text) => /[.!?…]$/.test(text) ? "" : ".";
+  const teaser = post.homeTeaser?.trim();
+  if (teaser) return `${intro} No último ensaio, falo de ${link(inlineEmphasis(teaser))}${end(teaser)}`;
+  const question = post.openingQuestion?.trim();
+  if (question) return `${intro} ${link(escapeHtml(question))} É a pergunta do meu último ensaio.`;
+  const title = post.title.trim();
+  return `${intro} Meu ensaio mais recente é ${link(escapeHtml(title))}${end(title)}`;
+}
+
+function withLatestEssay(html, latest) {
+  const slot = /<p data-latest-essay>(?:(?!<p\b)[\s\S])*?<\/p>/g;
+  if (html.match(slot)?.length !== 1) {
+    throw new Error("index.html precisa de um único parágrafo <p data-latest-essay> na seção de perfil.");
+  }
+  return html.replace(slot, () => `<p data-latest-essay>${latestEssayText(latest)}</p>`);
+}
+
 function upsertCanonical(file, href) {
   const text = read(file);
   const newline = text.includes("\r\n") ? "\r\n" : "\n";
@@ -1087,7 +1146,8 @@ outputs.set("robots.txt", renderRobots());
 
 for (const page of TOP_LEVEL_PAGES) {
   if (!page.file) continue;
-  const html = upsertCanonical(page.file, `${SITE_URL}${page.loc}`);
+  let html = upsertCanonical(page.file, `${SITE_URL}${page.loc}`);
+  if (page.section === "home") html = withLatestEssay(html, published[0]);
   outputs.set(page.file, withNavigation(html, page.section, page.current));
 }
 
