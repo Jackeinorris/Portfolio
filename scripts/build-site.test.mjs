@@ -169,6 +169,7 @@ test("links to the museum from essay footers and lists the map once in the sitem
 });
 
 for (const [route, cover, title] of [
+  ["/", "og-home-sala.jpg", /J\. V\. Dias/i],
   ["/mapa/", "og-museu-da-ilusao.jpg", /Museu da Ilusão/i],
   ["/teleprompter/", "og-teleprompter.jpg", /Teleprompter/i],
   ["/ensaios/", "og-ensaios.jpg", /Ensaios/i],
