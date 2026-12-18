@@ -135,9 +135,32 @@ if (!html) throw new Error("O Vite não gerou a entrada do mapa.");
 // O Vite mistura quebras do checkout Windows com as geradas ao mover o script.
 const page = replaceOnce(Buffer.from(html.source).toString("utf8").replace(/\r+\n/g, "\n"),
   '<a href="/">Voltar ao portfólio</a>', `<a href="${portfolioUrl}">Voltar ao portfólio</a>`);
+// A prévia pertence ao portfólio e precisa estar disponível antes de iniciar o React.
+const mapUrl = "https://jvdiasfilms.com.br/mapa/";
+const shareTitle = "Museu da Ilusão | Mapa interativo do pré-cinema";
+const shareDescription = "Explore 19 fichas sobre as origens do cinema. Concepção do mapa, interface e desenvolvimento por J. V. Dias.";
+const shareImage = new URL("/assets/images/optimized/og-museu-da-ilusao.jpg", mapUrl).href;
+const shareAlt = "Lanterna mágica em gravura dourada, entre o taumatrópio e o zootrópio sobre fundo verde.";
+
 // A entrada precisa aceitar a transição da home antes do carregamento do CSS.
 // As transições entre fichas continuam sob controle do próprio mapa.
-const entry = replaceOnce(page, "    <style>", `    <style>
+const entry = replaceOnce(page, "    <style>", `    <link rel="canonical" href="${mapUrl}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="${mapUrl}">
+    <meta property="og:title" content="${shareTitle}">
+    <meta property="og:description" content="${shareDescription}">
+    <meta property="og:image" content="${shareImage}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${shareAlt}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${shareTitle}">
+    <meta name="twitter:description" content="${shareDescription}">
+    <meta name="twitter:image" content="${shareImage}">
+    <meta name="twitter:image:alt" content="${shareAlt}">
+    <style>
       @media (prefers-reduced-motion: no-preference) {
         @view-transition { navigation: auto; }
       }`);

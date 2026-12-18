@@ -430,7 +430,8 @@ function renderHeader(section, current = "page") {
   const essays = link("essays", "/ensaios/", "Ensaios");
   const teleprompter = link("teleprompter", "/teleprompter/", "Teleprompter");
   const about = link("about", "/about", "Sobre");
-  const contact = link("contact", home ? "#contact" : "/#contact", "Contato " + arrow("M5 19 19 5M5 5h14v14"));
+  const localContact = home || section === "about";
+  const contact = link("contact", localContact ? "#contact" : "/#contact", "Contato " + arrow("M5 19 19 5M5 5h14v14"));
   const museum = '<a href="/mapa/">Museu da Ilusão</a>';
   const museumShort = '<a href="/mapa/" aria-label="Museu da Ilusão">Museu</a>';
   const signature = `<a class="nav-signature" href="${home ? "#top" : "/"}" aria-label="J. V. Dias, início"><svg viewBox="105 33 1130 320" aria-hidden="true" focusable="false"><use href="${RUBRICA}#rubrica"/></svg></a>`;
@@ -607,6 +608,10 @@ function renderEssayIndex(posts, markdown) {
     };
   });
   const hasArchive = essays.length > 1;
+  const shareTitle = "Ensaios de cinema | J. V. Dias";
+  const shareDescription = "Como um prato quebrado ganha o peso de uma revolta? O que aproxima um videoclipe de um videogame? Escolha um ensaio pela pergunta.";
+  const shareImage = `${SITE_URL}/assets/images/optimized/og-ensaios.jpg`;
+  const shareAlt = "Ensaios, com cenas de Carlota Joaquina, O Couraçado Potemkin e KPop Demon Hunters.";
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -619,11 +624,20 @@ function renderEssayIndex(posts, markdown) {
   <link rel="canonical" href="${SITE_URL}/ensaios/">
 
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="${SITE_URL}/ensaios/">
-  <meta property="og:title" content="Ensaios — J. V. Dias">
-  <meta property="og:description" content="Ensaios sobre cinema, direção visual, 3D e processo criativo.">
-  <meta property="og:image" content="${SITE_URL}/assets/images/optimized/og-jvdias.jpg">
+  <meta property="og:title" content="${escapeAttr(shareTitle)}">
+  <meta property="og:description" content="${escapeAttr(shareDescription)}">
+  <meta property="og:image" content="${shareImage}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeAttr(shareAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeAttr(shareTitle)}">
+  <meta name="twitter:description" content="${escapeAttr(shareDescription)}">
+  <meta name="twitter:image" content="${shareImage}">
+  <meta name="twitter:image:alt" content="${escapeAttr(shareAlt)}">
   ${structuredDataScript(essayIndexStructuredData(posts))}
 
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
