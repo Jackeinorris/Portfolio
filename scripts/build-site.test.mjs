@@ -108,7 +108,7 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   assert.deepEqual(f.snapshot(), first);
 });
 
-for (const slug of ["aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga"]) {
+for (const slug of ["aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
   test(`versions the ${slug} stylesheet and script independently`, (t) => {
     const f = fixture(t);
     const file = `projects/${slug}.html`;
