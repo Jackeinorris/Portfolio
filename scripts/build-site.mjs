@@ -456,7 +456,7 @@ function withNavigation(html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
   return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
     () => renderHeader(section, current).replaceAll("\n", newline))
-    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|filmes|aprendi-vivendo)\.css|js\/(?:main|aprendi-vivendo)\.js|assets\/images\/optimized\/rubrica\.svg)(?:\?v=[a-z\d-]+)?(?=["#])/g,
+    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|filmes|aprendi-vivendo|vr-zen-garden)\.css|js\/(?:main|aprendi-vivendo|vr-zen-garden)\.js|assets\/images\/optimized\/rubrica\.svg)(?:\?v=[a-z\d-]+)?(?=["#])/g,
       (_, base, file) => base + versioned(file));
 }
 

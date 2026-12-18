@@ -143,8 +143,11 @@
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/styles.css?v=6ffa560950">
+  <link rel="stylesheet" href="../css/filmes.css?v=7f545b4c94">
+  <link rel="stylesheet" href="../css/vr-zen-garden.css?v=194541a75b">
+  <script defer src="../js/vr-zen-garden.js?v=90c892122e"></script>
 </head>
-<body>
+<body class="zen">
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -181,91 +184,97 @@
     <script defer src="/js/navigation.js?v=f76a575b3b"></script>
   </header>
 
-  <main class="project-page" id="conteudo">
-    <a href="/#works" class="back-link">← Projetos selecionados</a>
-
-    <div class="project-opening">
-      <div class="project-intro">
-        <p class="home-label">Game VR · 2024</p>
-        <h1 class="project-title">VR Zen Garden</h1>
-        <p class="project-credit">Lead Artist · Arte 3D e efeitos visuais</p>
-        <p class="project-summary">Dirigi a produção de arte de um jardim em realidade virtual, da modelagem do cenário aos efeitos que respondem às ações do jogador.</p>
-        <div class="project-actions">
-          <a href="https://vimeo.com/1182458238" class="project-watch hero-action hero-action--primary" data-play-video="video" target="_blank" rel="noopener noreferrer">Ver demonstração</a>
-          <a href="#ficha-tecnica" class="home-link">Ficha técnica <span aria-hidden="true">↓</span></a>
+  <main id="conteudo">
+    <section class="intro garden wrap" aria-label="Apresentação">
+      <div class="copy">
+        <h1>VR Zen Garden</h1>
+        <p class="credit"><strong>Lead Artist</strong> <span>Realidade virtual</span> 2024</p>
+        <p class="lead">Modelei e texturizei o jardim em 3D. Criei os efeitos visuais que mostram ao jogador como o cenário reage a cada gesto.</p>
+        <div class="actions">
+          <a class="watch" data-demo href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank"><span class="disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg></span>Ver demonstração</a>
+          <a class="jump" href="#processo">Meu processo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
-      <div id="video" class="project-hero work-lazy" data-vimeo="1182458238" data-title="VR Zen Garden">
+
+      <figure class="island" hidden>
+        <button type="button" data-water aria-label="Tocar na água e criar ondas" aria-describedby="study">
+          <canvas width="880" height="690" aria-hidden="true"></canvas>
+          <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M1 16c0 6 22 6 22 0 0-2-3-3-6-4m-10 0c-3 1-6 2-6 4m6-1c0 2 10 2 10 0M12 2C7 9 9 11 12 11s5-2 0-9Z"/></svg>Toque na água</span>
+        </button>
+        <figcaption id="study">Miniatura criada para o portfólio.</figcaption>
+      </figure>
+      <span class="water-status sr" role="status" aria-live="polite"></span>
+    </section>
+
+    <section class="process wrap" id="processo" aria-labelledby="sobre-experiencia">
+      <div class="story">
+        <h2 id="sobre-experiencia">O jardim em jogo</h2>
+        <p>O jogador explora um jardim em realidade virtual e interage com os elementos da natureza. O projeto teve apoio do governo canadense.</p>
+
+        <h3 id="minha-atuacao">Da forma ao movimento</h3>
+        <p>Para cada peça interativa, trabalhei em duas etapas. Primeiro, defini a forma e a textura. Depois, criei o efeito que o jogador vê ao interagir com ela.</p>
+
+        <h3 id="pipeline-vr">À frente da equipe de arte</h3>
+        <p>Liderei a equipe de arte e organizei a produção dos modelos. Cuidei da unidade visual do cenário e conduzi a otimização das peças para realidade virtual.</p>
+      </div>
+      <a class="cover" data-demo href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank" aria-label="Ver demonstração de VR Zen Garden">
         <picture>
           <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/zen-thumb.jpg" alt="Tela do Zen Garden Simulator com personagem ilustrado e jardim virtual ao fundo" decoding="async" width="1200" height="685">
+          <img decoding="async" src="../assets/images/optimized/zen-thumb.jpg" alt="Capa de Zen Garden Simulator com uma figura de chapéu segurando uma flor no jardim." width="1200" height="685">
         </picture>
-        <button class="play-btn" type="button" aria-label="Reproduzir v&iacute;deo: VR Zen Garden">
-          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
-        </button>
-      </div>
-    </div>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg> Ver demonstração</span>
+      </a>
+    </section>
 
-    <div class="project-breakdown">
-      <div class="project-story">
-        <section class="project-case-section" aria-labelledby="sobre-experiencia">
-          <h2 id="sobre-experiencia">Um jardim que reage ao jogador</h2>
-          <p>Desenvolvido com apoio do governo canadense, o jogo permite explorar um jardim zen e interagir com elementos da natureza em realidade virtual.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="minha-atuacao">
-          <h2 id="minha-atuacao">Do modelo à interação</h2>
-          <p>Modelei e texturizei os elementos do jardim. Também criei os efeitos visuais que mostram ao jogador a resposta de cada interação.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="pipeline-vr">
-          <h2 id="pipeline-vr">Produção para realidade virtual</h2>
-          <p>Organizei o fluxo de trabalho da equipe de arte e conduzi a otimização dos modelos para a plataforma de realidade virtual. Parte do meu trabalho foi manter a unidade visual entre os elementos do cenário.</p>
-        </section>
-      </div>
-      <section class="project-details" aria-labelledby="ficha-tecnica">
-        <h2 id="ficha-tecnica">Ficha técnica</h2>
-        <dl>
-          <div>
-            <dt>Responsabilidades</dt>
-            <dd>Direção de arte 3D, modelagem, texturização, efeitos visuais e coordenação da produção artística.</dd>
-          </div>
-          <div>
-            <dt>Ferramentas</dt>
-            <dd>Maya, Substance Painter, Unity e C#</dd>
-          </div>
-          <div>
-            <dt>Formato</dt>
-            <dd>Jogo em realidade virtual</dd>
-          </div>
-        </dl>
-        <div class="project-links">
-          <a href="/about" class="home-link">Sobre J. V. Dias <span aria-hidden="true">→</span></a>
-          <a href="/#contact" class="home-link">Contato <span aria-hidden="true">→</span></a>
+    <section class="facts wrap" id="ficha-tecnica" aria-labelledby="credits">
+      <div>
+        <h2 id="credits">Ficha técnica</h2>
+        <div class="actions">
+          <a class="jump" href="/about">Sobre J. V. Dias <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="jump" href="/#contact">Contato <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-      </section>
-    </div>
+      </div>
+      <dl>
+        <div><dt>Função</dt><dd>Lead Artist · J. V. Dias</dd></div>
+        <div><dt>Responsabilidades</dt><dd>Direção de arte 3D, modelagem, texturização, efeitos visuais e coordenação da produção artística.</dd></div>
+        <div><dt>Ferramentas</dt><dd>Maya, Substance Painter, Unity e C#</dd></div>
+        <div><dt>Formato</dt><dd>Jogo em realidade virtual · 2024</dd></div>
+        <div><dt>Apoio</dt><dd>Governo canadense</dd></div>
+      </dl>
+    </section>
 
-    <nav class="project-nav" aria-label="Outros projetos">
-      <a href="/projects/aprendi-vivendo" class="project-nav-link project-nav-prev">
-        <picture>
-          <source srcset="../assets/images/optimized/aprendi-vivendo-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/aprendi-vivendo-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="675">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">← Anterior</span>
-          <span class="project-nav-title">Aprendi Vivendo</span>
-        </span>
-      </a>
-      <a href="/projects/coelho-vermelho" class="project-nav-link project-nav-next">
-        <picture>
-          <source srcset="../assets/images/optimized/coelho-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/coelho-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="675">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">Próximo →</span>
-          <span class="project-nav-title">Coelho Vermelho</span>
-        </span>
-      </a>
-    </nav>
+    <dialog id="video" aria-label="Demonstração de VR Zen Garden">
+      <div class="bar">
+        <a class="external" href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank">Abrir no Vimeo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" autofocus>Fechar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="screen"></div>
+    </dialog>
+
+    <div class="wrap">
+      <nav class="project-nav" aria-label="Outros projetos">
+        <a href="/projects/aprendi-vivendo" class="project-nav-link project-nav-prev">
+          <picture>
+            <source srcset="../assets/images/optimized/aprendi-vivendo-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/aprendi-vivendo-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="675">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">← Anterior</span>
+            <span class="project-nav-title">Aprendi Vivendo</span>
+          </span>
+        </a>
+        <a href="/projects/coelho-vermelho" class="project-nav-link project-nav-next">
+          <picture>
+            <source srcset="../assets/images/optimized/coelho-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/coelho-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="675">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">Próximo →</span>
+            <span class="project-nav-title">Coelho Vermelho</span>
+          </span>
+        </a>
+      </nav>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -292,7 +301,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=8352466eed"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>
 </body>
