@@ -176,8 +176,11 @@
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/styles.css?v=6ffa560950">
+  <link rel="stylesheet" href="../css/filmes.css?v=7f545b4c94">
+  <link rel="stylesheet" href="../css/aprendi-vivendo.css?v=3246cbc890">
+  <script defer src="../js/aprendi-vivendo.js?v=ccf2d96ea1"></script>
 </head>
-<body>
+<body class="av">
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -214,191 +217,407 @@
     <script defer src="/js/navigation.js?v=f76a575b3b"></script>
   </header>
 
-  <main class="project-page" id="conteudo">
-    <a href="/#works" class="back-link">← Projetos selecionados</a>
-
-    <div class="project-opening">
-      <div class="project-intro">
-        <p class="home-label">Série documental · 5 episódios · 2026</p>
-        <h1 class="project-title">Aprendi Vivendo</h1>
-        <p class="project-credit">Assistência geral</p>
-        <p class="project-summary">Em cinco diárias com Ana Maria Braga, preparei as locações, operei o monitor de direção e conferi o material gravado.</p>
-        <div class="project-actions">
-          <a href="#episodios" class="project-watch hero-action hero-action--primary">Ver os episódios <span aria-hidden="true">↓</span></a>
-          <a href="#cartazes" class="home-link">Ver cartazes <span aria-hidden="true">↓</span></a>
+  <main id="conteudo">
+    <div class="front">
+      <section class="stage wrap" aria-label="Apresentação da série">
+        <div class="portrait">
+          <h1>Aprendi <span>Vivendo</span></h1>
+          <p class="credit">Assistência geral <span>·</span> AMB Digital</p>
+          <p class="intro">Nas gravações com Ana Maria Braga, abri caminho para a câmera, operei o monitor do diretor e cuidei das mídias da série.</p>
+          <div class="actions">
+            <a class="jump" href="#bastidores">
+              Meu trabalho no set
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+            </a>
+            <a class="jump" href="#episodios">
+              Ver episódios
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="project-hero project-hero--static">
-        <picture>
-          <source srcset="../assets/images/optimized/aprendi-vivendo-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/aprendi-vivendo-thumb.jpg" alt="Ana Maria Braga em retrato da série documental Aprendi Vivendo, acompanhada pelas artes dos cinco episódios" decoding="async" fetchpriority="high" width="1200" height="675">
-        </picture>
-      </div>
-    </div>
 
-    <div class="project-breakdown">
-      <div class="project-story">
-        <section class="project-case-section" aria-labelledby="sobre-serie">
-          <h2 id="sobre-serie">Cinco diárias em duas locações</h2>
-          <p>A série reúne histórias e aprendizados de Ana Maria Braga. Gravamos em uma fazenda no interior de São Paulo, em três diárias de cerca de 14 horas, e na casa da apresentadora, em dois dias de horário comercial.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="minha-atuacao">
-          <h2 id="minha-atuacao">Do equipamento às mídias</h2>
-          <p>Respondi diretamente ao diretor. Conferi e transportei equipamentos e ajudei a montar tripés, luzes, modificadores, cabos e pontos de energia. Durante as tomadas, levei o monitor até o diretor e o operei.</p>
-          <p>Depois das gravações, copiei os cartões para o computador e o HD, conferi os arquivos e organizei as pastas e as mídias.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="apoio-set">
-          <h2 id="apoio-set">Antecipar o próximo plano</h2>
-          <p>Nos planos em movimento, eu liberava o caminho da câmera e recolocava os objetos depois da passagem da equipe. Também controlei ruídos e circulação e ajudei a devolver os ambientes ao estado original.</p>
-          <p>Entre as tomadas, corrigi desnivelamentos e instabilidades em luzes e tripés, acompanhei a carga das baterias e preparei cópias impressas dos roteiros.</p>
-        </section>
-      </div>
-      <section class="project-details" aria-labelledby="ficha-tecnica">
-        <h2 id="ficha-tecnica">Ficha técnica</h2>
-        <dl>
-          <div>
-            <dt>Produção</dt>
-            <dd>AMB Digital</dd>
+        <div class="album" role="group" aria-label="Cartazes dos cinco episódios">
+          <div class="fan">
+            <button type="button" disabled data-slot="1" aria-label="Cartaz 1, Eu gosto de gente" aria-pressed="false">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep1.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep1.jpg" alt="" width="483" height="864" decoding="async" loading="eager">
+              </picture>
+            </button>
+            <button type="button" disabled data-slot="2" aria-label="Cartaz 2, Desistir? Nunca!" aria-pressed="false">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep2.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep2.jpg" alt="" width="481" height="864" decoding="async" loading="eager">
+              </picture>
+            </button>
+            <button type="button" disabled data-slot="-2" aria-label="Cartaz 3, A vida tem que ser mais leve" aria-pressed="false">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep3.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep3.jpg" alt="" width="450" height="864" decoding="async" loading="eager">
+              </picture>
+            </button>
+            <button type="button" disabled data-slot="-1" aria-label="Cartaz 4, Raízes femininas" aria-pressed="false">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep4.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep4.jpg" alt="" width="480" height="864" decoding="async" loading="eager">
+              </picture>
+            </button>
+            <button type="button" disabled data-slot="0" aria-label="Cartaz 5, Marcas da minha história" aria-pressed="true">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep5.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep5.jpg" alt="" width="482" height="864" decoding="async" loading="eager" fetchpriority="high">
+              </picture>
+            </button>
           </div>
-          <div>
-            <dt>Direção geral</dt>
-            <dd>Fabio Arruda</dd>
+          <div class="fan-nav">
+            <button type="button" hidden data-shift="-1" aria-label="Cartaz anterior">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+            </button>
+            <div class="film-label" aria-live="polite" aria-atomic="true">
+              <small>Episódio 5 de 5</small>
+              <a href="https://www.instagram.com/reel/DZpmvlmOKLm/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 5, Marcas da minha história, no Instagram">
+                <span>Marcas da minha história</span>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+            <button type="button" hidden data-shift="1" aria-label="Próximo cartaz">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
           </div>
-          <div>
-            <dt>Equipe</dt>
-            <dd>Cerca de 10 profissionais</dd>
-          </div>
-          <div>
-            <dt>Minha função</dt>
-            <dd>Assistência geral, logística de equipamentos, monitor de direção e organização das mídias.</dd>
-          </div>
-        </dl>
-        <div class="project-links">
-          <a href="/about" class="home-link">Sobre J. V. Dias <span aria-hidden="true">→</span></a>
-          <a href="/#contact" class="home-link">Contato <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </div>
 
-    <figure class="project-series-strip">
-      <ul class="poster-strip" id="cartazes" aria-label="Cartazes dos cinco episódios">
-        <li>
-          <picture>
-            <source srcset="../assets/images/optimized/aprendi-vivendo-ep1.webp" type="image/webp">
-            <img src="../assets/images/optimized/aprendi-vivendo-ep1.jpg" alt="Cartaz do episódio 1, Eu gosto de gente" loading="lazy" decoding="async" width="483" height="864">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="../assets/images/optimized/aprendi-vivendo-ep2.webp" type="image/webp">
-            <img src="../assets/images/optimized/aprendi-vivendo-ep2.jpg" alt="Cartaz do episódio 2, Desistir? Nunca!" loading="lazy" decoding="async" width="481" height="864">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="../assets/images/optimized/aprendi-vivendo-ep3.webp" type="image/webp">
-            <img src="../assets/images/optimized/aprendi-vivendo-ep3.jpg" alt="Cartaz do episódio 3, A vida tem que ser mais leve" loading="lazy" decoding="async" width="450" height="864">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="../assets/images/optimized/aprendi-vivendo-ep4.webp" type="image/webp">
-            <img src="../assets/images/optimized/aprendi-vivendo-ep4.jpg" alt="Cartaz do episódio 4, Raízes femininas" loading="lazy" decoding="async" width="480" height="864">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="../assets/images/optimized/aprendi-vivendo-ep5.webp" type="image/webp">
-            <img src="../assets/images/optimized/aprendi-vivendo-ep5.jpg" alt="Cartaz do episódio 5, Marcas da minha história" loading="lazy" decoding="async" width="482" height="864">
-          </picture>
-        </li>
-      </ul>
-      <figcaption>Materiais oficiais dos cinco episódios de “Aprendi Vivendo”.</figcaption>
-    </figure>
+    <div class="front route">
+      <section class="walk wrap" id="bastidores" aria-labelledby="apoio-set" data-step="0">
+        <figure>
+          <div class="plan">
+            <svg viewBox="0 0 770 472" role="img" aria-label="Vista de cima de uma sala. Uma cadeira sai do caminho, a câmera passa e a cadeira volta ao lugar." xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#809e91" stroke-opacity=".15"/></pattern>
+                <pattern id="raf" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M1 0V6" stroke="#b9cbb7" stroke-opacity=".3" stroke-width="1.5"/></pattern>
+                <pattern id="weave" width="13" height="9" patternUnits="userSpaceOnUse"><path d="m0 0 6.5 4.5L13 0M0 9l6.5-4.5L13 9" stroke="#b8c2ae" stroke-opacity=".36" stroke-width=".8" fill="none"/></pattern>
+                <linearGradient id="vision" x1="0" x2="1" y1=".5" y2=".5"><stop stop-color="#f9d390" stop-opacity=".33"/><stop offset="1" stop-color="#f9d390" stop-opacity=".02"/></linearGradient>
+                <radialGradient id="night" cx="50%" cy="58%" r="72%"><stop stop-color="#233f36"/><stop offset="1" stop-color="#0b1b19"/></radialGradient>
+                <g id="leaf">
+                  <path fill="#132b25" d="M0 0Q-9-14-8-26Q-7-41-1-54Q13-29 8-17Q5-5 0 0Z"/>
+                  <path d="M0 0Q2-26-1-52M0-10l-7-12m8 5 6-11M1-23l-6-12m6 5 4-7" stroke-width=".8"/>
+                </g>
+                <g id="palm">
+                  <circle r="26" fill="#102922"/><circle r="22" fill="url(#raf)"/>
+                  <use href="#leaf" transform="rotate(0) scale(0.8)"/>
+                  <use href="#leaf" transform="rotate(33) scale(0.98)"/>
+                  <use href="#leaf" transform="rotate(66) scale(0.9)"/>
+                  <use href="#leaf" transform="rotate(99) scale(1.04)"/>
+                  <use href="#leaf" transform="rotate(132) scale(0.8)"/>
+                  <use href="#leaf" transform="rotate(165) scale(0.98)"/>
+                  <use href="#leaf" transform="rotate(198) scale(0.9)"/>
+                  <use href="#leaf" transform="rotate(231) scale(1.04)"/>
+                  <use href="#leaf" transform="rotate(264) scale(0.8)"/>
+                  <use href="#leaf" transform="rotate(297) scale(0.98)"/>
+                  <use href="#leaf" transform="rotate(330) scale(0.9)"/>
+                  <g transform="rotate(14) scale(.58)">
+                    <use href="#leaf" transform="rotate(0)"/>
+                    <use href="#leaf" transform="rotate(51)"/>
+                    <use href="#leaf" transform="rotate(102)"/>
+                    <use href="#leaf" transform="rotate(153)"/>
+                    <use href="#leaf" transform="rotate(204)"/>
+                    <use href="#leaf" transform="rotate(255)"/>
+                    <use href="#leaf" transform="rotate(306)"/></g>
+                </g>
+                <g id="chair" stroke-linejoin="round">
+                  <rect x="-32" y="-30" width="64" height="63" rx="11" fill="#17332c" stroke-width="2"/>
+                  <rect x="-22" y="-19" width="44" height="47" rx="7" fill="url(#raf)"/>
+                  <path d="M-31 24Q-25 29-23 22V-12Q0-20 23-12V22Q27 29 31 24M-27-23Q0-29 27-23M-22-18Q0-25 22-18"/>
+                </g>
+                <g id="sofa"><rect x="-2" y="-4" width="95" height="79" rx="9" fill="#172e29"/><path d="M2 2Q48-5 88 1L89 67Q48 76 4 68Z" stroke-width=".8"/><rect x="0" y="-6" width="92" height="20" rx="6" fill="url(#raf)"/></g>
+                <g id="marks" fill="none" stroke="#92a69c"><path d="M-10 0h20M0-10v20"/><circle r="2"/></g>
+              </defs>
+              <path fill="url(#night)" d="M0 0h770v472H0z"/><path fill="url(#grid)" d="M0 0h770v472H0z"/>
+              <g stroke="#a1b6a6" fill="none" stroke-width="1.2">
+                <path d="M35 285V36h467m129 0h103v398H548m-122 0H35v-36" stroke-width="3"/>
+                <path d="M46 285V47h456m129 0h92v376H548m-122 0H46v-25M502 36v11m129-11v11m-129-6h129M35 285h11m-11 113h11M425 434v-11m123 11v-11"/>
+                <path d="M46 398h106a106 106 0 0 0-106-106M548 423V309a114 114 0 0 0-114 114" stroke-dasharray="3 4" opacity=".68"/>
+                <path d="M46 398h106v-5H46M548 423V309h-5v114" fill="#657e70"/>
+                <use href="#marks" x="35" y="36"/><use href="#marks" x="734" y="36"/><use href="#marks" x="734" y="434"/><use href="#marks" x="35" y="434"/>
+                <g opacity=".8">
+                  <path d="M191 121h281v112H191z" fill="url(#weave)"/><path d="M195 125h273v104H195z" stroke-width="3"/>
+                  <rect x="172" y="58" width="324" height="105" rx="15" fill="#142d27"/>
+                  <use href="#sofa" x="196" y="81"/><use href="#sofa" x="288" y="81"/><use href="#sofa" x="380" y="81"/>
+                  <rect x="179" y="76" width="14" height="81" rx="6" fill="url(#raf)"/><rect x="475" y="76" width="14" height="81" rx="6" fill="url(#raf)"/>
+                  <rect x="207" y="104" width="46" height="40" rx="5" fill="#142f29" transform="rotate(16 230 124)"/>
+                  <rect x="411" y="95" width="49" height="41" rx="6" fill="#142f29" transform="rotate(-19 436 116)"/>
+                  <rect x="246" y="176" width="174" height="43" rx="21" fill="#183129"/>
+                  <rect x="250" y="180" width="166" height="35" rx="17" />
+                  <path d="M275 188h27v17h-27zM278 191h27v17h-27z" transform="rotate(-12 289 199)"/>
+                  <circle cx="370" cy="198" r="12"/><circle cx="370" cy="198" r="8" fill="url(#raf)"/>
+                  <use href="#palm" transform="translate(107 111) rotate(35) scale(1.12)"/>
+                  <use href="#palm" transform="translate(663 383) rotate(78) scale(.8)"/>
+                  <use href="#chair" transform="translate(628 115) rotate(32) scale(1.12)"/>
+                </g>
+                <path d="M73 337 C194 337 246 289 368 291 S500 240 595 240" stroke="#f0cf95" stroke-dasharray="7 8" stroke-width="2.4"/>
+                <path d="M580 232l16 8-16 8" stroke="#f0cf95" stroke-width="2"/>
+                <g class="prop-origin" opacity=".45" stroke-dasharray="5 4"><rect x="328" y="258" width="65" height="63" rx="7" transform="rotate(-15 360 289)"/></g>
+                <g stroke="#f3c68a" class="chair">
+                  <use href="#chair" transform="translate(360 290) rotate(-15)" />
+                </g>
+                <g stroke="#ffd599" class="camera">
+                  <path class="field-of-view" d="M163 334l136-65v130Z" fill="url(#vision)" stroke-opacity=".38"/>
+                  <g fill="#f2cf91" stroke="#101c17" stroke-width="2">
+                    <rect x="99" y="314" width="47" height="40" rx="5"/>
+                    <path d="M93 322h12v24H93zM146 323h12v22h-12zM158 323l13-6v34l-13-6zM107 307h32v6h-32zM109 354h27v6h-27z"/>
+                    <path d="M115 325h18v18h-18z" fill="url(#raf)"/>
+                  </g>
+                </g>
+                <g fill="#f4d6a5" stroke="none" font-size="19" font-family="Inter, sans-serif" letter-spacing=".2">
+                  <text x="85" y="244" class="departure">Câmera</text>
+                  <text class="arrival" x="615" y="247">Chegada</text>
+                  <text class="prop-label" x="216" y="378">Cadeira</text>
+                </g>
+                <path d="M117 254v35" stroke="#e3c18d"/><path class="prop-label" d="M300 371h16l27-42" stroke="#e3c18d"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <span>Esquema ilustrativo da passagem da câmera</span>
+            <button type="button" class="play" hidden>
+              <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 1L14 7.5 3 14Z" fill="currentColor"/></svg>
+              <span>Ver percurso</span>
+            </button>
+          </figcaption>
+        </figure>
+        <div class="sequence">
+          <h2 id="apoio-set">Antes do próximo plano</h2>
+          <div class="phase">
+            <button type="button" disabled aria-expanded="true" aria-controls="texto0">
+              <span>01</span>
+              Liberar o caminho
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+            <p id="texto0">Antes de a câmera se mover, eu tirava os objetos que podiam atrapalhar a passagem da equipe.</p>
+          </div>
 
-    <section id="episodios" class="project-episodes" aria-labelledby="episodios-title">
-      <h2 id="episodios-title">Assista à série</h2>
-      <p class="project-episodes-intro">
-        Os cinco episódios estão disponíveis no perfil oficial de Ana Maria
-        Braga no Instagram.
-      </p>
-      <ol class="episode-list">
+          <div class="phase">
+            <button type="button" disabled aria-expanded="true" aria-controls="texto1">
+              <span>02</span>
+              Durante a tomada
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+            <p id="texto1">Eu mantinha o caminho livre, controlava a circulação e ficava atento aos ruídos no set.</p>
+          </div>
+
+          <div class="phase">
+            <button type="button" disabled aria-expanded="true" aria-controls="texto2">
+              <span>03</span>
+              Repor os objetos
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+            <p id="texto2">Assim que a equipe passava, eu recolocava cada objeto no lugar e ajudava a preparar o ambiente para o próximo plano.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="work wrap" aria-labelledby="sobre-serie">
+      <div class="story">
+        <h2 id="sobre-serie">O restante da diária</h2>
+        <p>Foram três diárias de cerca de 14 horas numa fazenda no interior de São Paulo e mais duas, em horário comercial, na casa de Ana Maria Braga.</p>
+        <a class="jump" href="#ficha-tecnica">
+          Ficha técnica
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+        </a>
+      </div>
+
+      <div class="notes" id="minha-atuacao">
+        <div>
+          <h3>A preparação</h3>
+          <p>Conferi e transportei os equipamentos. Na montagem, ajudei a posicionar tripés, luzes e modificadores e a distribuir cabos e pontos de energia.</p>
+        </div>
+        <div>
+          <h3>Ao lado do diretor</h3>
+          <p>Respondi diretamente ao diretor. Durante as tomadas, levei o monitor até ele e o operei. Entre os planos, conferi as baterias, corrigi a inclinação de luzes e tripés e preparei cópias do roteiro.</p>
+        </div>
+        <div>
+          <h3>Depois da gravação</h3>
+          <p>Copiei o conteúdo dos cartões para o computador e para o HD. Conferi os arquivos e organizei as pastas e as mídias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="episodes wrap" id="episodios" aria-labelledby="episodios-title">
+      <div class="eps-title">
+        <div>
+          <h2 id="episodios-title">Os cinco episódios</h2>
+          <p>Cada episódio abre no Instagram de Ana Maria Braga.</p>
+        </div>
+        <button type="button" class="jump enlarge" hidden aria-haspopup="dialog">
+          Ampliar cartazes
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+        </button>
+      </div>
+
+      <ol id="cartazes" aria-label="Cartazes e links dos cinco episódios">
         <li>
-          <a class="episode-link" href="https://www.instagram.com/reel/DYhkDGRu6SP/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 1, Eu gosto de gente, no Instagram">
-            <span class="episode-number">01</span>
-            <span class="episode-copy">
-              <span class="episode-title">Eu gosto de gente</span>
-              <time class="episode-date" datetime="2026-05-19">19 de maio de 2026</time>
+          <a href="https://www.instagram.com/reel/DYhkDGRu6SP/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 1, Eu gosto de gente, no Instagram">
+            <span class="print">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep1.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep1.jpg" alt="" width="483" height="864" decoding="async" loading="lazy">
+              </picture>
             </span>
-            <span class="episode-arrow" aria-hidden="true">↗</span>
+            <span class="caption">
+              <small>Ep. 01 <time datetime="2026-05-19">19 de maio</time></small>
+              <strong>Eu gosto de gente</strong>
+            </span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
           </a>
         </li>
         <li>
-          <a class="episode-link" href="https://www.instagram.com/reel/DYzk4vcuWGL/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 2, Desistir? Nunca!, no Instagram">
-            <span class="episode-number">02</span>
-            <span class="episode-copy">
-              <span class="episode-title">Desistir? Nunca!</span>
-              <time class="episode-date" datetime="2026-05-26">26 de maio de 2026</time>
+          <a href="https://www.instagram.com/reel/DYzk4vcuWGL/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 2, Desistir? Nunca!, no Instagram">
+            <span class="print">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep2.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep2.jpg" alt="" width="481" height="864" decoding="async" loading="lazy">
+              </picture>
             </span>
-            <span class="episode-arrow" aria-hidden="true">↗</span>
+            <span class="caption">
+              <small>Ep. 02 <time datetime="2026-05-26">26 de maio</time></small>
+              <strong>Desistir? Nunca!</strong>
+            </span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
           </a>
         </li>
         <li>
-          <a class="episode-link" href="https://www.instagram.com/reel/DZFndXNBRrk/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 3, A vida tem que ser mais leve, no Instagram">
-            <span class="episode-number">03</span>
-            <span class="episode-copy">
-              <span class="episode-title">A vida tem que ser mais leve</span>
-              <time class="episode-date" datetime="2026-06-02">2 de junho de 2026</time>
+          <a href="https://www.instagram.com/reel/DZFndXNBRrk/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 3, A vida tem que ser mais leve, no Instagram">
+            <span class="print">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep3.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep3.jpg" alt="" width="450" height="864" decoding="async" loading="lazy">
+              </picture>
             </span>
-            <span class="episode-arrow" aria-hidden="true">↗</span>
+            <span class="caption">
+              <small>Ep. 03 <time datetime="2026-06-02">2 de junho</time></small>
+              <strong>A vida tem que ser mais leve</strong>
+            </span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
           </a>
         </li>
         <li>
-          <a class="episode-link" href="https://www.instagram.com/reel/DZXpEklBmgG/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 4, Raízes femininas, no Instagram">
-            <span class="episode-number">04</span>
-            <span class="episode-copy">
-              <span class="episode-title">Raízes femininas</span>
-              <time class="episode-date" datetime="2026-06-08">8 de junho de 2026</time>
+          <a href="https://www.instagram.com/reel/DZXpEklBmgG/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 4, Raízes femininas, no Instagram">
+            <span class="print">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep4.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep4.jpg" alt="" width="480" height="864" decoding="async" loading="lazy">
+              </picture>
             </span>
-            <span class="episode-arrow" aria-hidden="true">↗</span>
+            <span class="caption">
+              <small>Ep. 04 <time datetime="2026-06-08">8 de junho</time></small>
+              <strong>Raízes femininas</strong>
+            </span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
           </a>
         </li>
         <li>
-          <a class="episode-link" href="https://www.instagram.com/reel/DZpmvlmOKLm/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 5, Marcas da minha história, no Instagram">
-            <span class="episode-number">05</span>
-            <span class="episode-copy">
-              <span class="episode-title">Marcas da minha história</span>
-              <time class="episode-date" datetime="2026-06-16">16 de junho de 2026</time>
+          <a href="https://www.instagram.com/reel/DZpmvlmOKLm/" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao episódio 5, Marcas da minha história, no Instagram">
+            <span class="print">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/aprendi-vivendo-ep5.webp">
+                <img src="../assets/images/optimized/aprendi-vivendo-ep5.jpg" alt="" width="482" height="864" decoding="async" loading="lazy">
+              </picture>
             </span>
-            <span class="episode-arrow" aria-hidden="true">↗</span>
+            <span class="caption">
+              <small>Ep. 05 <time datetime="2026-06-16">16 de junho</time></small>
+              <strong>Marcas da minha história</strong>
+            </span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
           </a>
         </li>
       </ol>
     </section>
 
-    <nav class="project-nav" aria-label="Outros projetos">
-      <a href="/projects/versao-brasileira" class="project-nav-link project-nav-prev">
-        <picture>
-          <source srcset="../assets/images/optimized/versao-documentario-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/versao-documentario-thumb.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">← Anterior</span>
-          <span class="project-nav-title">Versão Brasileira</span>
-        </span>
-      </a>
-      <a href="/projects/vr-zen-garden" class="project-nav-link project-nav-next">
-        <picture>
-          <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/zen-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="685">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">Próximo →</span>
-          <span class="project-nav-title">VR Zen Garden</span>
-        </span>
-      </a>
-    </nav>
+    <section id="ficha-tecnica" class="facts wrap" aria-labelledby="credits">
+      <div>
+        <h2 id="credits">Ficha técnica</h2>
+        <p>Série documental · 2026</p>
+      </div>
+      <dl>
+        <div>
+          <dt>Produção</dt>
+          <dd>AMB Digital</dd>
+        </div>
+        <div>
+          <dt>Direção geral</dt>
+          <dd>Fabio Arruda</dd>
+        </div>
+        <div>
+          <dt>Equipe</dt>
+          <dd>Cerca de 10 profissionais</dd>
+        </div>
+        <div>
+          <dt>Assistência geral</dt>
+          <dd>J. V. Dias</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="jump" href="/about">
+          Minha trajetória
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="watch" href="/#contact">
+          Contato
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="wrap adjacent">
+      <nav class="project-nav" aria-label="Outros projetos">
+        <a href="/projects/versao-brasileira" class="project-nav-link project-nav-prev">
+          <picture>
+            <source srcset="../assets/images/optimized/versao-documentario-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/versao-documentario-thumb.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">← Anterior</span>
+            <span class="project-nav-title">Versão Brasileira</span>
+          </span>
+        </a>
+        <a href="/projects/vr-zen-garden" class="project-nav-link project-nav-next">
+          <picture>
+            <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/zen-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="685">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">Próximo →</span>
+            <span class="project-nav-title">VR Zen Garden</span>
+          </span>
+        </a>
+      </nav>
+    </div>
   </main>
+
+  <dialog id="viewer" aria-label="Cartazes oficiais de Aprendi Vivendo">
+    <form method="dialog">
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="submit" aria-label="Fechar" autofocus>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </form>
+    <div class="large-print">
+    </div>
+    <div class="browse">
+      <button type="button" data-shift="-1" aria-label="Cartaz anterior">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+      </button>
+      <a target="_blank" rel="noopener noreferrer">
+        Ver no Instagram
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
+      <button data-shift="1" type="button" aria-label="Próximo cartaz">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -424,7 +643,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=8352466eed"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>
 </body>

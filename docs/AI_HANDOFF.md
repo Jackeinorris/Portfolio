@@ -8,6 +8,8 @@ Os ensaios continuam importantes para apresentar o olhar autoral de João sobre 
 
 ## Filmes e navegação em 17 de dezembro de 2026
 
+João aprovou a abertura com cinco cartazes e o percurso interativo em `/projects/aprendi-vivendo`. A página usa `css/filmes.css`, `css/aprendi-vivendo.css` e `js/aprendi-vivendo.js`. A planta é ilustrativa e mostra como João liberava o caminho da câmera e repunha os objetos. A troca de cartazes é manual. Preserve o título “Eu gosto de gente” na lista do primeiro episódio e a frase “Eu gosto de aprender e gosto de ensinar” na arte. O build atualiza os endereços dos arquivos CSS e JS.
+
 João aprovou a composição Sala + Cena a 50% para `/projects/maquina-de-guerra` e `/projects/versao-brasileira`. As páginas usam `css/filmes.css` e `js/filmes.js` em conjunto com os arquivos gerais. A apresentação prioriza a contribuição de João em câmera, arte e pós-produção. Preserve os créditos específicos e a qualidade dos comparativos de cor.
 
 A Rubrica central usa `assets/images/optimized/rubrica.svg` e fica no cabeçalho compartilhado. Edite a marcação em `renderHeader` e siga [as instruções de build](BUILD.md). No desktop, o filete acompanha o mouse e volta à seção ativa ao sair. No celular em pé, Projetos, rubrica e Contato ficam à vista. A segunda linha recolhe ao descer e volta ao subir ou receber foco. Com pouco espaço ou links quebrados em mais linhas, a barra acompanha a página. O Museu mantém os controles próprios em tela cheia.

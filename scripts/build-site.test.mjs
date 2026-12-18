@@ -108,6 +108,26 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   assert.deepEqual(f.snapshot(), first);
 });
 
+test("versions the Aprendi Vivendo stylesheet and script independently", (t) => {
+  const f = fixture(t);
+  const file = "projects/aprendi-vivendo.html";
+  f.write(file, page.replace("Fixture</body>", [
+    '<link rel="stylesheet" href="../css/aprendi-vivendo.css">',
+    '<script defer src="../js/aprendi-vivendo.js?v=antiga"></script></body>',
+  ].join("\n")));
+  f.write("css/aprendi-vivendo.css", ".fan {}");
+  f.write("js/aprendi-vivendo.js", "// primeira versão");
+  f.build();
+  const before = f.read(file);
+  assert.match(before, /aprendi-vivendo\.css\?v=[a-f\d]{10}"/);
+  assert.match(before, /aprendi-vivendo\.js\?v=[a-f\d]{10}"/);
+  f.write("js/aprendi-vivendo.js", "// segunda versão");
+  f.build();
+  const after = f.read(file);
+  assert.notEqual(after, before);
+  assert.equal(after.replace(/\.js\?v=\w+/, ".js"), before.replace(/\.js\?v=\w+/, ".js"));
+});
+
 test("links to the museum from essay footers and lists the map once in the sitemap", (t) => {
   const f = fixture(t);
   f.build();
