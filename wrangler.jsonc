@@ -12,7 +12,8 @@
     { "pattern": "www.jvdiasfilms.com.br", "custom_domain": true }
   ],
   "assets": {
-    "directory": ".",
+    // Pasta criada por scripts/package-site.mjs dentro de uma cópia isolada.
+    "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Só os vídeos do mapa passam pelo Worker (trechos via R2); o resto sai direto dos arquivos estáticos.

@@ -3,13 +3,12 @@
 //   npm run deploy               confere o git, gera o site, roda os testes e publica
 //   npm run deploy -- --check    faz todas as verificações, sem publicar
 //
-// Por quê: o wrangler publica a pasta como ela está, não o commit. Em outubro de 2026 um deploy feito
-// a partir de uma pasta atrasada em relação ao GitHub desfez no ar quatro commits do mapa (o Worker
-// dos vídeos pelo R2 inclusive). Por isso o deploy só sai quando a pasta é exatamente o origin/master:
-// sem mudanças locais, sem commits por puxar e sem commits por enviar.
+// O pacote, o Worker e a configuração saem do mesmo commit aprovado. Em outubro
+// de 2026 uma pasta desatualizada desfez quatro commits do mapa na produção.
 import { execFileSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { runWrangler, saveManifest, withSitePackage } from "./package-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const REMOTE = "origin";
@@ -45,7 +44,7 @@ export function pendingChanges(cwd) {
 }
 
 // Lista o que impede o deploy; vazia = a pasta é exatamente o remote/branch.
-export function checkRepo(cwd, { remote = REMOTE, branch = BRANCH } = {}) {
+export function checkRepo(cwd, { remote = REMOTE, branch = BRANCH, expectedCommit } = {}) {
   const problems = [];
   let current;
   try {
@@ -57,19 +56,25 @@ export function checkRepo(cwd, { remote = REMOTE, branch = BRANCH } = {}) {
     problems.push(`Você está em "${current}", e o deploy só sai do "${branch}". Rode: git switch ${branch}`);
   }
 
-  const changes = pendingChanges(cwd);
-  if (changes.length) {
-    problems.push(`Há mudanças que não estão em commit, e o wrangler as publicaria do jeito que estão:\n${listed(changes)}\n    Faça commit (ou desfaça) e rode de novo.`);
-  }
-
   try {
-    git(cwd, ["fetch", "--quiet", remote, branch]);
+    git(cwd, ["fetch", "--quiet", remote, `+refs/heads/${branch}:refs/remotes/${remote}/${branch}`]);
   } catch (error) {
     problems.push(`Não consegui consultar o ${remote} (${firstLine(error)}). Sem isso não dá para saber se a pasta está em dia com o GitHub.`);
     return problems;
   }
 
-  const [ahead, behind] = git(cwd, ["rev-list", "--left-right", "--count", `HEAD...${remote}/${branch}`])
+  if (git(cwd, ["rev-parse", "--abbrev-ref", "HEAD"]).trim() !== current) {
+    problems.push("A branch mudou durante a consulta ao GitHub.");
+  }
+  const head = git(cwd, ["rev-parse", "HEAD"]).trim();
+  if (expectedCommit && head !== expectedCommit) {
+    problems.push("O commit mudou durante a verificação. Reinicie o processo para testar a nova versão.");
+  }
+  const changes = pendingChanges(cwd);
+  if (changes.length) {
+    problems.push(`Há mudanças que não estão em commit:\n${listed(changes)}\n    Faça commit (ou desfaça) e rode de novo.`);
+  }
+  const [ahead, behind] = git(cwd, ["rev-list", "--left-right", "--count", `${head}...refs/remotes/${remote}/${branch}`])
     .trim().split(/\s+/).map(Number);
   if (behind) {
     problems.push(`A pasta está ${behind} commit(s) atrás do ${remote}/${branch}. Publicar agora desfaria no ar o que já está lá. Rode: git pull --rebase`);
@@ -91,10 +96,14 @@ function step(label, command, args, options = {}) {
 }
 
 function main() {
-  const checkOnly = process.argv.includes("--check");
+  const args = process.argv.slice(2);
+  if (args.some(arg => arg !== "--check")) fail(["Use npm run deploy ou npm run deploy -- --check."]);
+  const checkOnly = args.includes("--check");
+  const commit = git(ROOT, ["rev-parse", "HEAD"]).trim();
+  const short = commit.slice(0, 7);
 
   console.log(`▸ Conferindo a pasta contra o ${REMOTE}/${BRANCH}`);
-  const problems = checkRepo(ROOT);
+  const problems = checkRepo(ROOT, { expectedCommit: commit });
   if (problems.length) fail(problems);
 
   if (!step("Gerando o site", process.execPath, [path.join("scripts", "build-site.mjs")])) fail(["O build falhou."]);
@@ -106,15 +115,25 @@ function main() {
   // shell: o npm é um .cmd no Windows e não roda sem shell.
   if (!step("Rodando os testes", "npm test", [], { shell: true })) fail(["Os testes falharam."]);
 
-  const commit = git(ROOT, ["rev-parse", "--short", "HEAD"]).trim();
-  if (checkOnly) {
-    console.log(`\n✔ Tudo em ordem para publicar o commit ${commit} (--check: nada foi publicado).`);
-    return;
+  try {
+    console.log(`\n▸ Montando e validando o pacote do commit ${short}`);
+    withSitePackage(ROOT, commit, pkg => {
+      saveManifest(pkg);
+      console.log(`\n▸ Conferindo novamente o commit e o ${REMOTE}/${BRANCH}`);
+      const final = checkRepo(ROOT, { expectedCommit: commit });
+      if (final.length) throw new Error(final.join("\n"));
+      if (checkOnly) {
+        console.log(`\n✔ Tudo em ordem para publicar o commit ${short} (--check: nada foi publicado).`);
+        return;
+      }
+      console.log(`\n▸ Publicando o commit ${short}`);
+      runWrangler(pkg.dir, ["deploy"]);
+      console.log(`\n✔ Publicado o commit ${short}, o mesmo do ${REMOTE}/${BRANCH}.`);
+    });
+  } catch (error) {
+    console.error("\n✖ Falha na verificação ou publicação:", error.message);
+    process.exitCode = 1;
   }
-  if (!step(`Publicando o commit ${commit}`, "npm exec -- wrangler deploy", [], { shell: true })) {
-    fail(["O wrangler deploy falhou."]);
-  }
-  console.log(`\n✔ Publicado o commit ${commit}, o mesmo do ${REMOTE}/${BRANCH}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();

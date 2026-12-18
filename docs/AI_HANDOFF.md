@@ -82,6 +82,8 @@ Header e footer são repetidos nas páginas escritas à mão e também existem c
 ```powershell
 npm run build
 npm run serve
+npm run check:site
+npm run preview
 npm run optimize-image -- <entrada> <nome-de-saida> [largura-maxima]
 npm test
 npm run deploy
@@ -89,6 +91,7 @@ npm run deploy
 
 - `npm run build` é obrigatório após qualquer mudança em `ensaios/posts/`; também atualiza canonicals das páginas estáticas.
 - `npm run serve` abre a prévia em `http://localhost:3000` e simula URLs sem extensão.
+- `npm run check:site` valida o pacote da edição local. `npm run preview` serve esse pacote isolado na porta 3001, com o Worker local. Consulte [a conferência do pacote](BUILD.md#como-conferir-o-pacote) para os critérios de inclusão e a diferença entre a prévia e a publicação.
 - Imagens de produção devem ir para `assets/images/optimized/`, normalmente pelo comando `optimize-image`.
 - O currículo do Sobre usa a opção B, Fotogramas. O subtítulo é “Câmera, arte e pós-produção”. Preserve o crédito de direção de arte em Máquina de Guerra e a composição dos cinco cartazes de Aprendi Vivendo. O estudo editável fica em `output/curriculo/` na máquina local, com instruções em `LEIA-ME.md`. O script `scripts/build-cv.py` gera a versão anterior.
 - Para atualizar o download do Sobre, copie o PDF revisado para `assets/docs/curriculo-j-v-dias.pdf` e rode `npm run build`. O build atualiza a versão do link em `about.html` a partir do conteúdo do PDF. Confira o download local em `/about`.

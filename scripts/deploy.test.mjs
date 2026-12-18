@@ -42,6 +42,15 @@ test("em dia com o origin/master: nada impede o deploy", (t) => {
   assert.deepEqual(checkRepo(local), []);
 });
 
+test("uma versão diferente da testada é bloqueada mesmo que já esteja no remoto", (t) => {
+  const { local, commit } = repos(t);
+  const expectedCommit = git(local, "rev-parse", "HEAD").trim();
+  assert.deepEqual(checkRepo(local, { expectedCommit }), []);
+  commit(local, "index.html", "mudança durante os testes\n");
+  git(local, "push", "--quiet", "origin", "master");
+  assert.match(checkRepo(local, { expectedCommit }).join("\n"), /commit mudou/);
+});
+
 test("pasta atrás do GitHub: bloqueia e pede git pull --rebase", (t) => {
   const { local, clone, commit } = repos(t);
   const other = clone("outro-lugar");

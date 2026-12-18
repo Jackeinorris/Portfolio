@@ -1,4 +1,5 @@
-# Cloudflare Workers static assets: keep source/tooling files out of the public asset bundle.
+# Exclusões adicionais aplicadas por scripts/package-site.mjs antes de montar dist/.
+# O Wrangler só recebe o diretório isolado. A raiz do repositório fica fora dele.
 .git
 .github
 .claude

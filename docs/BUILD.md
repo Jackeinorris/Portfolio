@@ -1,15 +1,35 @@
 # Build e validação editorial
 
 Execute `npm run build` depois de editar os metadados ou o Markdown dos ensaios.
-Execute `npm test` para verificar o gerador com casos isolados em pastas temporárias.
+Execute `npm test` para verificar o gerador, o pacote, os links internos, o Worker e os bloqueios de publicação.
 Os testes não alteram as páginas do portfólio e não exigem novas dependências.
 O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do build: rodar o build sem mudar conteúdo não altera nenhum arquivo. O `npm run deploy` depende disso para recusar publicação de um build que não foi commitado.
+
+## Como conferir o pacote
+
+| Comando | Uso |
+| --- | --- |
+| `npm run serve` | Prévia rápida da pasta de trabalho na porta 3000, inclusive os estudos em `output/`. |
+| `npm run check:site` | Gera as páginas, monta o pacote da edição local, confere referências e grava `output/publicacao/local.json`. Dispensa acesso ao GitHub. |
+| `npm run preview` | Faz a mesma validação e abre a cópia isolada em [localhost:3001](http://localhost:3001/) com o Wrangler local. Reinicie o comando para incluir novas alterações. |
+| `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
+| `npm run deploy` | Único comando de publicação. Repete essas verificações e envia o pacote conferido. |
+
+A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Ela usa um R2 local. Quando ele está vazio, os vídeos vêm das cópias estáticas. O teste de trechos no R2 de produção é uma verificação separada.
+
+### O que entra no pacote
+
+`scripts/package-site.mjs` seleciona caminhos e tipos públicos. A lista de arquivos obrigatórios inclui o currículo, as entradas do Museu, o feed e os cinco MP4 de contingência. `.assetsignore` fornece exclusões adicionais antes da cópia. Para disponibilizar um novo tipo de arquivo, confira a lista de caminhos aceitos e acrescente um teste. Fontes de trabalho, documentos internos e comparadores ficam fora da pasta de ativos.
+
+A prévia reflete a edição em disco, incluindo novos arquivos públicos ainda sem commit que o Git não ignora. Para publicar, o script cria um índice Git temporário com o commit aprovado e extrai dele os ativos em `dist/`. O Worker e `wrangler.jsonc` ficam ao lado dessa pasta. A cada execução, o pacote fica em uma pasta temporária exclusiva. A lista de arquivos, tamanhos e hashes SHA-256 fica em `output/publicacao/<commit>.json` depois da validação. Esse manifesto registra o pacote preparado, sem comprovar envio.
+
+`scripts/check-references.mjs` verifica o HTML, figuras e fontes, links, âncoras estáticas, capas sociais, CSS, sitemap, canonical e referências do feed. O destino deve existir no pacote com maiúsculas e minúsculas exatas. Em caso de erro, corrija o caminho na origem ou prepare a mídia pública correspondente. O verificador não acessa sites externos nem executa JavaScript. Rotas dinâmicas das fichas do Museu e ações de interface precisam de um teste no navegador.
 
 ## Navegação do portfólio
 
 Edite a barra em `renderHeader`, em `scripts/build-site.mjs`. O comando `npm run build` atualiza o bloco `<header class="site-header">` das páginas do portfólio, inclusive a página 404, e gera a mesma barra nos ensaios. A página do mapa mantém a navegação própria em tela cheia.
 
-Rode o build também depois de editar o CSS, a rubrica ou o JavaScript da navegação para atualizar as versões dos arquivos nos links.
+Rode o build também depois de editar os arquivos em `css/` ou `js/`, a rubrica ou o PDF do currículo. O gerador calcula a versão pelo conteúdo, inclusive no Teleprompter e no redirecionador de ensaios. Os nomes com hash de `mapa/assets/` continuam sob controle do Vite.
 
 ## Leitura dos ensaios
 

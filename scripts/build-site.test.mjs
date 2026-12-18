@@ -140,6 +140,61 @@ for (const slug of ["about", "filmes", "aprendi-vivendo", "vr-zen-garden", "coel
   });
 }
 
+test("versions new local assets and Teleprompter by content without rewriting unrelated URLs", (t) => {
+  const f = fixture(t);
+  const file = "teleprompter/index.html";
+  const unchanged = [
+    '<script src="https://example.org/js/teleprompter.js?x=1"></script>',
+    '<link href="//example.org/css/teleprompter.css?v=manual">',
+    '<script src="/mapa/assets/index-ABC.js"></script>',
+    '<link href="./css/teleprompter.css">',
+    '<a data-href="/css/teleprompter.css" href="#contato">Contato</a>',
+    '<!-- <script src="/js/teleprompter.js?v=manual"></script> -->',
+  ].join("\n");
+  f.write(file, page.replace("</head>", [
+    '<link rel="stylesheet" href="/css/teleprompter.css?v=20261212-1">',
+    '<script defer src="/js/teleprompter.js?v=20261212-1"></script>',
+    '<link href="../css/lab/painel.min.css?tema=claro&amp;v=velha&amp;exibir=1#demo">',
+    '<link href="/css/lab/meu%20tema.css">',
+    "<script src='../js/lab/painel.min.js?tema=a%20b#demo'></script>",
+    unchanged, "</head>",
+  ].join("\n")));
+  f.write("mapa/assets/index-ABC.js", "// mapa");
+  f.write("css/teleprompter.css", "body {}");
+  f.write("js/teleprompter.js", "// play\r\n");
+  f.write("css/lab/painel.min.css", ".demo {}");
+  f.write("css/lab/meu tema.css", ".tema {}");
+  f.write("js/lab/painel.min.js", "// demo");
+  const hash = text => createHash("sha256").update(text).digest("hex").slice(0, 10);
+  f.build();
+  const html = f.read(file);
+  assert.ok(html.includes('/css/teleprompter.css?v=' + hash("body {}") + '"'));
+  assert.ok(html.includes('/js/teleprompter.js?v=' + hash("// play\n") + '"'));
+  assert.ok(html.includes('../css/lab/painel.min.css?tema=claro&amp;v=' + hash(".demo {}") + '&amp;exibir=1#demo"'));
+  assert.ok(html.includes('/css/lab/meu%20tema.css?v=' + hash(".tema {}") + '"'));
+  assert.ok(html.includes("../js/lab/painel.min.js?tema=a%20b&amp;v=" + hash("// demo") + "#demo'"));
+  assert.ok(html.includes(unchanged));
+  f.write("js/teleprompter.js", "// pause\n");
+  f.build();
+  assert.equal(f.read(file), html.replace(hash("// play\n"), hash("// pause\n")));
+  const updated = f.snapshot();
+  f.build();
+  assert.deepEqual(f.snapshot(), updated);
+});
+
+test("only changes the legacy redirect script version, preserving the rest of the document", (t) => {
+  const f = fixture(t);
+  const file = "ensaios/post.html";
+  const source = '<meta name="robots" content="noindex">\r\n<script src="../js/post-redirect.js"></script>\r\n';
+  f.write(file, source);
+  for (const body of ["// redirect", "// update"]) {
+    f.write("js/post-redirect.js", body);
+    f.build();
+    const hash = createHash("sha256").update(body).digest("hex").slice(0, 10);
+    assert.equal(f.read(file), source.replace("post-redirect.js", "post-redirect.js?v=" + hash));
+  }
+});
+
 test("versions the About CV by its binary content and preserves the download name", (t) => {
   const f = fixture(t);
   const file = "assets/docs/curriculo-j-v-dias.pdf";

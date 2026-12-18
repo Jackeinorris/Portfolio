@@ -2,7 +2,9 @@
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "build:map": "node scripts/build-map.mjs",
-    "test": "node --test scripts/build-site.test.mjs scripts/video-worker.test.mjs scripts/deploy.test.mjs",
+    "test": "node --test scripts/build-site.test.mjs scripts/video-worker.test.mjs scripts/deploy.test.mjs scripts/package-site.test.mjs scripts/check-references.test.mjs",
+    "check:site": "npm run build && node scripts/package-site.mjs",
+    "preview": "npm run build && node scripts/package-site.mjs --preview",
     "serve": "node scripts/serve.mjs",
     "optimize-image": "node scripts/optimize-image.mjs",
     "deploy": "node scripts/deploy.mjs"
