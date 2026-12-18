@@ -90,7 +90,8 @@ npm run deploy
 - `npm run build` é obrigatório após qualquer mudança em `ensaios/posts/`; também atualiza canonicals das páginas estáticas.
 - `npm run serve` abre a prévia em `http://localhost:3000` e simula URLs sem extensão.
 - Imagens de produção devem ir para `assets/images/optimized/`, normalmente pelo comando `optimize-image`.
-- Para gerar uma nova versão do currículo, use `python scripts/build-cv.py` com `reportlab` e as fontes padrão do Windows. Neste computador, use um Python instalado ou o runtime do Codex se o comando `python` estiver fora do `PATH`. A saída em `output/pdf/` fica fora do Git e da publicação. Para atualizar o download do Sobre, copie o PDF revisado para `assets/docs/curriculo-j-v-dias.pdf`.
+- O currículo do Sobre usa a opção B, Fotogramas. O subtítulo é “Câmera, arte e pós-produção”. Preserve o crédito de direção de arte em Máquina de Guerra e a composição dos cinco cartazes de Aprendi Vivendo. O estudo editável fica em `output/curriculo/` na máquina local, com instruções em `LEIA-ME.md`. O script `scripts/build-cv.py` gera a versão anterior.
+- Para atualizar o download do Sobre, copie o PDF revisado para `assets/docs/curriculo-j-v-dias.pdf` e rode `npm run build`. O build atualiza a versão do link em `about.html` a partir do conteúdo do PDF. Confira o download local em `/about`.
 
 Não há lint nem CI. `npm test` roda os testes do build, do Worker de vídeos e da trava de deploy. Para mudanças de site, rode `npm run build`, `git diff --check` e faça uma prévia local; depois commit, `git push` e `npm run deploy`.
 

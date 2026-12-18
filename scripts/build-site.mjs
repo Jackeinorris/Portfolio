@@ -18,7 +18,9 @@ function versioned(file) {
   if (assetVersions.has(file)) return assetVersions.get(file);
   const target = path.join(ROOT, file);
   if (!fs.existsSync(target)) return file;
-  const content = fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n");
+  const content = file.endsWith(".pdf")
+    ? fs.readFileSync(target)
+    : fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n");
   const hash = crypto.createHash("sha256").update(content).digest("hex").slice(0, 10);
   assetVersions.set(file, file + "?v=" + hash);
   return assetVersions.get(file);
@@ -472,7 +474,7 @@ function withNavigation(html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
   return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
     () => renderHeader(section, current).replaceAll("\n", newline))
-    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg)(?:\?v=[a-z\d-]+)?(?=["#])/g,
+    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg|assets\/docs\/curriculo-j-v-dias\.pdf)(?:\?v=[a-z\d-]+)?(?=["#])/g,
       (_, base, file) => base + versioned(file));
 }
 

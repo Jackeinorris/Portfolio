@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -138,6 +139,20 @@ for (const slug of ["about", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelh
     assert.equal(stripVersion(after), stripVersion(before));
   });
 }
+
+test("versions the About CV by its binary content and preserves the download name", (t) => {
+  const f = fixture(t);
+  const file = "assets/docs/curriculo-j-v-dias.pdf";
+  const link = `<a href="/${file}" download="Curriculo-J-V-Dias.pdf">Baixar currículo</a>`;
+  f.write("about.html", page.replace("Fixture</body>", link + "</body>"));
+  for (const byte of [0xfe, 0xff]) {
+    const pdf = Buffer.from([0x25, 0x50, 0x44, 0x46, 0x0d, 0x0a, byte]);
+    f.write(file, pdf);
+    f.build();
+    const version = createHash("sha256").update(pdf).digest("hex").slice(0, 10);
+    assert.ok(f.read("about.html").includes(link.replace(file, `${file}?v=${version}`)));
+  }
+});
 
 test("includes the share action once in the essay closing and versions both shared assets on both page types", (t) => {
   const f = fixture(t);
