@@ -152,7 +152,8 @@ Preserve `alt` nas imagens, `aria-current` na navegação de cabeçalho e `prefe
 - [x] Conferidas as referências do HTML e dos módulos da v126. Os 17 arquivos usados permanecem em `mapa/assets/`. Os 22 JS e CSS de prévias anteriores estão guardados em `output/arquivo-mapa/antes-v126/assets/` com hashes em `manifesto.json`, fora do Git e da publicação. A versão pública anterior está no commit `52c5e8d`.
 - [ ] Complementar a validação com leitor de tela e comandos por voz. A integração à home e a apresentação do projeto no portfólio vêm depois.
 - [ ] Retomar a expansão e reavaliar a visita guiada depois da revisão do mapa. A visita está pausada em `codex/museu-visita` (commit local `66403d8` de Mapa). Os links de teste `#visita` abrem o mapa e preservam a peça indicada.
-- [ ] **Revamp dos ensaios, para depois da revisão do portfólio.** Rever a leitura longa, as figuras e legendas no celular, as referências, a descoberta de textos no arquivo, a navegação entre ensaios, o compartilhamento e as opções de assinatura. Manter os ensaios fáceis de encontrar na navegação.
+- [x] João aprovou a leitura, a lista e as capas automáticas dos ensaios. O compartilhamento fica no fim da página, com a Linha nos ensaios e o Postal nos projetos. [Como manter o componente](BUILD.md#compartilhamento-no-fim-da-página).
+- [ ] Rever as opções de assinatura dos ensaios, preservando o RSS.
 - Criar e adicionar um showreel quando houver material finalizado.
 - Adicionar screenshots do Teleprompter JVDias quando houver imagens prontas.
 - Atualizar currículo e páginas de projeto quando entrarem novos créditos verificáveis.

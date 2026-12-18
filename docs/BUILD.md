@@ -43,6 +43,18 @@ Para ajustar só o compartilhamento, acrescente um campo opcional ao ensaio em `
 
 Inclua os pares JPEG e WebP de `assets/images/optimized/og-ensaios/` junto com o HTML gerado. Os links usam o JPEG. O build reaproveita pares íntegros e remove versões geradas que saíram de uso. Guarde os originais fora dessa pasta.
 
+## Compartilhamento no fim da página
+
+O gerador inclui a Linha junto à assinatura de cada ensaio publicado. Para um novo projeto, siga o exemplo de `projects/maquina-de-guerra.html`. Inclua `css/compartilhar.css` e `js/compartilhar.js` com `defer` no script. Antes da navegação final, insira um único Postal com os créditos da obra.
+
+```html
+<div id="compartilhar" data-postal="Videoclipe · Violent Kink · 2026" hidden></div>
+```
+
+O Postal usa o título de `og:title` antes de ` | ` e a capa JPEG de `og:image` com um WebP de mesmo nome, ambos em 1200 × 630 px. O botão compartilha só o endereço público de `rel="canonical"`. Use `#compartilhar` para conferir a posição na prévia. O fragmento fica fora da mensagem.
+
+Execute `npm run build` ao alterar o componente para atualizar as versões dos arquivos nas páginas.
+
 ## Publicação e remoção de ensaios
 
 - `slug` deve ser único e conter apenas letras minúsculas sem acentos, números e hífens. `index` e `post` são reservados.

@@ -1,0 +1,196 @@
+/* Compartilhamento ao fim da obra. O conteúdo continua acessível sem JS. */
+/* Um atalho direto evita animar a rolagem por um ensaio inteiro. */
+html:has(#compartilhar:target) { scroll-behavior: auto; }
+#compartilhar, #share-manual {
+  --share-brass: #f2cc98;
+  --share-ink: #efe9df;
+  --share-display: "Cormorant Garamond", Georgia, serif;
+  min-width: 0;
+  max-width: 100%;
+  scroll-margin-block-start: calc(var(--nav-offset, 0px) + 1.5rem);
+}
+#compartilhar [data-share], #share-manual button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--share-ink);
+  font: 500 1rem/1.4 Inter, Arial, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#compartilhar button:focus-visible, #share-manual :focus-visible {
+  outline: 3px solid var(--share-brass);
+  outline-offset: 5px;
+}
+.share-action {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--share-brass);
+  line-height: 1.3;
+}
+.share-action svg { flex: none; width: 1.32rem; height: 1.32rem; }
+.share-sr {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  font-size: 16px;
+}
+
+/* Linha, na mesma coluna da assinatura e dos temas. */
+#fim #compartilhar { flex: none; margin-right: auto; }
+#fim [data-share] {
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--share-brass);
+  min-width: min(8.65rem, 100%);
+  font-size: .94rem;
+  justify-content: flex-start;
+}
+@container ensaio (width <= 43rem) {
+  #fim:has(#compartilhar:not([hidden])) {
+    flex-direction: row;
+    align-items: center;
+    gap: .78rem 1rem;
+  }
+  #fim:has(#compartilhar:not([hidden])) :is(.sign, .topics) { width: 100%; }
+  #fim .toplink { min-height: 44px; }
+}
+
+/* Postal. A foto e os créditos pertencem ao mesmo botão. */
+#compartilhar[data-postal] {
+  container: postal / inline-size;
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  margin-bottom: calc(var(--air) * .75);
+}
+main > #compartilhar[data-postal] { width: min(90%, 62rem); }
+footer.wrap > #compartilhar[data-postal], .breach > #compartilhar[data-postal] { margin-top: var(--air); }
+footer.wrap > #compartilhar:not([hidden]) + .end { margin-top: 0; }
+#compartilhar:not([hidden]) + .adjacent .project-nav {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+#compartilhar[data-postal] button {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  justify-items: start;
+  gap: clamp(1.2rem, 4.2cqi, 3.1rem);
+  width: 100%;
+  padding: 1.65rem .82rem;
+}
+.share-print {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: #211e1a;
+  transform: rotate(-2deg);
+  transform-origin: 35% 70%;
+  padding: .42rem;
+  box-shadow: 0 .75rem 1.75rem #0008;
+}
+.share-print img { display: block; position: relative; width: 100%; aspect-ratio: 1200/630; height: auto; }
+.share-print::before, .share-print::after { content: ""; position: absolute; inset: 0; }
+.share-print::before {
+  z-index: -1;
+  background: #b5a182;
+  transform: rotate(4deg);
+  box-shadow: inset 0 0 0 .26rem #cab899;
+}
+.share-print::after { pointer-events: none; border: .42rem solid #efe5d3; }
+.share-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.share-title {
+  color: var(--share-ink);
+  font: 500 clamp(1.5rem, 5.3cqi, 3.5rem)/1.04 var(--share-display);
+  letter-spacing: -.026em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.share-credit {
+  margin-top: .7rem;
+  color: #c4bbb0;
+  font: 400 clamp(.9rem, 1.65cqi, 1rem)/1.45 Inter, Arial, sans-serif;
+  text-wrap: balance;
+}
+.share-copy .share-action {
+  margin-top: 1.1rem;
+  border-bottom: 1px solid currentColor;
+  min-height: 44px;
+  font-size: .96rem;
+}
+@container postal (width < 36rem) {
+  #compartilhar[data-postal] button {
+    display: flex;
+    flex-direction: column;
+    gap: 1.45rem;
+    padding: 1.2rem .8rem .2rem;
+  }
+  .share-print { width: min(100%, 22rem); padding: .32rem; }
+  .share-print::after { border-width: .32rem; }
+  .share-copy { align-items: center; text-align: center; }
+  .share-title { font-size: clamp(1.8rem, 10cqi, 2.45rem); }
+  .share-copy .share-action { margin-top: .6rem; }
+}
+@media (hover: hover) {
+  [data-share]:hover .share-action { color: #fff1df; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .share-print { transition: transform .32s cubic-bezier(.18,.84,.25,1); }
+  [data-share]:is(:hover, :focus-visible) .share-print { transform: rotate(0deg) translateY(-.18rem); }
+  .share-action { transition: color .16s; }
+  .share-confirmed .share-action path { stroke-dasharray: 27; animation: share-check .32s ease-out; }
+  @keyframes share-check { from { stroke-dashoffset: 27; } }
+}
+
+/* Seleção manual só quando o navegador recusar a ação. */
+body:has(#share-manual[open]) { overflow: hidden; }
+#share-manual {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 27rem);
+  max-width: 92vw;
+  max-height: 90dvh;
+  padding: 1rem 1.4rem 1.6rem;
+  background: #191613;
+  border: 1px solid #786349;
+  border-radius: .85rem;
+  color: var(--share-ink);
+  font: 400 1rem/1.55 Inter, Arial, sans-serif;
+}
+#share-manual::backdrop { background: #060504cf; }
+#share-manual > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+#share-manual h2 { font: 500 2rem/1.05 var(--share-display); letter-spacing: -.02em; }
+#share-manual p { margin-block: .7rem 1.25rem; color: #d8cdc0; }
+#share-manual button { width: 44px; }
+#share-manual input {
+  display: block;
+  font: inherit;
+  width: 100%;
+  color: inherit;
+  background: #0a0908;
+  border: 1px solid #a28c6d;
+  min-height: 44px;
+  padding: .45rem .55rem;
+  border-radius: .25rem;
+}
+#share-manual input::selection { color: #171411; background: #f2d2a8; }
+@media (forced-colors: active) {
+  #compartilhar [data-share] { border: 1px solid ButtonText; }
+}

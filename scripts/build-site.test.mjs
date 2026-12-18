@@ -139,6 +139,34 @@ for (const slug of ["about", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelh
   });
 }
 
+test("includes the share action once in the essay closing and versions both shared assets on both page types", (t) => {
+  const f = fixture(t);
+  f.write("projects/example.html", page.replace("</head>", [
+    '<link rel="stylesheet" href="../css/compartilhar.css?v=velho">',
+    '<script defer src="../js/compartilhar.js"></script></head>',
+  ].join("\n")));
+  f.write("css/compartilhar.css", ".share-action {}");
+  f.write("js/compartilhar.js", "// share");
+  f.build();
+  const file = "ensaios/first.html";
+  const versions = html => html.match(/(?:js|css)\/compartilhar\.(?:css|js)\?v=[a-f0-9]{10}/g);
+  const assets = versions(f.read(file));
+  assert.equal(assets.length, 2);
+  assert.deepEqual(versions(f.read("projects/example.html")), assets);
+  assert.deepEqual(versions(f.read("ensaios/second.html")), assets);
+  assert.equal(f.read(file).match(/id="compartilhar"/g).length, 1);
+  assert.match(f.read(file), /<footer id="fim">[\s\S]*id="compartilhar" hidden><\/div>\s*<a class="toplink"/);
+  for (const path of ["ensaios/feed.xml", "ensaios/index.html", "index.html", "about.html"]) {
+    assert.doesNotMatch(f.read(path), /id="compartilhar"|\/compartilhar\.(?:css|js)/);
+  }
+  f.write("js/compartilhar.js", "// updated");
+  f.build();
+  const changed = versions(f.read(file));
+  assert.equal(changed[0], assets[0]);
+  assert.notEqual(changed[1], assets[1]);
+  assert.deepEqual(versions(f.read("projects/example.html")), changed);
+});
+
 test("versions Friboi styles independently of the shared campaign assets", (t) => {
   const f = fixture(t);
   const file = "projects/ana-maria-friboi.html";
@@ -222,6 +250,14 @@ for (const [route, cover, title] of [
     assert.equal(meta("og:image:height"), "630");
     const { format, width, height } = await sharp(path.join(root, image)).metadata();
     assert.deepEqual({ format, width, height }, { format: "jpeg", width: 1200, height: 630 });
+    if (route.startsWith("/projects/")) {
+      assert.equal(html.match(/id="compartilhar"/g)?.length, 1);
+      assert.match(html, /id="compartilhar" data-postal="[^"]+" hidden/);
+      assert.match(html, /href="\.\.\/css\/compartilhar\.css\?v=[a-f\d]{10}"/);
+      assert.match(html, /defer src="\.\.\/js\/compartilhar\.js\?v=[a-f\d]{10}"/);
+      const webp = await sharp(path.join(root, image.replace(/\.jpg$/, ".webp"))).metadata();
+      assert.deepEqual([webp.format, webp.width, webp.height], ["webp", width, height]);
+    }
   });
 }
 

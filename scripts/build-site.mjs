@@ -472,7 +472,7 @@ function withNavigation(html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
   return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
     () => renderHeader(section, current).replaceAll("\n", newline))
-    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg)(?:\?v=[a-z\d-]+)?(?=["#])/g,
+    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg)(?:\?v=[a-z\d-]+)?(?=["#])/g,
       (_, base, file) => base + versioned(file));
 }
 
@@ -875,7 +875,9 @@ function renderStaticPost(post, index, published, md, shareImage) {
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">
   ${ESSAY_STYLES}
   <link rel="stylesheet" href="../${versioned("css/ensaio.css")}">
+  <link rel="stylesheet" href="../${versioned("css/compartilhar.css")}">
   <script defer src="../${versioned("js/ensaio.js")}"></script>
+  <script defer src="../${versioned("js/compartilhar.js")}"></script>
 </head>
 <body>
 
@@ -916,6 +918,7 @@ ${body}${bibliography}
           <span>${escapeHtml(post.location || "São Paulo")}, ${formatMonth(post.date)}</span>
         </div>
         ${post.tags.length ? `<ul class="topics" aria-label="Temas">${post.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
+        <div id="compartilhar" hidden></div>
         <a class="toplink" href="#inicio">Voltar ao início ${readingIcon("up", 16)}</a>
       </footer>
       ${figureIndex ? "</div>" : ""}
