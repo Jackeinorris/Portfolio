@@ -1,0 +1,414 @@
+html { scrollbar-color: #76604d #110f0d; }
+.coelho { --rust: #ef8879; --light: #52101c; --body: clamp(1rem, 1.24vw, 1.17rem); }
+main { overflow: clip; }
+main button {
+  border: none;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  min-height: 44px;
+  min-width: 44px;
+}
+main :is(a, button) { touch-action: manipulation; }
+main :is(a, button, input):focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+main p {
+  max-width: 59ch;
+  color: #cbc5bd;
+  line-height: 1.65;
+  font-size: var(--body);
+  text-wrap: pretty;
+}
+main h1 { font-size: clamp(3.5rem, 6.65vw, 6rem); line-height: .98; letter-spacing: -.04em; }
+main h2 { line-height: 1.09; }
+main :is(section, .edit, .actions, .work, p)[id] { scroll-margin-top: calc(var(--nav-offset, 0px) + .5rem); }
+main [hidden] { display: none !important; }
+main time, main output { font-variant-numeric: tabular-nums; }
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .16rem .98rem;
+  margin-top: 1.15rem;
+  font-size: clamp(.93rem, 1.17vw, 1.13rem);
+  color: #c2bcb6;
+}
+.role strong { color: var(--brass); font-weight: 500; }
+.role span { display: flex; align-items: center; gap: 1rem; }
+.role span::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: #927c68;
+}
+.lead {
+  font-size: clamp(1.06rem, 1.45vw, 1.32rem);
+  line-height: 1.58;
+  color: var(--paper);
+  max-width: 39ch;
+  margin-top: clamp(1.2rem, 2.15vw, 2.2rem);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1.2rem, 2.25vw, 2.3rem);
+  margin-top: clamp(1.35rem, 2.7vw, 2.7rem);
+}
+:is(.jump, .watch) svg, .toolbar svg, .secret svg, .clip svg { flex: none; }
+.watch { gap: .7rem; }
+.watch .disc { color: #5c0f17; }
+
+/* Penumbra. A luz do fotograma termina no mesmo preto da sala. */
+.penumbra { --light-pos: 26% 51%; isolation: isolate; position: relative; }
+.penumbra::before {
+  content: "";
+  inset: 0 -10vw;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 57% 54% at var(--light-pos), var(--light), transparent);
+  opacity: .48;
+  mask-image: linear-gradient(transparent, #000 23% 76%, transparent);
+}
+.portrait {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: center;
+  position: relative;
+  min-height: clamp(35rem, 46vw, 47rem);
+}
+.portrait .copy { z-index: 1; padding-block: var(--air); }
+.copy h1 span { display: block; }
+.copy h1 { font-size: clamp(4.5rem, 7.45vw, 6rem); line-height: .91; }
+.portrait .take {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  position: relative;
+}
+.photogram {
+  position: absolute;
+  inset: 0 -9vw 0 -11vw;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 32%, #000 73%, transparent), linear-gradient(transparent, #000 16%, #000 65%, transparent 96%);
+  mask-composite: intersect;
+}
+.photogram :is(video, picture, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  object-position: 48% 28%;
+}
+.photogram video:not(.loaded) { visibility: hidden; }
+.take figcaption { grid-row: 2; padding: 0 0 clamp(1.4rem, 2.75vw, 2.6rem) 13%; z-index: 1; }
+.transport {
+  display: flex;
+  gap: 1.05rem;
+  align-items: center;
+  color: var(--brass);
+  font-size: .92rem;
+}
+.clip {
+  display: inline-flex;
+  gap: .48rem;
+  align-items: center;
+  font-weight: 500;
+  color: var(--brass);
+  flex: none;
+  justify-content: start;
+  min-width: min(9.5em, 100%);
+}
+.clip:hover { color: white; }
+.clip:not(.playing) svg:nth-of-type(2), .clip.playing svg:first-child { display: none; }
+.transport output { color: #ddd4c8; font-size: .9rem; }
+.transport input {
+  appearance: none;
+  background: transparent;
+  flex: 1;
+  min-width: 60px;
+  width: 100%;
+  height: 44px;
+  cursor: ew-resize;
+  accent-color: var(--brass);
+}
+.transport input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--brass) var(--played, 0%), #85766a var(--played, 0%));
+}
+.transport input::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  background: var(--brass);
+}
+.transport input::-moz-range-track { height: 2px; background: #85766a; }
+.transport input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  background: var(--brass);
+  border: 0;
+}
+.clip-error, .mirror-error { color: var(--brass); font-size: .94rem; }
+
+/* Decupagem */
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+  margin-bottom: clamp(1.65rem, 3vw, 3.2rem);
+}
+
+/* A perspectiva fica no mesmo plano 16:9 da foto, sem recorte. */
+main #decupagem {
+  padding-block: var(--air);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: max(0px, calc(var(--nav-offset, 0px) - 1px));
+}
+
+[data-lines] {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--brass);
+  font-size: .94rem;
+  line-height: 1.35;
+  font-weight: 500;
+  min-width: min(11.2em, 100%);
+  justify-content: flex-end;
+}
+[data-lines]:hover { color: #fff; }
+[data-lines] svg { flex: none; }
+[data-still="0"] { position: relative; }
+#perspectiva {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #160e09ba;
+  stroke-width: 6;
+}
+#perspectiva .ink { stroke: #ffdda9; stroke-width: 2.75; }
+#perspectiva .axis { --tinta: .78; opacity: var(--tinta); }
+@media (prefers-reduced-motion: no-preference) {
+  #perspectiva path[pathLength] { stroke-dasharray: 1; }
+  #perspectiva.compor { --ciclo: 1.9s; }
+  #perspectiva.compor path[pathLength] { animation: recompor var(--ciclo) both; }
+  #perspectiva.compor :is(.axis, circle) { animation: marcar-eixo var(--ciclo) both; }
+  @keyframes recompor {
+    0%, 20% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .85, .55); }
+    44%, 58% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes marcar-eixo {
+    0%, 17%, 100% { opacity: var(--tinta, 1); }
+    27%, 77% { opacity: 0; }
+  }
+  #perspectiva.desenhar path[pathLength] { animation: convergir .48s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes convergir {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+.edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+}
+.takes, .comparison { aspect-ratio: 16/9; background: #130d0d; }
+.takes img, .comparison img { width: 100%; }
+.monitor figcaption { margin-top: 1.1rem; display: grid; }
+.monitor figcaption p { max-width: 70ch; grid-area: 1/1; }
+.monitor figcaption p[hidden] { display: block !important; visibility: hidden; }
+.cutlist { display: grid; align-content: start; }
+.cutlist button {
+  display: grid;
+  grid-template-columns: clamp(4rem, 7vw, 7.4rem) 1fr auto;
+  align-items: center;
+  gap: clamp(.8rem, 1.4vw, 1.5rem);
+  padding: clamp(.85rem, 1.45vw, 1.5rem) 0;
+  border-top: 1px solid var(--line);
+}
+.cutlist button:last-child { border-bottom: 1px solid var(--line); }
+.cutlist span {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.12vw, 2.3rem);
+  line-height: 1.06;
+  letter-spacing: -.022em;
+  font-weight: 500;
+}
+.cutlist time { color: var(--muted); font-size: .85rem; }
+.cutlist img { width: 100%; opacity: .78; }
+.cutlist button[aria-pressed=true] { border-top-color: var(--rust); color: var(--brass); }
+.cutlist button[aria-pressed=true] time { color: var(--rust); }
+.cutlist button:hover { color: var(--brass); }
+.cutlist button:is(:hover, [aria-pressed=true]) img { opacity: 1; }
+
+/* Cena e ficha */
+.mirror, .facts, .project-nav { border-top: 1px solid var(--line); padding-block: var(--air); }
+.mirror, .facts { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: clamp(2rem, 6vw, 6rem); }
+.mirror-copy > p, .facts p { margin-top: 1.2rem; }
+.secret { margin-top: 1.8rem; }
+.secret p { font-size: .95rem; line-height: 1.55; color: #dbbda7; }
+.secret button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--brass);
+  padding: .5rem 0;
+  margin-top: .38rem;
+  border-bottom: 1px solid;
+}
+.secret button:hover { color: white; }
+.secret button[aria-expanded=true] svg { transform: rotate(180deg); }
+.comparison { position: relative; }
+#reflexo { position: absolute; inset: 0; }
+.mirror figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: .95rem;
+  margin-top: .88rem;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.mirror figcaption span:first-child { font-variant-numeric: tabular-nums; color: var(--brass); }
+.facts dl { font-size: 1rem; }
+.facts dl > div { display: grid; grid-template-columns: minmax(8rem, 30%) minmax(0, 1fr); gap: .85rem; }
+.facts dl > div + div { border-top: 1px solid #322e2b; padding-top: 1rem; margin-top: 1rem; }
+.facts dt { color: var(--brass); }
+.facts dd { color: #d9d5ce; }
+.project-nav-title { font-family: var(--serif); font-weight: 500; }
+
+/* Curta completo */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  margin: auto;
+  background: #0c0b0a;
+  color: var(--paper);
+  border: 0;
+  max-height: 95dvh;
+  max-width: none;
+  width: min(95vw, calc((100dvh - 5rem)*16/9), 85rem);
+}
+dialog::backdrop { background: rgb(0 0 0/.92); }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+  padding: .35rem .85rem;
+}
+.toolbar :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--brass);
+}
+.toolbar :is(a, button):hover { color: white; }
+.screen { aspect-ratio: 16/9; }
+.screen iframe { width: 100%; height: 100%; border: 0; }
+
+@container film (width < 68rem) {
+  .actions { gap: .55rem 1.05rem; }
+  .watch { padding-inline: .8rem; }
+  .jump, .watch { font-size: .9rem; gap: .4rem; }
+  .edit { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.7rem; }
+  .portrait { min-height: 33rem; }
+  .take figcaption { padding-left: 6%; }
+  .role { gap: .2rem .6rem; }
+  .role span { gap: .6rem; }
+  .role span::before { width: 1rem; }
+}
+
+@container film (width < 56rem) {
+  .mirror, .facts, .edit, .portrait { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .portrait, #decupagem, .mirror, .facts, .project-nav { max-width: 40rem; }
+  .penumbra { --light-pos: 20% 18%; padding-top: 1.9rem; }
+  .portrait { min-height: 0; gap: .4rem; }
+  .portrait .copy { padding-block: 0; }
+  .copy h1 span { display: inline; }
+  main h1, .copy h1 { font-size: clamp(2.35rem, 10.3vw, 4.55rem); line-height: 1.02; }
+  .role { margin-top: .63rem; }
+  .lead { margin-top: 1rem; max-width: 55ch; }
+  .actions { margin-top: 1.1rem; }
+
+  /* O último controle precisa sumir por inteiro sob a barra recolhida no salto. */
+  .penumbra { padding-bottom: 2rem; }
+  .take { padding-top: 64%; }
+  .photogram { inset: 0 -7% 0 -7%; mask-image: linear-gradient(transparent, #000 13% 65%, transparent 94%); }
+  .take figcaption { padding: 0 0 .35rem; }
+  .transport { gap: .8rem; font-size: .9rem; }
+  .heading { margin-bottom: 1.45rem; }
+  .edit { gap: .8rem; }
+  .monitor figcaption { margin-top: .8rem; }
+  .cutlist { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .cutlist button {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    padding: .6rem 0;
+    gap: .45rem;
+    border-bottom: none !important;
+  }
+  .cutlist span { font: 500 .88rem/1.35 Inter, Arial, sans-serif; letter-spacing: 0; }
+  .cutlist time { font-size: .77rem; }
+}
+
+@container film (width < 30rem) {
+  #decupagem .heading h2 { font-size: 2rem; }
+  [data-lines] { font-size: .85rem; gap: .4rem; }
+  #perspectiva { stroke-width: 9; }
+  #perspectiva .ink { stroke-width: 4.5; }
+  .role { font-size: .86rem; }
+  .lead, .monitor figcaption p { font-size: 1rem; }
+  .facts dl > div { grid-template-columns: 1fr; gap: .3rem; }
+  .watch, .jump { font-size: .86rem; }
+  .watch { padding-inline: .7rem; }
+  .actions { gap: .55rem .85rem; }
+  .mirror figcaption { font-size: .88rem; }
+}
+
+@container film (width < 22rem) {
+  [data-lines] { justify-content: flex-start; }
+  #decupagem .heading { gap: 0 .5rem; }
+  .role span::before { display: none; }
+  .actions { gap: .6rem; }
+  .clip { font-size: .86rem; }
+  .transport { flex-wrap: wrap; gap: .55rem; }
+  .transport input { order: 3; flex: 1 0 100%; }
+  .transport output { margin-left: auto; }
+  .cutlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container film (width < 18rem) {
+  .project-nav { grid-template-columns: 1fr; }
+  .project-nav-next { flex-direction: row; text-align: left; }
+
+  .portrait h1, main h1, .copy h1 { font-size: 1.94rem; }
+  .toolbar { padding: .25rem; }
+}

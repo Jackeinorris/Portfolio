@@ -143,8 +143,11 @@
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/styles.css?v=6ffa560950">
+  <link rel="stylesheet" href="../css/filmes.css?v=7f545b4c94">
+  <link rel="stylesheet" href="../css/coelho-vermelho.css?v=0a791bd84d">
+  <script defer src="../js/coelho-vermelho.js?v=e154a79758"></script>
 </head>
-<body>
+<body class="coelho">
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -181,95 +184,245 @@
     <script defer src="/js/navigation.js?v=f76a575b3b"></script>
   </header>
 
-  <main class="project-page" id="conteudo">
-    <a href="/#archive" class="back-link">← Outros projetos</a>
-
-    <div class="project-opening">
-      <div class="project-intro">
-        <p class="home-label">Curta de suspense · 2026</p>
-        <h1 class="project-title">Coelho Vermelho</h1>
-        <p class="project-credit">Fotografia, câmera, luz e decupagem</p>
-        <p class="project-summary">Usei luz, cor e enquadramento para transformar um espaço cotidiano em um cenário de ameaça.</p>
-        <div class="project-actions">
-          <a href="https://vimeo.com/1182281611" class="project-watch hero-action hero-action--primary" data-play-video="video" target="_blank" rel="noopener noreferrer">Assistir ao curta</a>
-          <a href="#ficha-tecnica" class="home-link">Ficha técnica <span aria-hidden="true">↓</span></a>
+  <main id="conteudo">
+    <section class="penumbra" aria-label="Apresentação do curta">
+      <div class="wrap portrait">
+        <div class="copy">
+          <h1>Coelho <span>Vermelho</span></h1>
+          <p class="role"><strong>Fotografia · J. V. Dias</strong><span>Suspense · 2026</span></p>
+          <p class="lead">À medida que o rosto ocupa a tela, a sombra esconde metade da expressão. Usei a luz e o enquadramento para criar essa tensão.</p>
+          <div class="actions" id="video">
+            <a class="watch" data-watch href="https://vimeo.com/1182281611" rel="noopener noreferrer" target="_blank"><span class="disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg></span>Assistir ao curta</a>
+            <a class="jump" href="#decupagem">Ver decupagem <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          </div>
         </div>
+        <figure class="take">
+          <div class="photogram">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/optimized/coelho-rosto.webp">
+              <img src="../assets/images/optimized/coelho-rosto.jpg" width="1600" height="900" alt="Uma faixa de luz revela um dos olhos do homem de óculos escuros. A outra metade do rosto se perde na sombra." fetchpriority="high">
+            </picture>
+            <video data-src="../assets/videos/coelho-rosto.mp4" muted playsinline preload="none" aria-label="Aproximação do rosto em silêncio"></video>
+          </div>
+          <figcaption>
+            <div class="transport" hidden>
+              <button class="clip" type="button" data-play>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M9 5v14M15 5v14"/></svg>
+                <span>Ver movimento</span>
+              </button>
+              <input type="range" min="0" max="91" step="1" value="0" aria-label="Percorrer o plano da aproximação">
+              <output aria-hidden="true">01:37</output>
+            </div>
+            <p class="clip-error" role="status"></p>
+          </figcaption>
+        </figure>
       </div>
-      <div id="video" class="project-hero work-lazy" data-vimeo="1182281611" data-title="Coelho Vermelho">
-        <picture>
-          <source srcset="../assets/images/optimized/coelho-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/coelho-thumb.jpg" alt="Pessoa de roupa escura ajustando luvas vermelhas sob o título Coelho Vermelho" decoding="async" width="1200" height="675">
-        </picture>
-        <button class="play-btn" type="button" aria-label="Reproduzir v&iacute;deo: Coelho Vermelho">
-          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+    </section>
+
+    <section class="wrap" id="decupagem" aria-labelledby="cut-title">
+      <div class="heading">
+        <h2 id="cut-title">Decupagem</h2>
+        <button type="button" data-lines aria-expanded="true" aria-controls="perspectiva">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 3h20v18H2zM9 9h6v6H9zM2 3l7 6m6 0 7-6m0 18-7-6m-6 0-7 6"/></svg>
+          <span>Ocultar linhas</span>
         </button>
       </div>
-    </div>
-
-    <div class="project-breakdown">
-      <div class="project-story">
-        <section class="project-case-section" aria-labelledby="proposta-visual">
-          <h2 id="proposta-visual">O que fica fora do quadro</h2>
-          <p>Neste exercício audiovisual, a tensão depende do que o espectador imagina que pode acontecer. As referências para a cor e a atmosfera vieram do cinema de Brian De Palma, Dario Argento e David Lynch.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="minha-atuacao">
-          <h2 id="minha-atuacao">Da decupagem à luz</h2>
-          <p>Fiz a decupagem da cena, defini o enquadramento de cada plano e operei a câmera. Também desenhei a luz e montei o equipamento no set.</p>
-        </section>
-        <section class="project-case-section" aria-labelledby="producao-duas-horas">
-          <h2 id="producao-duas-horas">Duas horas de gravação</h2>
-          <p>Tive duas horas para montar o equipamento, iluminar a cena e gravar. Em cada plano, precisei decidir quanto do ambiente revelar e quanto deixar à imaginação de quem assiste.</p>
-        </section>
-      </div>
-      <section class="project-details" aria-labelledby="ficha-tecnica">
-        <h2 id="ficha-tecnica">Ficha técnica</h2>
-        <dl>
-          <div>
-            <dt>Câmera</dt>
-            <dd>Sony A6400</dd>
+      <div class="edit" id="proposta-visual">
+        <figure class="monitor" id="plano">
+          <div class="takes">
+            <div data-still="0">
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/coelho-corredor.webp">
+                <img src="../assets/images/optimized/coelho-corredor.jpg" width="1280" height="720" alt="Um rapaz junto ao elevador no fundo de um corredor comprido, com um extintor vermelho em primeiro plano." fetchpriority="low" loading="lazy" decoding="async">
+              </picture>
+              <svg id="perspectiva" viewBox="0 0 1280 720" aria-hidden="true" fill="none">
+                <g>
+                  <path class="axis" d="M596 0V720" stroke-dasharray="8 9"/>
+                  <path pathLength="1" d="M418 0 596 349"/>
+                  <path pathLength="1" d="M782 0 596 349"/>
+                  <path pathLength="1" d="M356 720 596 349"/>
+                  <path pathLength="1" d="M802 720 596 349"/>
+                  <circle cx="596" cy="349" r="13"/>
+                </g>
+                <g class="ink">
+                  <path class="axis" d="M596 0V720" stroke-dasharray="8 9"/>
+                  <path pathLength="1" d="M418 0 596 349"/>
+                  <path pathLength="1" d="M782 0 596 349"/>
+                  <path pathLength="1" d="M356 720 596 349"/>
+                  <path pathLength="1" d="M802 720 596 349"/>
+                  <circle cx="596" cy="349" r="13"/>
+                </g>
+              </svg>
+            </div>
+            <div data-still="1" hidden>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/coelho-botao.webp">
+                <img src="../assets/images/optimized/coelho-botao.jpg" width="1280" height="720" alt="Duas mãos contra a parede. Um dedo aperta o botão iluminado do elevador." fetchpriority="low" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div data-still="2" hidden>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/coelho-olhar.webp">
+                <img src="../assets/images/optimized/coelho-olhar.jpg" width="1280" height="720" alt="Os olhos de um rapaz de frente para a câmera, com luz suave sobre o rosto." fetchpriority="low" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div data-still="3" hidden>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/optimized/coelho-vermelho.webp">
+                <img src="../assets/images/optimized/coelho-vermelho.jpg" width="1440" height="810" alt="A luz vermelha recorta um olho por trás da armação preta dos óculos." fetchpriority="low" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
-          <div>
-            <dt>Iluminação</dt>
-            <dd>Godox SL-60 com tripé e refletor de luz</dd>
-          </div>
-          <div>
-            <dt>Suporte</dt>
-            <dd>Tripé Manfrotto</dd>
-          </div>
-          <div>
-            <dt>Formato</dt>
-            <dd>Curta-metragem · Exercício audiovisual</dd>
-          </div>
-        </dl>
-        <div class="project-links">
-          <a href="/about" class="home-link">Sobre J. V. Dias <span aria-hidden="true">→</span></a>
-          <a href="/#contact" class="home-link">Contato <span aria-hidden="true">→</span></a>
+          <figcaption aria-live="polite">
+            <p data-notes="0"><span class="sr">O corredor. </span>Me inspirei na simetria dos planos de Stanley Kubrick. As luzes levam o olhar até a porta ao fundo, como se alguém fosse entrar.</p>
+            <p data-notes="1" hidden><span class="sr">O botão. </span>Fechei o quadro nas mãos. Vemos o gesto de chamar o elevador, mas perdemos de vista o corredor.</p>
+            <p data-notes="2" hidden><span class="sr">A espera. </span>A câmera está perto o bastante para vermos os olhos do rapaz. O que ele procura continua fora de quadro.</p>
+            <p data-notes="3" hidden><span class="sr">O outro olhar. </span>Sob a luz vermelha, a armação dos óculos recorta o olho. A ameaça aparece antes de vermos o rosto inteiro.</p>
+          </figcaption>
+        </figure>
+        <div class="cutlist" role="group" aria-label="Escolher um plano">
+          <button type="button" data-shot="0" aria-controls="plano" aria-pressed="true">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/optimized/coelho-corredor.webp">
+              <img src="../assets/images/optimized/coelho-corredor.jpg" width="1280" height="720" alt="" fetchpriority="low" loading="lazy" decoding="async">
+            </picture>
+            <span>O corredor</span>
+            <time datetime="PT3S">00:03</time>
+          </button>
+          <button type="button" data-shot="1" aria-controls="plano" aria-pressed="false">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/optimized/coelho-botao.webp">
+              <img src="../assets/images/optimized/coelho-botao.jpg" width="1280" height="720" alt="" fetchpriority="low" loading="lazy" decoding="async">
+            </picture>
+            <span>O botão</span>
+            <time datetime="PT11S">00:11</time>
+          </button>
+          <button type="button" data-shot="2" aria-controls="plano" aria-pressed="false">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/optimized/coelho-olhar.webp">
+              <img src="../assets/images/optimized/coelho-olhar.jpg" width="1280" height="720" alt="" fetchpriority="low" loading="lazy" decoding="async">
+            </picture>
+            <span>A espera</span>
+            <time datetime="PT18S">00:18</time>
+          </button>
+          <button type="button" data-shot="3" aria-controls="plano" aria-pressed="false">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/optimized/coelho-vermelho.webp">
+              <img src="../assets/images/optimized/coelho-vermelho.jpg" width="1440" height="810" alt="" fetchpriority="low" loading="lazy" decoding="async">
+            </picture>
+            <span>O outro olhar</span>
+            <time datetime="PT20S">00:20</time>
+          </button>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <nav class="project-nav" aria-label="Outros projetos">
-      <a href="/projects/vr-zen-garden" class="project-nav-link project-nav-prev">
-        <picture>
-          <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/zen-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="685">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">← Anterior</span>
-          <span class="project-nav-title">VR Zen Garden</span>
-        </span>
-      </a>
-      <a href="/projects/ana-maria-braga" class="project-nav-link project-nav-next">
-        <picture>
-          <source srcset="../assets/images/optimized/frutap-thumb.webp" type="image/webp">
-          <img src="../assets/images/optimized/frutap-thumb.jpg" alt="" style="object-position: center 48%;" loading="lazy" decoding="async" width="900" height="1200">
-        </picture>
-        <span class="project-nav-copy">
-          <span class="project-nav-label">Próximo →</span>
-          <span class="project-nav-title">Ana Maria Braga &amp; Frutap</span>
-        </span>
-      </a>
-    </nav>
+    <section class="mirror wrap" id="processo" aria-labelledby="mirror-title">
+      <div class="mirror-copy">
+        <h2 id="mirror-title">A cena do espelho</h2>
+        <p>Enquadrei o rapaz e o reflexo juntos. A pia e a divisória marcam os dois lados da imagem. Repare onde a câmera está antes e depois do corte.</p>
+        <div class="secret">
+          <p id="warning">O próximo plano revela uma surpresa do curta.</p>
+          <button data-reveal type="button" aria-describedby="warning" aria-controls="reflexo" aria-expanded="false"><span>Revelar o corte</span> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <p role="status" class="mirror-error"></p>
+        </div>
+      </div>
+      <figure>
+        <div class="comparison">
+          <picture>
+            <source type="image/webp" srcset="../assets/images/optimized/coelho-espelho.webp">
+            <img src="../assets/images/optimized/coelho-espelho.jpg" width="1280" height="720" alt="Um rapaz de camiseta verde inclinado sobre a pia e seu reflexo à esquerda." fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+          <div id="reflexo" hidden></div>
+        </div>
+        <template id="next-shot">
+          <picture>
+            <source type="image/webp" srcset="../assets/images/optimized/coelho-revelacao.webp">
+            <img src="../assets/images/optimized/coelho-revelacao.jpg" width="1280" height="720" alt="O rapaz recua. No lugar de seu reflexo aparece um homem de boina e luvas vermelhas.">
+          </picture>
+        </template>
+        <figcaption aria-live="polite">
+          <span>00:47</span> <span>O rapaz e o reflexo no mesmo quadro.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="facts wrap" id="ficha-tecnica" aria-labelledby="credits">
+      <div class="work" id="minha-atuacao">
+        <h2 id="credits">Ficha técnica</h2>
+        <p id="producao-duas-horas">Fiz a decupagem, defini os enquadramentos e operei a câmera. Tive duas horas para montar o equipamento, iluminar a cena e gravar.</p>
+        <p>Para pensar a cor e a atmosfera, parti do cinema de Brian De Palma, Dario Argento e David Lynch.</p>
+        <div class="actions">
+          <a class="jump" href="/about">Sobre J. V. Dias <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="jump" href="/#contact">Contato <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <dl>
+        <div>
+          <dt>Fotografia</dt>
+          <dd>J. V. Dias</dd>
+        </div>
+        <div>
+          <dt>Funções</dt>
+          <dd>Decupagem, câmera, luz e maquinário</dd>
+        </div>
+        <div>
+          <dt>Câmera</dt>
+          <dd>Sony A6400</dd>
+        </div>
+        <div>
+          <dt>Iluminação</dt>
+          <dd>Godox SL-60 com tripé e refletor de luz</dd>
+        </div>
+        <div>
+          <dt>Suporte</dt>
+          <dd>Tripé Manfrotto</dd>
+        </div>
+        <div>
+          <dt>Formato</dt>
+          <dd>Curta de suspense · Exercício audiovisual · 2026</dd>
+        </div>
+        <div>
+          <dt>Duração</dt>
+          <dd>1 min 42 s</dd>
+        </div>
+      </dl>
+    </section>
+
+    <dialog id="filme" aria-label="Coelho Vermelho, filme completo">
+      <div class="toolbar">
+        <a class="external" href="https://vimeo.com/1182281611" rel="noopener noreferrer" target="_blank">Abrir no Vimeo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" data-close autofocus>Fechar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="screen">
+      </div>
+    </dialog>
+
+    <div class="wrap">
+      <nav class="project-nav" aria-label="Outros projetos">
+        <a href="/projects/vr-zen-garden" class="project-nav-link project-nav-prev">
+          <picture>
+            <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/zen-thumb.jpg" alt="" loading="lazy" decoding="async" width="1200" height="685">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">← Anterior</span>
+            <span class="project-nav-title">VR Zen Garden</span>
+          </span>
+        </a>
+        <a href="/projects/ana-maria-braga" class="project-nav-link project-nav-next">
+          <picture>
+            <source srcset="../assets/images/optimized/frutap-thumb.webp" type="image/webp">
+            <img src="../assets/images/optimized/frutap-thumb.jpg" alt="" style="object-position: center 48%;" loading="lazy" decoding="async" width="900" height="1200">
+          </picture>
+          <span class="project-nav-copy">
+            <span class="project-nav-label">Próximo →</span>
+            <span class="project-nav-title">Ana Maria Braga &amp; Frutap</span>
+          </span>
+        </a>
+      </nav>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -296,7 +449,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=8352466eed"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>
 </body>
