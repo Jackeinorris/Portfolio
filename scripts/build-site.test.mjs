@@ -131,6 +131,30 @@ for (const slug of ["aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-
   });
 }
 
+test("versions Friboi styles independently of the shared campaign assets", (t) => {
+  const f = fixture(t);
+  const file = "projects/ana-maria-friboi.html";
+  f.write(file, page.replace("Fixture</body>", [
+    '<link rel="stylesheet" href="../css/ana-maria-braga.css">',
+    '<link rel="stylesheet" href="../css/ana-maria-friboi.css">',
+    '<script defer src="../js/ana-maria-braga.js"></script></body>',
+  ].join("\n")));
+  f.write("css/ana-maria-braga.css", ".opening {}");
+  f.write("css/ana-maria-friboi.css", ".contact {}");
+  f.write("js/ana-maria-braga.js", "// campanhas");
+  f.build();
+  const before = f.read(file);
+  assert.match(before, /ana-maria-braga\.css\?v=[a-f\d]{10}"/);
+  assert.match(before, /ana-maria-braga\.js\?v=[a-f\d]{10}"/);
+  assert.match(before, /ana-maria-friboi\.css\?v=[a-f\d]{10}"/);
+  f.write("css/ana-maria-friboi.css", ".contact { display: grid; }");
+  f.build();
+  const after = f.read(file);
+  assert.notEqual(after, before);
+  const strip = html => html.replace(/ana-maria-friboi\.css\?v=\w+/, "ana-maria-friboi.css");
+  assert.equal(strip(after), strip(before));
+});
+
 test("links to the museum from essay footers and lists the map once in the sitemap", (t) => {
   const f = fixture(t);
   f.build();

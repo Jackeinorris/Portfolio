@@ -1,0 +1,99 @@
+/* A rubrica, os controles, os diálogos e a ficha vêm das páginas de cinema e das campanhas. */
+.reserva {
+  --light: #392439;
+  --line: #494139;
+  --wine: #693448;
+  --body: clamp(1rem, 1.24vw, 1.18rem);
+}
+
+/* Claquete. O mosaico e o percurso empilhado usam a mesma coluna. */
+.contact {
+  display: grid;
+  grid-template-columns: 1.58fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(.38rem, .73vw, .75rem);
+  aspect-ratio: 1.22;
+}
+.contact picture { position: relative; min-width: 0; overflow: hidden; }
+.contact img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.contact .foto-claquete { grid-row: span 2; }
+.contact .foto-cozinha img { object-position: center 29%; }
+.contact .foto-prato img { object-position: center 42%; }
+.reserva .frame .foto-luzes img { object-position: center 23%; }
+.reserva .frame .foto-camera img { object-position: center 34%; }
+.reserva .frame .foto-equipe img { object-position: center 39%; }
+
+@container film (width < 56rem) {
+  .wide, .steps picture { display: none; }
+}
+@container film (width < 30rem) {
+  .steps button { font-size: .85rem; }
+}
+@container film (width < 18rem) {
+  .watch { max-width: 100%; overflow-wrap: anywhere; }
+}
+@container film (width >= 30rem) {
+  .facts dl > div { grid-template-columns: minmax(9rem, 28%) minmax(0, 1fr); }
+}
+
+/* Sequência. Os mesmos três botões passam a conter as fotos no desktop. */
+@container film (width >= 56rem) {
+  .opening .narrow, .opening .jump, .contact { display: none; }
+  .opening { display: block; padding-block: clamp(2rem, 3.25vw, 3.6rem) 0; --spot: 47% 33%; }
+  .opening .actions { display: contents; }
+  .opening h1 { font-size: clamp(3.2rem, 5.85vw, 6rem); }
+  .opening h1 span { display: inline; }
+  .intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.6rem 3rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .byline { margin-top: 0; }
+  .lead { max-width: 69ch; color: #e5ded9; margin-top: 1rem; font-size: clamp(1rem, 1.3vw, 1.25rem); }
+  .watch { flex: none; }
+
+  .journal { border: 0; display: block; padding-top: clamp(1.8rem, 2.5vw, 3.4rem); }
+  /* Sem o seletor interativo, a primeira foto é a da equipe, com a legenda correspondente. */
+  .journal:has(.steps[hidden]) .wide { display: none; }
+  .journal:has(.steps:not([hidden])) :is(h2, .frame, .narrow) { display: none; }
+  .steps { display: flex; gap: clamp(.65rem, 1.25vw, 1.5rem); }
+  .steps button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: clamp(17rem, 24vw, 25rem) auto;
+    gap: .75rem .5rem;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 0 0 .92rem;
+    font-size: clamp(1.75rem, 2.35vw, 2.66rem);
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps button[aria-pressed=true] { flex: 1.63; border-color: var(--brass); }
+  .steps picture { position: relative; width: 100%; height: 100%; grid-column: 1/-1; overflow: hidden; }
+  .steps img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+  .steps .foto-claquete img { object-position: center 41%; }
+  .steps .foto-equipe img { object-position: center 32%; }
+  .steps .foto-camera img { object-position: center 30%; }
+  .steps svg { transform: rotate(90deg); }
+  .reading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-top: 1.15rem; }
+  #relato figcaption { margin-top: .45rem; max-width: 66ch; }
+  .gallery-link { flex: none; margin-top: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .steps button { transition: flex-grow .36s cubic-bezier(.21, .84, .28, 1), color .18s; }
+  }
+}
+@container film (56rem <= width < 68rem) {
+  .steps button { font-size: 1.55rem; }
+  .steps button svg { width: 1.25rem; }
+}

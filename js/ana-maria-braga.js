@@ -12,7 +12,6 @@
       button.setAttribute("aria-pressed", String(i === index));
       entries[i].hidden = i !== index;
     });
-    opener.dataset.gallery = entries[index].dataset.start;
   }
 
   const directions = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -57,11 +56,11 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const frame = document.createElement("iframe");
-    frame.title = "Ana Maria Braga e Frutap";
+    frame.title = film.getAttribute("aria-label");
     frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = "https://player.vimeo.com/video/1182454168?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
+    frame.src = "https://player.vimeo.com/video" + watch.pathname + "?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
     projection.replaceChildren(frame);
     film.showModal();
   });
@@ -79,7 +78,10 @@
   configureDialog(gallery, opener);
   opener.hidden = false;
   opener.addEventListener("click", () => {
-    showPhoto(Number(opener.dataset.gallery));
+    // A foto da etapa pode mudar ao girar a tela. Confira a composição ao abrir.
+    const entry = document.querySelector("[data-entry]:not([hidden])");
+    const useStrip = entry.dataset.strip !== undefined && !entry.querySelector(".frame").offsetWidth;
+    showPhoto(Number(useStrip ? entry.dataset.strip : entry.dataset.start));
     gallery.showModal();
     // Prepare as demais fotos apenas quando a galeria for aberta.
     for (const image of gallery.querySelectorAll("img")) image.loading = "eager";
