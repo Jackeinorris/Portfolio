@@ -1,0 +1,389 @@
+/* Máquina de Guerra e Versão Brasileira. Só a abertura recebe a luz do filme. */
+:root {
+  --paper: #eae6df;
+  --muted: #c4c0b9;
+  --brass: #f2d2a8;
+  --tone: #e2c59f;
+  --line: #48433c;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --air: clamp(2.4rem, 5.6vw, 5.9rem);
+  color-scheme: dark;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.mg { --light: #42141b; --accent-line: #e27e69; }
+.vb { --light: #1c333a; --accent-line: #75bfce; }
+
+::selection { background: #f9d59c; color: #2a140a; }
+
+:is(a, button, input):focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 4px;
+}
+
+.wrap { width: min(89%, 88rem); margin-inline: auto; }
+main { container: film / inline-size; }
+
+:where(.front, .set, #screen) button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1, h2, .front .decisions button, .prop-grid strong {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  line-height: 1.04;
+}
+
+h1 { font-size: clamp(3.5rem, 6.8vw, 6rem); }
+h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
+
+.end a, .film-action { min-width: 0; }
+.end a:hover, .jump:hover { color: var(--tone); }
+.author { display: flex; width: 9.85rem; min-height: 44px; align-items: center; }
+.author svg { width: 100%; height: auto; fill: currentColor; }
+.jump, .watch, .external, #screen .controls button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .65rem;
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.jump > svg, .external svg { width: 1.22rem; height: 1.22rem; }
+:is(.jump, .external, .controls) svg { flex: none; }
+.jump { border-bottom: 1px solid var(--tone); padding-block: .4rem; }
+.jump svg { color: var(--tone); }
+
+.watch {
+  background: #efeae1;
+  color: #161310;
+  padding: .8rem 1.3rem .8rem 1rem;
+  min-height: 3rem;
+}
+
+.watch:is(:hover, :focus-visible) { background: #fff; }
+.disc { display: grid; place-items: center; flex: none; line-height: 0; }
+.disc svg { margin-left: 2px; }
+.watch .disc { width: 1.2rem; }
+
+/* A intensidade de Sala + Cena é a mesma no título e no filete ativo. */
+.front {
+  --intensity: .5;
+  overflow-x: clip;
+}
+
+.name-row {
+  --top: clamp(1.75rem, 3.2vw, 3.8rem);
+  --bottom: clamp(1.5rem, 2.9vw, 3.2rem);
+  position: relative;
+  isolation: isolate;
+  margin-block: var(--top) var(--bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.3rem 2rem;
+}
+
+.name-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  top: calc(-1 * var(--top));
+  bottom: calc(-1 * var(--bottom));
+  background: radial-gradient(ellipse min(75vw, 72rem) 51% at max(17%, 50% - 31rem) 45%, var(--light), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 72%, transparent);
+  opacity: var(--intensity);
+}
+
+.name-row > div:first-child { flex: 1 1 min(100%, 30rem); }
+
+.byline {
+  font-size: clamp(1rem, 1.28vw, 1.22rem);
+  color: var(--muted);
+  margin-top: .75rem;
+  max-width: 66ch;
+  text-wrap: balance;
+}
+
+.film-action { text-align: right; }
+.film-action .credit {
+  margin-top: .75rem;
+  font-size: .86rem;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: .015em;
+}
+
+/* Um fotograma e a decisão de produção correspondente. */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.96fr) minmax(17rem, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.monitors { scroll-margin-top: calc(var(--nav-offset, 0px) + 1rem); }
+
+.scope, .set, .split, .detail {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+}
+
+:is(.scope, .set) :is(img, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scope .set { height: 100%; }
+.scope + figcaption, .set + figcaption {
+  font-size: .89rem;
+  color: var(--muted);
+  margin-top: .7rem;
+}
+
+.scope:has(:focus-visible) { outline: 3px solid var(--brass); outline-offset: 3px; }
+.decisions > div { border-top: 1px solid var(--line); }
+
+.front .decisions button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 3.35rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.8rem);
+  padding-block: .99rem;
+}
+
+.decisions button svg { flex: none; transition: transform .25s; }
+.front .decisions button:hover { color: var(--tone); }
+.front .decisions button[aria-expanded="true"] { color: var(--tone); position: relative; cursor: default; }
+.decisions button[aria-expanded="true"] svg { transform: rotate(90deg); }
+
+.decisions button[aria-expanded="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-line), transparent 90%);
+  opacity: var(--intensity);
+}
+
+.decisions p {
+  color: #d6d1c9;
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  margin-bottom: 1.55rem;
+  max-width: 45ch;
+  text-wrap: pretty;
+}
+
+.decisions .jump { margin-top: 1rem; color: var(--tone); }
+.decisions .jump:hover { color: var(--paper); }
+
+/* Comparação de cor na abertura do clipe. */
+.raw, .blade, .split input { position: absolute; inset: 0; }
+.raw { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.blade { border-left: 2px solid #fff; left: var(--split); filter: drop-shadow(0 2px 5px #0006); }
+
+.blade span {
+  position: absolute;
+  top: 66%;
+  left: -1px;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  background: #fff9ed;
+  color: #281b16;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.split input { opacity: 0; cursor: ew-resize; touch-action: pan-y pinch-zoom; width: 100%; height: 100%; }
+
+.left-caption, .right-caption {
+  position: absolute;
+  bottom: .8rem;
+  background: #110a06d9;
+  color: #fff5ea;
+  font-size: .84rem;
+  padding: .3rem .7rem;
+}
+
+.left-caption { left: .8rem; }
+.right-caption { right: .8rem; }
+
+/* Detalhes exploráveis do cenário do trailer. */
+.set { aspect-ratio: 1920 / 1013; }
+.set img { transition: transform .62s cubic-bezier(.2, .7, .15, 1); }
+.set[data-detail] img { transform: scale(2.05); transform-origin: var(--x) var(--y); }
+.detail img { transform: scale(1.85); transform-origin: 67% 54%; }
+.spots { position: absolute; inset: 0; }
+[data-spot="0"], .set[data-detail="0"] { --x: 50%; --y: 47%; }
+[data-spot="1"], .set[data-detail="1"] { --x: 48%; --y: 84%; }
+[data-spot="2"], .set[data-detail="2"] { --x: 92%; --y: 25%; }
+
+.spots button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.spots button::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: #fff6df;
+  border: 4px solid #4d2b1b;
+  outline: 1px solid #fff6df;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px #0009;
+  transition: scale .2s;
+}
+
+.spots button:is(:hover, :focus-visible)::before { scale: 1.35; }
+.spots button:focus-visible { outline-color: white; outline-offset: -3px; }
+
+.set button.reset {
+  position: absolute;
+  left: .7rem;
+  top: .7rem;
+  min-height: 44px;
+  max-width: calc(100% - 1.4rem);
+  background: #1c1611ee;
+  color: #fff6e5;
+  padding: .4rem 1rem;
+  font-size: .92rem;
+}
+
+.set .reset:focus-visible { outline-color: white; }
+
+/* Estudos de processo e ficha técnica. */
+.rest section[id] { scroll-margin-top: calc(var(--nav-offset, 0px) + 1rem); }
+.rest > *, .end { margin-top: var(--air); padding-top: var(--air); border-top: 1px solid var(--line); }
+.rest :is(.home-label, .light-timeline dt, .project-details dt, .grade-expand) { color: var(--tone); }
+.rest :is(p:not(.home-label), .light-timeline dd, .prop-grid figcaption, .project-details dd, .grade-viewer figcaption, .grade-tools span) {
+  color: var(--muted);
+  font: 400 1rem/1.65 "Inter", sans-serif;
+  max-width: 68ch;
+}
+
+.rest .light-timeline > div { border-color: var(--line); }
+.rest .grade-dialog { color: var(--paper); }
+.grade-viewer .grade-scenes button { background: #101010; }
+.grade-scenes button[aria-pressed="true"] img { outline: 2px solid var(--tone); }
+.grade-study .grade-choice { background: #110a06dc; line-height: 1.25; }
+.rest .grade-viewer .grade-note { font-size: .88rem; }
+.rest .project-case-section p, .set-study p { margin-top: .95rem; }
+.rest .project-details h2 { font-size: 2.15rem; }
+.set-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 5%; align-items: center; }
+.set-study a { margin-top: 1.5rem; }
+
+.end, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.end { padding: 2.3rem 0; }
+.footer-inner { padding-bottom: 3rem; }
+
+/* O player só é carregado quando o visitante pede para assistir. */
+body:has(#screen[open]) { overflow: hidden; }
+#screen {
+  background: #100f0d;
+  color: #fff6eb;
+  border: 0;
+  margin: auto;
+  width: min(96vw, 85rem, max(17rem, (100dvh - 8rem) * 16 / 9));
+  max-width: none;
+  max-height: 100dvh;
+}
+
+#screen::backdrop { background: #050403ef; }
+#screen .controls, #screen .external { padding: .4rem 1rem; }
+#screen .external { color: var(--brass); }
+#screen :is(button, a):hover { text-decoration: underline; text-underline-offset: .3em; }
+.projection { aspect-ratio: 16 / 9; }
+.projection iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 960px) {
+  .workbench { grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1.8rem; }
+  .front .decisions button { font-size: 1.65rem; padding-block: .6rem; }
+  .decisions p { margin-bottom: .9rem; }
+  .set-study { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .author { width: 8.3rem; }
+}
+
+@media (max-width: 760px) {
+  .wrap { width: 90%; }
+  .workbench, .set-study, .rest .project-breakdown, .rest .prop-grid { grid-template-columns: minmax(0, 1fr); }
+  .set-study { gap: 1.6rem; }
+  h1 { font-size: clamp(2.35rem, 10.5vw, 4.5rem); }
+  .workbench { gap: 1.2rem; }
+  .name-row { --top: 1.5rem; --bottom: 1.5rem; gap: 1.15rem; }
+  .name-row::before { background: radial-gradient(ellipse 105% 53% at 19% 34%, var(--light), transparent 100%); }
+  .name-row > div:first-child { flex-basis: 100%; }
+  .front .decisions button { padding-block: .75rem; }
+  .film-action { display: flex; gap: .5rem 1rem; align-items: center; justify-content: space-between; width: 100%; text-align: left; flex-wrap: wrap; }
+  .film-action .credit { margin: 0; font-size: .82rem; max-width: 9rem; text-wrap: balance; }
+  .film-action .watch { justify-content: center; font-size: .9rem; padding: .75rem .8rem; gap: .5rem; }
+  .rest .project-details { border: 0; padding: 0; }
+  .end .author { display: none; }
+  .end { padding: 1.5rem 0 2rem; }
+  .jump { font-size: .9rem; }
+  .set button.reset { font-size: .82rem; }
+}
+
+
+/* Com texto ampliado, o quadro e os controles precisam de uma coluna inteira. */
+@container film (width < 44rem) {
+  .workbench, .rest :is(.set-study, .project-breakdown, .prop-grid, .grade-study, .light-study) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .set-study { gap: 1.6rem; }
+}
+
+@container film (width < 18rem) {
+  .left-caption, .right-caption { top: 5px; bottom: auto; padding: .1rem .25rem; }
+  .left-caption { left: 5px; }
+  .right-caption { right: 5px; }
+  .grade-choice { padding: .2rem .35rem; }
+  .grade-divider::after { font-size: 1rem; }
+  .grade-tools:not([hidden]) { flex-wrap: wrap; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .set img, .spots button::before, .decisions button svg { transition: none; }
+}

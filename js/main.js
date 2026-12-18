@@ -1,18 +1,3 @@
-// O salto para #works ainda deixa 5rem da abertura atrás do menu fixo.
-const logo = document.querySelector(".logo");
-const hero = document.querySelector(".hero");
-
-if (hero && logo && "IntersectionObserver" in window) {
-  const threshold = 0.2;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      logo.classList.toggle("visible", entry.intersectionRatio < threshold);
-    },
-    { threshold }
-  );
-  observer.observe(hero);
-}
-
 // Uma demonstração por passagem. O link para o mapa continua ativo durante o giro.
 const plate = document.querySelector(".museum-art");
 if (plate && "IntersectionObserver" in window) {

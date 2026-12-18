@@ -64,6 +64,50 @@ function fixture(t) {
   return { posts, save, build, read, write, exists, snapshot };
 }
 
+test("keeps the two navigation layouts in sync across authored pages and essays", (t) => {
+  const f = fixture(t);
+  const pages = {
+    "index.html": null,
+    "about.html": "/about",
+    "projects/example.html": "/#works",
+    "teleprompter/index.html": "/teleprompter/",
+    "teleprompter/privacy.html": "/teleprompter/",
+    "404.html": null,
+  };
+  const template = page.replace("Fixture</body>", [
+    "", '  <header class="site-header">Antiga</header>',
+    '  <main><header class="other">Manter</header></main>', "</body>",
+  ].join("\r\n"));
+  for (const file of Object.keys(pages)) f.write(file, template);
+  f.write("assets/images/optimized/rubrica.svg", "<svg/>");
+  f.write("js/navigation.js", "// navigation");
+  f.build();
+  for (const [file, active] of Object.entries({
+    ...pages, "ensaios/index.html": "/ensaios/", "ensaios/first.html": "/ensaios/",
+  })) {
+    const html = f.read(file);
+    const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header, file);
+    assert.equal(html.match(/src="\/js\/navigation\.js\?v=[\da-f]{10}"/g)?.length, 1, file);
+    assert.equal(header.match(/rubrica\.svg\?v=[\da-f]{10}#rubrica/g)?.length, 2, file);
+    const home = file === "index.html";
+    const destinations = [home ? "#top" : "/", home ? "#works" : "/#works", "/ensaios/",
+      "/teleprompter/", "/mapa/", "/about", home ? "#contact" : "/#contact"];
+    const layouts = header.split(/<div class="nav-(?:wide|compact)">/).slice(1);
+    assert.equal(layouts.length, 2);
+    for (const layout of layouts) {
+      const links = [...layout.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)];
+      assert.deepEqual(links.map(m => m[1]).sort(), [...destinations].sort(), file);
+      assert.deepEqual(links.filter(m => m[0].includes("aria-current")).map(m => m[1]), active ? [active] : [], file);
+    }
+    if (file in pages) assert.ok(html.includes('<header class="other">Manter</header>'));
+  }
+  assert.doesNotMatch(f.read("404.html"), /rel="canonical"/);
+  const first = f.snapshot();
+  f.build();
+  assert.deepEqual(f.snapshot(), first);
+});
+
 test("links to the museum from essay footers and lists the map once in the sitemap", (t) => {
   const f = fixture(t);
   f.build();

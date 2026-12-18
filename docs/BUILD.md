@@ -5,6 +5,12 @@ Execute `npm test` para verificar o gerador com casos isolados em pastas tempor�
 Os testes não alteram as páginas do portfólio e não exigem novas dependências.
 O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do build: rodar o build sem mudar conteúdo não altera nenhum arquivo. O `npm run deploy` depende disso para recusar publicação de um build que não foi commitado.
 
+## Navegação do portfólio
+
+Edite a barra em `renderHeader`, em `scripts/build-site.mjs`. O comando `npm run build` atualiza o bloco `<header class="site-header">` das páginas do portfólio, inclusive a página 404, e gera a mesma barra nos ensaios. A página do mapa mantém a navegação própria em tela cheia.
+
+Rode o build também depois de editar o CSS, a rubrica ou o JavaScript da navegação para atualizar as versões dos arquivos nos links.
+
 ## Publicação e remoção de ensaios
 
 - `slug` deve ser único e conter apenas letras minúsculas sem acentos, números e hífens. `index` e `post` são reservados.

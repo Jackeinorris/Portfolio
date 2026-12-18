@@ -6,9 +6,15 @@ Em 11 de dezembro de 2026, João definiu como prioridade principal ter um portf�
 
 Os ensaios continuam importantes para apresentar o olhar autoral de João sobre cinema e videogames. A próxima revisão de UX deve priorizar o caminho de quem recebe o portfólio, da home ou de um projeto compartilhado diretamente até o contato.
 
+## Filmes e navegação em 17 de dezembro de 2026
+
+João aprovou a composição Sala + Cena a 50% para `/projects/maquina-de-guerra` e `/projects/versao-brasileira`. As páginas usam `css/filmes.css` e `js/filmes.js` em conjunto com os arquivos gerais. A apresentação prioriza a contribuição de João em câmera, arte e pós-produção. Preserve os créditos específicos e a qualidade dos comparativos de cor.
+
+A Rubrica central usa `assets/images/optimized/rubrica.svg` e fica no cabeçalho compartilhado. Edite a marcação em `renderHeader` e siga [as instruções de build](BUILD.md). No desktop, o filete acompanha o mouse e volta à seção ativa ao sair. No celular em pé, Projetos, rubrica e Contato ficam à vista. A segunda linha recolhe ao descer e volta ao subir ou receber foco. Com pouco espaço ou links quebrados em mais linhas, a barra acompanha a página. O Museu mantém os controles próprios em tela cheia.
+
 ## Home e Museu da Ilusão em 17 de dezembro de 2026
 
-João aprovou a abertura compacta com a Rubrica. O desenho em uso está no SVG dentro de `.hero-title` em `index.html`. O arquivo `assets/images/logo.svg` preserva a marca anterior. Mantenha o nome acessível no título e o desenho oculto dos leitores de tela.
+Na abertura compacta, o título da home apresenta Fotografia, Produção e Arte 3D. O nome de J. V. Dias continua acessível no título e aparece visualmente na rubrica do cabeçalho. O arquivo `assets/images/logo.svg` preserva a marca anterior.
 
 O Museu fica em `/#museu`, entre Projetos selecionados e Outros projetos. João concebeu o mapa, desenhou a interface, desenvolveu a navegação e apresentou o vídeo do taumatrópio. A home usa os arquivos `museu-taumatropio.svg` e `museu-cantoneiras.svg` de `assets/images/optimized/`. O aplicativo abre em `/mapa/`.
 
