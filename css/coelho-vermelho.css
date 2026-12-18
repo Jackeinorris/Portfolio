@@ -406,9 +406,6 @@ dialog::backdrop { background: rgb(0 0 0/.92); }
 }
 
 @container film (width < 18rem) {
-  .project-nav { grid-template-columns: 1fr; }
-  .project-nav-next { flex-direction: row; text-align: left; }
-
   .portrait h1, main h1, .copy h1 { font-size: 1.94rem; }
   .toolbar { padding: .25rem; }
 }

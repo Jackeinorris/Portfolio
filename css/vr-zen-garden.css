@@ -110,7 +110,7 @@ main .lead {
 
 .island button:hover span { color: white; }
 .island button:active span { color: #f2bb83; }
-.island figcaption { font-size: .86rem; color: #b6afa4; text-align: center; margin-top: -.17rem; }
+.island figcaption { font-size: .86rem; color: #b6afa4; text-align: center; margin-top: .5rem; }
 .sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 @media (scripting: none) {
   .island[hidden] { display: none; }
@@ -208,8 +208,6 @@ body:has(#video[open]) { overflow: hidden; }
   .credit span::before, .credit span::after { display: none; }
   .watch { justify-content: center; width: 100%; }
   .cover span { position: static; padding: .6em 0; }
-  .project-nav { grid-template-columns: 1fr; }
-  .project-nav-next { text-align: left; flex-direction: row; }
 }
 
 @media (prefers-reduced-motion: reduce) {

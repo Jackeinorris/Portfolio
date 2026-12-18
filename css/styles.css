@@ -2965,7 +2965,8 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   text-underline-offset: .16em;
 }
 
-@media (max-width: 720px) {
+/* A largura em rem acompanha o tamanho que o visitante escolheu para o texto. */
+@container film (width <= 45rem) {
   .project-nav-link {
     flex-direction: column;
     align-items: stretch;
@@ -2980,6 +2981,11 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   .project-nav-title {
     font-size: clamp(1.2rem, 5.4vw, 1.65rem);
   }
+}
+
+@container film (width < 20rem) {
+  .project-nav { grid-template-columns: minmax(0, 1fr); }
+  .project-nav-next { text-align: left; }
 }
 
 /* A fonte pode dobrar de tamanho sem alterar a largura da janela em pixels. */

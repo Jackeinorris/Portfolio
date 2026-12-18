@@ -143,9 +143,10 @@
 
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/styles.css?v=6ffa560950">
-  <link rel="stylesheet" href="../css/filmes.css?v=7f545b4c94">
-  <link rel="stylesheet" href="../css/vr-zen-garden.css?v=194541a75b">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../css/styles.css?v=b1ee18d1db">
+  <link rel="stylesheet" href="../css/filmes.css?v=5027965c3e">
+  <link rel="stylesheet" href="../css/vr-zen-garden.css?v=a3bb4bdbef">
   <script defer src="../js/vr-zen-garden.js?v=90c892122e"></script>
   <link rel="stylesheet" href="../css/compartilhar.css?v=6d82e2a2f4">
   <script defer src="../js/compartilhar.js?v=814a96611e"></script>
@@ -200,11 +201,11 @@
       </div>
 
       <figure class="island" hidden>
-        <button type="button" data-water aria-label="Tocar na água e criar ondas" aria-describedby="study">
+        <button type="button" data-water aria-describedby="study">
           <canvas width="880" height="690" aria-hidden="true"></canvas>
           <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M1 16c0 6 22 6 22 0 0-2-3-3-6-4m-10 0c-3 1-6 2-6 4m6-1c0 2 10 2 10 0M12 2C7 9 9 11 12 11s5-2 0-9Z"/></svg>Toque na água</span>
         </button>
-        <figcaption id="study">Miniatura criada para o portfólio.</figcaption>
+        <figcaption id="study">Miniatura criada para o portfólio.<span class="sr"> Ao ativar o botão, você cria ondas no lago.</span></figcaption>
       </figure>
       <span class="water-status sr" role="status" aria-live="polite"></span>
     </section>

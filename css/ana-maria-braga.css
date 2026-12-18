@@ -294,8 +294,6 @@ dialog::backdrop { background: rgb(0 0 0/.93); }
 }
 
 @container film (width < 18rem) {
-  .project-nav { grid-template-columns: minmax(0, 1fr); }
-  .project-nav-next { flex-direction: row; text-align: left; }
   main h1 { font-size: 1.9rem; }
   .byline { display: grid; }
   .frame { gap: .3rem; }

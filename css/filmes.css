@@ -287,13 +287,14 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
 .set .reset:focus-visible { outline-color: white; }
 
 /* Estudos de processo e ficha técnica. */
-.rest section[id] { scroll-margin-top: calc(var(--nav-offset, 0px) + 1rem); }
+.rest :is(section, h2)[id] { scroll-margin-top: calc(var(--nav-offset, 0px) + 1rem); }
 .rest > *, .end { margin-top: var(--air); padding-top: var(--air); border-top: 1px solid var(--line); }
 .rest :is(.home-label, .light-timeline dt, .project-details dt, .grade-expand) { color: var(--tone); }
 .rest :is(p:not(.home-label), .light-timeline dd, .prop-grid figcaption, .project-details dd, .grade-viewer figcaption, .grade-tools span) {
   color: var(--muted);
   font: 400 1rem/1.65 "Inter", sans-serif;
-  max-width: 68ch;
+  /* Equivale a 68ch em Inter e mantém a largura durante a troca de fonte. */
+  max-width: 42.9em;
 }
 
 .rest .light-timeline > div { border-color: var(--line); }

@@ -29,7 +29,8 @@ function versioned(file) {
 const CSS_HREF = "../" + versioned("css/styles.css");
 // Na troca de documentos, o navegador pode consultar a adesão à transição
 // antes de processar a folha externa. Mantenha a condição de styles.css.
-const ESSAY_STYLES = `<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+const NAV_TRANSITION = "<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>";
+const ESSAY_STYLES = `${NAV_TRANSITION}
   <link rel="stylesheet" href="${CSS_HREF}">`;
 const NAV_SCRIPT = "/" + versioned("js/navigation.js");
 const RUBRICA = "/" + versioned("assets/images/optimized/rubrica.svg");
@@ -472,6 +473,10 @@ ${group(essays, teleprompter, museumShort, about)}
 // Mantém o restante do HTML e as quebras de linha do checkout.
 function withNavigation(html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
+  if (section === "projects" && !html.includes("@view-transition")) {
+    html = html.replace(/^([ \t]*)(?=<link rel="stylesheet")/m, (_, indent) =>
+      indent + NAV_TRANSITION + newline + indent);
+  }
   return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
     () => renderHeader(section, current).replaceAll("\n", newline))
     .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg|assets\/docs\/curriculo-j-v-dias\.pdf)(?:\?v=[a-z\d-]+)?(?=["#])/g,
