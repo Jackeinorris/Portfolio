@@ -127,6 +127,7 @@ main .lead {
 .story :is(h2, h3) + p { margin-top: 1rem; }
 .story h3 { margin-top: 2rem; }
 .story p { max-width: 62ch; }
+.story .jump { margin-top: 1rem; max-width: 100%; text-wrap: balance; }
 .cover { display: block; position: relative; width: 100%; overflow: hidden; }
 .cover img { width: 100%; height: auto; }
 .cover span {

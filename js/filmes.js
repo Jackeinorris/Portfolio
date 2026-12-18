@@ -39,8 +39,9 @@ if (split) {
   const range = split.querySelector("input");
   function updateSplit() {
     const before = range.valueAsNumber;
+    const percent = Math.round(before);
     split.style.setProperty("--split", before + "%");
-    range.setAttribute("aria-valuetext", before + "% antes, " + (100 - before) + "% depois");
+    range.setAttribute("aria-valuetext", percent + "% antes, " + (100 - percent) + "% depois");
     split.querySelector(".left-caption").hidden = before < 25;
     split.querySelector(".right-caption").hidden = before > 75;
     split.querySelector(".blade").hidden = before === 0 || before === 100;

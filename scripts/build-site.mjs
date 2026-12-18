@@ -479,7 +479,7 @@ function withNavigation(html, section, current) {
   }
   return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
     () => renderHeader(section, current).replaceAll("\n", newline))
-    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg|assets\/docs\/curriculo-j-v-dias\.pdf)(?:\?v=[a-z\d-]+)?(?=["#])/g,
+    .replace(/((?:href|src)="(?:\.\.\/|\/)?)(css\/(?:styles|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|ana-maria-friboi|breach-the-abyss)\.css|js\/(?:main|about|filmes|compartilhar|aprendi-vivendo|vr-zen-garden|coelho-vermelho|ana-maria-braga|breach-the-abyss)\.js|assets\/images\/optimized\/rubrica\.svg|assets\/docs\/curriculo-j-v-dias\.pdf)(?:\?v=[a-z\d-]+)?(?=["#])/g,
       (_, base, file) => base + versioned(file));
 }
 

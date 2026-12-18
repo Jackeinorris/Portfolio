@@ -204,14 +204,23 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
 .decisions .jump:hover { color: var(--paper); }
 
 /* Comparação de cor na abertura do clipe. */
-.raw, .blade, .split input { position: absolute; inset: 0; }
+.raw, .split input { position: absolute; inset: 0; }
 .raw { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
-.blade { border-left: 2px solid #fff; left: var(--split); filter: drop-shadow(0 2px 5px #0006); }
+.blade {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  filter: drop-shadow(0 2px 5px #0006);
+  pointer-events: none;
+}
 
 .blade span {
   position: absolute;
   top: 66%;
-  left: -1px;
+  left: 50%;
   transform: translate(-50%, -50%);
   width: 46px;
   height: 46px;
@@ -222,7 +231,18 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
   place-items: center;
 }
 
-.split input { opacity: 0; cursor: ew-resize; touch-action: pan-y pinch-zoom; width: 100%; height: 100%; }
+.split input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* O controle nativo cobre o quadro. Um cursor largo encurta o percurso nas pontas. */
+.split input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
+.split input::-moz-range-thumb { border: 0; width: 1px; height: 44px; }
 
 .left-caption, .right-caption {
   position: absolute;
@@ -387,4 +407,6 @@ body:has(#screen[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .set img, .spots button::before, .decisions button svg { transition: none; }
+  /* A regra global de duração também ativa transições no corte e na divisória. */
+  .raw, .blade, .grade-after, .grade-divider { transition-property: none; }
 }

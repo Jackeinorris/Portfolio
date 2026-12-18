@@ -116,7 +116,7 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   assert.deepEqual(f.snapshot(), first);
 });
 
-for (const slug of ["about", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
+for (const slug of ["about", "filmes", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
   test(`versions the ${slug} stylesheet and script independently`, (t) => {
     const f = fixture(t);
     const file = slug === "about" ? "about.html" : `projects/${slug}.html`;
@@ -228,6 +228,23 @@ const projectPreviews = [
   ["breach-the-abyss", /Breach the Abyss/i],
 ];
 
+test("project navigation follows the home selection in both directions", () => {
+  const root = path.resolve(path.dirname(script), "..");
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const order = [...home.matchAll(/<a href="\/projects\/([\w-]+)" class="work-link"/g)].map(m => m[1]);
+  assert.deepEqual([...order].sort(), projectPreviews.map(([slug]) => slug).sort());
+  for (const [index, slug] of order.entries()) {
+    const page = fs.readFileSync(path.join(root, "projects", slug + ".html"), "utf8");
+    const links = page.match(/<a\b[^>]*>/g);
+    for (const [dir, step] of [["prev", -1], ["next", 1]]) {
+      const expected = order[(index + step + order.length) % order.length];
+      const adjacent = links.filter(a => a.includes('rel="' + dir + '"') || a.includes("project-nav-" + dir));
+      assert.equal(adjacent.length, 1, slug + " " + dir);
+      assert.ok(adjacent[0].includes('href="/projects/' + expected + '"'), slug + " " + dir + " " + expected);
+    }
+  }
+});
+
 for (const [route, cover, title] of [
   ["/", "og-home-sala.jpg", /J\. V\. Dias/i],
   ["/about", "og-sobre-dupla.jpg", /Sobre J\. V\. Dias/i],
@@ -266,6 +283,7 @@ for (const [route, cover, title] of [
     const { format, width, height } = await sharp(path.join(root, image)).metadata();
     assert.deepEqual({ format, width, height }, { format: "jpeg", width: 1200, height: 630 });
     if (route.startsWith("/projects/")) {
+      assert.match(meta("og:title"), / · J\. V\. Dias$/);
       assert.equal(html.match(/id="compartilhar"/g)?.length, 1);
       assert.match(html, /id="compartilhar" data-postal="[^"]+" hidden/);
       assert.match(html, /href="\.\.\/css\/compartilhar\.css\?v=[a-f\d]{10}"/);
