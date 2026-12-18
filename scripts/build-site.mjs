@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { essayCovers, validateShareCrop } from "./essay-covers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://jvdiasfilms.com.br";
@@ -32,7 +33,7 @@ const NAV_SCRIPT = "/" + versioned("js/navigation.js");
 const RUBRICA = "/" + versioned("assets/images/optimized/rubrica.svg");
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const DEFAULT_IMAGE = `${SITE_URL}/assets/images/optimized/og-jvdias.jpg`;
+const ESSAY_INDEX_ALT = "Ensaios, com cenas de Carlota Joaquina, O Couraçado Potemkin e KPop Demon Hunters.";
 const PROFILE_IMAGE = `${SITE_URL}/assets/images/optimized/foto-sobre.jpg`;
 const CF_BEACON = `  <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>`;
@@ -82,6 +83,7 @@ function validatePosts(posts) {
       if (post[field] !== undefined && typeof post[field] !== "string") fail(`${field} must be a string.`);
     }
     if (post.coverImage && !siteImageExists(post.coverImage)) fail("coverImage must reference an existing site image.");
+    validateShareCrop(post, fail);
     if (post.coverCropWidth !== undefined) {
       const dims = imageDimensions(post.coverImage);
       if (!dims || !Number.isSafeInteger(post.coverCropWidth) || post.coverCropWidth <= 0 || post.coverCropWidth > dims.width) {
@@ -354,9 +356,9 @@ function essayIndexStructuredData(posts) {
   ];
 }
 
-function essayPostStructuredData(post, md, readTime) {
+function essayPostStructuredData(post, md, readTime, shareImage) {
   const url = `${SITE_URL}/ensaios/${post.slug}`;
-  const image = absoluteUrl(post.coverImage || "../assets/images/optimized/og-jvdias.jpg");
+  const image = post.coverImage ? absoluteUrl(post.coverImage) : shareImage;
   const wordCount = md.trim().split(/\s+/).filter(Boolean).length;
   return [
     personNode(),
@@ -370,7 +372,7 @@ function essayPostStructuredData(post, md, readTime) {
       inLanguage: "pt-BR",
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": PERSON_ID },
-      primaryImageOfPage: image,
+      primaryImageOfPage: shareImage,
       mainEntity: { "@id": `${url}#article` },
     },
     {
@@ -611,7 +613,7 @@ function renderEssayIndex(posts, markdown) {
   const shareTitle = "Ensaios de cinema | J. V. Dias";
   const shareDescription = "Como um prato quebrado ganha o peso de uma revolta? O que aproxima um videoclipe de um videogame? Escolha um ensaio pela pergunta.";
   const shareImage = `${SITE_URL}/assets/images/optimized/og-ensaios.jpg`;
-  const shareAlt = "Ensaios, com cenas de Carlota Joaquina, O Couraçado Potemkin e KPop Demon Hunters.";
+  const shareAlt = ESSAY_INDEX_ALT;
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -811,12 +813,19 @@ ${render(md.slice(refs.index + refs[0].length))}
   return { body, bibliography, index, preface };
 }
 
-function renderStaticPost(post, index, published, md) {
+function renderStaticPost(post, index, published, md, shareImage) {
   const prev = published[index + 1];
   const next = published[index - 1];
   const dateStr = formatDate(post.date);
   const readTime = readingTime(md);
   const cover = readingCover(post);
+  const shareTitle = post.openingQuestion?.trim() || post.title;
+  const name = post.title.split(": ")[0];
+  // Sem filme e ano, evite repetir duas perguntas no mesmo cartão.
+  const subject = name.endsWith("?") && post.indexTopic ? post.indexTopic : name;
+  const credit = /, \d{4}$/.test(post.coverCaption) ? post.coverCaption.replace(/^Cartaz de /, "") : subject;
+  const shareDescription = `${credit} · Ensaio de J. V. Dias`;
+  const shareAlt = post.coverImage ? post.coverAlt || post.coverCaption || name : ESSAY_INDEX_ALT;
   const { body, bibliography, index: figureIndex, preface } = readingBody(post, md);
   const summary = post.openingQuestion
     ? `<span>${escapeHtml(post.openingQuestion)}</span> ${escapeHtml(post.openingText || post.excerpt)}`
@@ -844,13 +853,22 @@ function renderStaticPost(post, index, published, md) {
   <link rel="canonical" href="${SITE_URL}/ensaios/${post.slug}">
 
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="${SITE_URL}/ensaios/${post.slug}">
-  <meta property="og:title" content="${escapeAttr(post.title)} — J. V. Dias">
-  <meta property="og:description" content="${escapeAttr(post.excerpt)}">
-  <meta property="og:image" content="${absoluteUrl(post.coverImage || "../assets/images/optimized/og-jvdias.jpg")}">
+  <meta property="og:title" content="${escapeAttr(shareTitle)}">
+  <meta property="og:description" content="${escapeAttr(shareDescription)}">
+  <meta property="og:image" content="${shareImage}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeAttr(shareAlt)}">
   <meta property="article:published_time" content="${post.date}">
   <meta name="twitter:card" content="summary_large_image">
-  ${structuredDataScript(essayPostStructuredData(post, md, readTime))}
+  <meta name="twitter:title" content="${escapeAttr(shareTitle)}">
+  <meta name="twitter:description" content="${escapeAttr(shareDescription)}">
+  <meta name="twitter:image" content="${shareImage}">
+  <meta name="twitter:image:alt" content="${escapeAttr(shareAlt)}">
+  ${structuredDataScript(essayPostStructuredData(post, md, readTime, shareImage))}
 
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
@@ -1021,8 +1039,10 @@ const published = posts
 
 // Prepare every output before writing: content/template errors leave the last build intact.
 const outputs = new Map([["ensaios/index.html", renderEssayIndex(published, markdown)]]);
+const covers = essayCovers(ROOT);
 for (const [index, post] of published.entries()) {
-  outputs.set(`ensaios/${post.slug}.html`, renderStaticPost(post, index, published, markdown.get(post.slug)));
+  const shareImage = absoluteUrl(await covers.prepare(post));
+  outputs.set(`ensaios/${post.slug}.html`, renderStaticPost(post, index, published, markdown.get(post.slug), shareImage));
 }
 
 outputs.set("sitemap.xml", renderSitemap(published));
@@ -1049,6 +1069,7 @@ const obsolete = fs.readdirSync(ENSAIOS_DIR, { withFileTypes: true })
   .map((entry) => `ensaios/${entry.name}`)
   .filter((file) => !outputs.has(file) && isGeneratedEssay(read(file), path.basename(file, ".html")));
 
+covers.write();
 for (const [file, text] of outputs) write(file, text);
 // Only direct, recognized generated essay files are eligible for removal.
 for (const file of obsolete) fs.unlinkSync(path.join(ROOT, file));

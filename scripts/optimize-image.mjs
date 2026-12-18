@@ -2,7 +2,8 @@
 // Writes assets/images/optimized/<output-name>.jpg and .webp, resized to maxWidth (default 1280).
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
+import fs from "node:fs";
+import { optimizedPair } from "./optimized-pair.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "assets", "images", "optimized");
@@ -15,15 +16,13 @@ if (!input || !name) {
 
 const maxWidth = Number(maxWidthArg) || 1280;
 const source = path.resolve(ROOT, input);
-const base = sharp(source).resize({ width: maxWidth, withoutEnlargement: true });
 
 const jpgPath = path.join(OUT_DIR, `${name}.jpg`);
 const webpPath = path.join(OUT_DIR, `${name}.webp`);
 
-const [jpg, webp] = await Promise.all([
-  base.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(jpgPath),
-  base.clone().webp({ quality: 80 }).toFile(webpPath),
-]);
+const [{ data: jpegData, info: jpg }, { data: webpData, info: webp }] = await optimizedPair(source, maxWidth);
+fs.writeFileSync(jpgPath, jpegData);
+fs.writeFileSync(webpPath, webpData);
 
 const kb = (size) => `${Math.round(size / 1024)} KB`;
 console.log(`${path.relative(ROOT, jpgPath)} — ${jpg.width}x${jpg.height}, ${kb(jpg.size)}`);

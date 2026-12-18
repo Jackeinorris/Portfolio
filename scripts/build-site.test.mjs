@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -23,10 +22,13 @@ function png(width, height) {
 }
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-build-test-"));
+  // Executa o gerador isolado sob o projeto para resolver o Sharp já instalado.
+  const tmp = path.resolve(path.dirname(script), "../tmp");
+  fs.mkdirSync(tmp, { recursive: true });
+  const root = fs.mkdtempSync(path.join(tmp, "portfolio-build-test-"));
   t.after(() => {
     // Keep recursive cleanup confined to this test's own temporary directory.
-    assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir()));
+    assert.equal(path.dirname(path.resolve(root)), tmp);
     assert.ok(path.basename(root).startsWith("portfolio-build-test-"));
     fs.rmSync(root, { recursive: true, force: true });
   });
@@ -36,7 +38,11 @@ function fixture(t) {
   };
   const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
   const exists = (file) => fs.existsSync(path.join(root, file));
-  write("scripts/build-site.mjs", fs.readFileSync(script));
+  for (const name of ["build-site.mjs", "essay-covers.mjs", "optimized-pair.mjs"]) {
+    write(`scripts/${name}`, fs.readFileSync(new URL(name, import.meta.url)));
+  }
+  const mark = "assets/images/optimized/rubrica.svg";
+  write(mark, fs.readFileSync(new URL("../" + mark, import.meta.url)));
   for (const file of ["index.html", "about.html", "teleprompter/index.html", "teleprompter/privacy.html", "projects/example.html", "ensaios/post.html"]) write(file, page);
   const posts = ["first", "second"].map((slug) => ({ slug, title: slug, excerpt: "Example essay", date: "2026-09-07", tags: ["cinema"], draft: false }));
   for (const post of posts) write(`ensaios/posts/${post.slug}.md`, "## Example\n\nEssay body.");
@@ -62,7 +68,7 @@ function fixture(t) {
     visit("");
     return files;
   };
-  return { posts, save, build, read, write, exists, snapshot };
+  return { root, posts, save, build, read, write, exists, snapshot };
 }
 
 test("keeps the two navigation layouts in sync across authored pages and essays", (t) => {
@@ -287,9 +293,83 @@ test("reading layout shares only the lead question with the index and supports t
   assert.doesNotMatch(f.read("ensaios/feed.xml"), /Luz &amp; sombra|js\/ensaio\.js/);
 });
 
-test("montages keep one caption, an original for zoom and a separate frame sequence outside RSS", (t) => {
+function coverPng(width, height) {
+  return sharp({ create: { width, height, channels: 3, background: "#ca9058" } }).png().toBuffer();
+}
+
+test("Cena uses the opening question, versions both formats and keeps overrides out of the article and feed", async (t) => {
   const f = fixture(t);
-  f.write("assets/grid.png", png(640, 364));
+  // A imagem tem uma metade vermelha e outra azul para medir o recorte de verdade.
+  const scene = await sharp({ create: { width: 1000, height: 400, channels: 3, background: "red" } })
+    .composite([{ input: { create: { width: 500, height: 400, channels: 3, background: "blue" } }, left: 500, top: 0 }])
+    .png().toBuffer();
+  f.write("assets/scene.png", scene);
+  Object.assign(f.posts[0], {
+    coverImage: "../assets/scene.png", coverPosition: "left center", coverCaption: "Cartaz de A & B, 1995",
+    openingQuestion: 'Quem vê "A" & B?', coverAlt: "Vermelho & azul",
+  });
+  f.save();
+  f.build();
+  const article = () => f.read("ensaios/first.html");
+  const file = () => new URL(article().match(/property="og:image" content="([^"]+)"/)[1]).pathname.slice(1);
+  // Usar buffers evita que o cache do Sharp mantenha arquivos abertos no Windows.
+  const readImage = (image) => sharp(fs.readFileSync(path.join(f.root, image)));
+  const center = (image) => readImage(image).extract({ left: 600, top: 315, width: 1, height: 1 }).raw().toBuffer();
+  const original = file();
+  const html = article();
+  const feed = f.read("ensaios/feed.xml");
+  const index = f.read("ensaios/index.html");
+  assert.match(original, /^assets\/images\/optimized\/og-ensaios\/first\.[a-f0-9.]+\.jpg$/);
+  for (const [key, value] of Object.entries({
+    title: "Quem vê &quot;A&quot; &amp; B?", description: "A &amp; B, 1995 · Ensaio de J. V. Dias",
+    image: "https://jvdiasfilms.com.br/" + original, "image:alt": "Vermelho &amp; azul",
+  })) {
+    assert.ok(html.includes(`property="og:${key}" content="${value}"`));
+    assert.ok(html.includes(`name="twitter:${key}" content="${value}"`));
+  }
+  assert.match(html, /<title>first — J. V. Dias<\/title>/);
+  assert.match(f.read("ensaios/second.html"), /property="og:title" content="second"/);
+  assert.match(f.read("ensaios/second.html"), /property="og:image" content="https:\/\/jvdiasfilms.com.br\/assets\/images\/optimized\/og-ensaios.jpg"/);
+  for (const ext of ["jpg", "webp"]) {
+    const { width, height } = await readImage(original.replace(/jpg$/, ext)).metadata();
+    assert.deepEqual([width, height], [1200, 630]);
+  }
+  assert.ok((await center(original))[0] > 240);
+  const timestamp = fs.statSync(path.join(f.root, original)).mtimeMs;
+  f.build();
+  assert.equal(article(), html);
+  assert.equal(fs.statSync(path.join(f.root, original)).mtimeMs, timestamp);
+  const manual = "assets/images/optimized/og-ensaios/manual.jpg";
+  f.write(manual, "manual");
+  f.posts[0].shareCrop = { x: 100, y: 0, zoom: 2 };
+  f.save();
+  f.build();
+  const adjusted = file();
+  assert.notEqual(adjusted, original);
+  assert.ok((await center(adjusted))[2] > 240);
+  assert.equal(f.exists(original), false);
+  assert.equal(f.exists(original.replace(/jpg$/, "webp")), false);
+  assert.equal(article().split("<body")[1], html.split("<body")[1]);
+  assert.equal(f.read("ensaios/index.html"), index);
+  assert.equal(f.read("ensaios/feed.xml"), feed);
+
+  for (const crop of [{ x: -1 }, { y: 101 }, { zoom: 0.5 }, { x: "30%" }, { typo: 1 }]) {
+    f.posts[0].shareCrop = crop;
+    f.save();
+    f.build(false, /shareCrop/);
+    assert.equal(file(), adjusted);
+  }
+  f.posts[0].draft = true;
+  f.save();
+  f.build();
+  assert.equal(f.exists(adjusted), false);
+  assert.equal(f.exists(adjusted.replace(/jpg$/, "webp")), false);
+  assert.equal(f.read(manual), "manual");
+});
+
+test("montages keep one caption, an original for zoom and a separate frame sequence outside RSS", async (t) => {
+  const f = fixture(t);
+  f.write("assets/grid.png", await coverPng(640, 364));
   Object.assign(f.posts[0], {
     coverImage: "../assets/grid.png", coverCropWidth: 190, coverCaption: "Cartaz & filme",
     montages: { "grid.png": { widths: [310, 320], height: 180, alts: ["A", "B", "C", 'D "final"'] } },
@@ -337,9 +417,9 @@ test("index links are named by their own headings and keep the latest essay out 
   assert.doesNotMatch(html, /undefined|class="photo/);
 });
 
-test("index sorts by date, uses current questions, searchable topics, original figures and reading times", (t) => {
+test("index sorts by date, uses current questions, searchable topics, original figures and reading times", async (t) => {
   const f = fixture(t);
-  f.write("assets/poster.png", png(1280, 548));
+  f.write("assets/poster.png", await coverPng(1280, 548));
   f.write("css/lista-ensaios.css", ".shelf {}");
   f.write("js/lista-ensaios.js", "// index");
   Object.assign(f.posts[1], {
@@ -480,6 +560,11 @@ test("rejects invalid metadata before changing any published outputs", async (t)
     ["invalid cover crop", (f) => { f.posts[1].coverCropWidth = -1; f.save(); }, /coverCropWidth must/],
     ["invalid draft", (f) => { f.posts[1].draft = "false"; f.save(); }, /draft must/],
     ["missing cover", (f) => { f.posts[1].coverImage = "../assets/missing.jpg"; f.save(); }, /coverImage must/],
+    ["unreadable cover", (f) => {
+      f.write("assets/damaged.png", png(640, 360));
+      f.posts[1].coverImage = "../assets/damaged.png";
+      f.save();
+    }, /Could not generate share cover for second/],
     ["invalid video", (f) => { f.posts[1].videoUrl = "https://example.com/123"; f.save(); }, /videoUrl must/],
     ["missing markdown", (f) => { f.posts[1].slug = "missing"; f.save(); }, /missing markdown/],
     ["missing figure image", (f) => f.write("ensaios/posts/second.md", "![x](../assets/nao-existe.png)"), /figure image not found/],

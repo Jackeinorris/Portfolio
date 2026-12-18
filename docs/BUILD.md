@@ -25,6 +25,24 @@ O índice de figuras acompanha a ordem das imagens no Markdown. Para separar uma
 
 Rode `npm run build` também quando mudar `css/ensaio.css` ou `js/ensaio.js` para atualizar as versões nos links.
 
+## Capas de compartilhamento dos ensaios
+
+`npm run build` gera a composição Cena em 1200 × 630 px a partir de `coverImage` e da rubrica. A pergunta de `openingQuestion` vira o título do link. Se ela estiver vazia, vale o título do ensaio. Sem imagem, o link usa a capa da lista. Preencha `coverAlt` para descrever a cena.
+
+O enquadramento automático segue `coverPosition` para palavras-chave e porcentagens. O gerador respeita `coverCropWidth`, preserva cartazes verticais inteiros e dá margem a imagens horizontais com menos de 470 px de largura.
+
+Para ajustar só o compartilhamento, acrescente um campo opcional ao ensaio em `ensaios/posts/posts.json` e rode o build novamente.
+
+```json
+"shareCrop": { "x": 77, "y": 30, "zoom": 1.15 }
+```
+
+- `x` e `y` aceitam valores de 0 a 100. Em 0, alinham a imagem à esquerda ou ao topo. Em 50, centralizam. Em 100, alinham à direita ou à base. O ajuste só aparece no eixo em que sobra imagem ou margem.
+- `zoom` vai de 1 a 3. Use 1.15 para ampliar 15%. Você pode informar só um dos campos e omitir os demais.
+- Remova `shareCrop` para voltar ao automático. A foto na lista, a página de leitura e o RSS mantêm o enquadramento editorial.
+
+Inclua os pares JPEG e WebP de `assets/images/optimized/og-ensaios/` junto com o HTML gerado. Os links usam o JPEG. O build reaproveita pares íntegros e remove versões geradas que saíram de uso. Guarde os originais fora dessa pasta.
+
 ## Publicação e remoção de ensaios
 
 - `slug` deve ser único e conter apenas letras minúsculas sem acentos, números e hífens. `index` e `post` são reservados.
