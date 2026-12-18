@@ -168,17 +168,30 @@ test("links to the museum from essay footers and lists the map once in the sitem
   assert.equal(urls?.length, 1);
 });
 
+const projectPreviews = [
+  ["maquina-de-guerra", /Máquina de Guerra/i],
+  ["versao-brasileira", /Versão Brasileira/i],
+  ["aprendi-vivendo", /Aprendi Vivendo/i],
+  ["vr-zen-garden", /VR Zen Garden/i],
+  ["coelho-vermelho", /Coelho Vermelho/i],
+  ["ana-maria-braga", /Frutap/i],
+  ["ana-maria-friboi", /Friboi Reserva/i],
+  ["breach-the-abyss", /Breach the Abyss/i],
+];
+
 for (const [route, cover, title] of [
   ["/", "og-home-sala.jpg", /J\. V\. Dias/i],
   ["/mapa/", "og-museu-da-ilusao.jpg", /Museu da Ilusão/i],
   ["/teleprompter/", "og-teleprompter.jpg", /Teleprompter/i],
   ["/ensaios/", "og-ensaios.jpg", /Ensaios/i],
+  ...projectPreviews.map(([slug, title]) => [`/projects/${slug}`, `og-${slug}.jpg`, title]),
 ]) {
   test(`shares matching Open Graph and Twitter previews for ${route}`, async () => {
     const root = path.resolve(path.dirname(script), "..");
     const origin = "https://jvdiasfilms.com.br";
     const image = `assets/images/optimized/${cover}`;
-    const html = fs.readFileSync(path.join(root, route, "index.html"), "utf8");
+    const file = route.endsWith("/") ? route + "index.html" : route + ".html";
+    const html = fs.readFileSync(path.join(root, file), "utf8");
     const tags = html.split("</head>")[0].match(/<meta\b[^>]*>/g) ?? [];
     const meta = key => {
       const attr = key.startsWith("og:") ? "property" : "name";
@@ -188,6 +201,8 @@ for (const [route, cover, title] of [
       assert.ok(content, key);
       return content;
     };
+    assert.match(meta("og:type"), /^(website|article|video\.movie)$/);
+    assert.equal(meta("og:locale"), "pt_BR");
     assert.equal(meta("og:url"), origin + route);
     assert.equal(meta("twitter:card"), "summary_large_image");
     assert.match(meta("og:title"), title);
@@ -195,6 +210,7 @@ for (const [route, cover, title] of [
       assert.equal(meta(`twitter:${field}`), meta(`og:${field}`), field);
     }
     assert.equal(meta("og:image"), `${origin}/${image}`);
+    assert.equal(meta("og:image:type"), "image/jpeg");
     assert.equal(meta("og:image:width"), "1200");
     assert.equal(meta("og:image:height"), "630");
     const { format, width, height } = await sharp(path.join(root, image)).metadata();
