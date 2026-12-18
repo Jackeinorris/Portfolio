@@ -181,6 +181,7 @@ const projectPreviews = [
 
 for (const [route, cover, title] of [
   ["/", "og-home-sala.jpg", /J\. V\. Dias/i],
+  ["/about", "og-sobre-dupla.jpg", /Sobre J\. V\. Dias/i],
   ["/mapa/", "og-museu-da-ilusao.jpg", /Museu da Ilusão/i],
   ["/teleprompter/", "og-teleprompter.jpg", /Teleprompter/i],
   ["/ensaios/", "og-ensaios.jpg", /Ensaios/i],
