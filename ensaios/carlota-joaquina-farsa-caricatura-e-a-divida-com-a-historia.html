@@ -102,6 +102,8 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="https://jvdiasfilms.com.br/ensaios/feed.xml">
   <link rel="stylesheet" href="../css/styles.css?v=6ffa560950">
+  <link rel="stylesheet" href="../css/ensaio.css?v=6066151523">
+  <script defer src="../js/ensaio.js?v=041e8ddd48"></script>
 </head>
 <body>
 
@@ -137,26 +139,43 @@
         </ul>
       </div>
     </nav>
-    <script defer src="/js/navigation.js?v=f76a575b3b"></script>
+    <script defer src="/js/navigation.js?v=36b9881aaf"></script>
   </header>
 
-  <main class="ensaio-page" id="conteudo">
-    <a href="/ensaios/" class="back-link">&larr; Ensaios</a>
+  <main class="reading landscape" id="conteudo">
+    <article id="inicio">
+      <nav class="reader-tools" aria-label="Leitura">
+        <a class="back" href="/ensaios/"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg> Ensaios</a>
 
-    <article class="ensaio-article">
-      <div class="ensaio-cover-hero"><picture>
+        <div class="font-controls" role="group" aria-label="Tamanho do texto" hidden>
+          <button data-font="-1" aria-label="Diminuir texto" title="Diminuir texto"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18 8 6l5 12m-8-4h6m4-2h6"/></svg></button>
+          <button data-font="1" aria-label="Aumentar texto" title="Aumentar texto"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 19 8 4l6 15M4 14h8m4-2h6m-3-3v6"/></svg></button>
+        </div>
+      </nav>
+      <header class="spread">
+        <div class="intro">
+          <h1>Carlota Joaquina<span class="punctuation">:</span> <span class="subtitle">farsa, caricatura e a dívida com a História</span></h1>
+          <p class="abstract"><span>O que uma comédia deve à História quando se apresenta como farsa?</span> Carla Camurati reconta a chegada da corte portuguesa ao Brasil e põe em jogo a forma como um país prefere lembrar do próprio passado.</p>
+          <div class="byline">
+            <a href="/about">J. V. Dias</a>
+            <time datetime="2026-06-09">9 de junho de 2026</time>
+            <span>3 min de leitura</span>
+          </div>
+        </div>
+        <figure class="cover" style="max-width:1279px">
+          <a href="../assets/images/optimized/carlota-thumb.jpg" class="zoom" data-zoom aria-haspopup="dialog">
+            <span class="sr">Ampliar capa. </span>
+            <span class="whole"><picture>
             <source srcset="../assets/images/optimized/carlota-thumb.webp" type="image/webp">
-            <img src="../assets/images/optimized/carlota-thumb.jpg" alt="Carlota Joaquina, de turbante e vestido vermelhos, segura um leque diante de um mar pintado, com um navio adernando entre icebergs ao fundo." width="1279" height="585" style="object-position: 60% center;" decoding="async">
-          </picture></div>
-
-      <header class="ensaio-header">
-        <h1 class="ensaio-title">Carlota Joaquina: farsa, caricatura e a dívida com a História</h1>
-        <div class="ensaio-info"><time datetime="2026-06-09">9 de junho de 2026</time><span class="ensaio-info-sep">·</span><span>3 min de leitura</span></div>
+            <img src="../assets/images/optimized/carlota-thumb.jpg" alt="Carlota Joaquina, de turbante e vestido vermelhos, segura um leque diante de um mar pintado, com um navio adernando entre icebergs ao fundo." width="1279" height="585" fetchpriority="high" decoding="async">
+          </picture></span>
+            <span class="expand"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
+          </a><figcaption>Carlota Joaquina, Princesa do Brazil, 1995</figcaption>
+        </figure>
       </header>
 
-      
+      <div id="texto" class="ensaio-conteudo">
 
-      <div class="ensaio-body">
 <p>Carlota Joaquina, Princesa do Brazil (1995), de Carla Camurati, ocupa um lugar singular no cinema nacional. Marco inaugural da Retomada, o filme reconta a vinda da família real portuguesa ao Brasil como farsa declarada, sem nenhuma pretensão de reconstituição solene. O próprio dispositivo narrativo anuncia essa escolha: a história chega ao espectador pela voz de um escocês que a conta a uma menina, como quem transmite uma lenda. Antes de qualquer acusação de imprecisão, portanto, o filme já se apresentou como fábula. Quem foi ao cinema esperando uma aula de História, convenhamos, não prestou atenção nos primeiros minutos.</p>
 <p>E é como comédia que, na minha opinião, a obra acerta com mais precisão. O humor é certeiro, construído sobre um timing que raramente falha. O exemplo mais evidente é Dom João, interpretado por Marco Nanini, sempre comendo. É um recurso básico, quase primário, mas de uma comicidade irresistível, e fica ainda melhor quando a gag reaparece em momentos inusitados, contaminando cenas que, em outro registro, pediriam gravidade. É o tipo de piada que só funciona porque o filme assume integralmente sua chave farsesca, sem hesitar entre tons.</p>
 <p>Outro ponto alto está no tratamento das diferenças sociais entre as cortes espanhola e portuguesa. A oposição entre a rigidez castelhana e o desleixo lusitano opera, é verdade, por estereótipos históricos. A caricatura, aqui, funciona como método: ao exagerar os traços de cada corte, o filme transforma diferença cultural em material cômico e, ao mesmo tempo, em comentário sobre as elites que desembarcaram no Brasil. O deboche é a própria leitura histórica que a obra propõe.</p>
@@ -165,20 +184,40 @@
 <p>Há, é claro, um contraponto que merece ser encarado de frente. O Dom João glutão de Nanini moldou o imaginário de uma geração mais do que qualquer livro didático (quem diria que uma coxa de frango venceria a historiografia!), e não falta quem veja nesse poder uma responsabilidade do próprio cinema. Discordo. Dito de forma crua: se uma farsa declarada conseguiu se instalar como verdade na memória popular, a falha é de uma sociedade que ainda não aprendeu que cinema não é aula de História. É esse entendimento que precisa ser difundido, e o caso de Dom João só mostra o quanto ele é urgente. O que precisa ser educado é o olhar do espectador, e a liberdade do cineasta pode ficar onde está.</p>
 <p>Julgada na chave que ela própria anuncia, a obra escolhe a lenda contra o arquivo e o riso contra a reverência. O resultado talvez seja, de certa forma, um passatempo. Mas um passatempo que diz algo verdadeiro sobre como um povo prefere lembrar da própria origem: rindo dela.</p>
       </div>
+      <footer id="fim">
+        <div class="sign">
+          <a href="/about">J. V. Dias</a>
+          <span>São Paulo, junho de 2026</span>
+        </div>
+        <ul class="topics" aria-label="Temas"><li>cinema</li><li>crítica</li><li>ensaio</li></ul>
+        <a class="toplink" href="#inicio">Voltar ao início <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21V3m-6 6 6-6 6 6"/></svg></a>
+      </footer>
 
-      <div class="ensaio-signature">
-        <div class="ensaio-signature-rule" aria-hidden="true">· · ·</div>
-        <div class="ensaio-signature-author">— J. V. Dias</div>
-        <div class="ensaio-signature-place">São Paulo, junho de 2026</div>
-      </div>
-
-      <div class="ensaio-tags"><span class="ensaio-tag">cinema</span><span class="ensaio-tag">crítica</span><span class="ensaio-tag">ensaio</span></div>
     </article>
-
-    <nav class="ensaio-nav">
-        <a href="the-drama-entre-romance-desconforto-e-colapso" class="ensaio-nav-link ensaio-nav-prev"><span class="ensaio-nav-label">&larr; Anterior</span><span class="ensaio-nav-title">The Drama: entre romance, desconforto e colapso</span></a>
-        <a href="o-que-separa-um-videoclipe-de-um-filme" class="ensaio-nav-link ensaio-nav-next"><span class="ensaio-nav-label">Próximo &rarr;</span><span class="ensaio-nav-title">O que separa um videoclipe de um filme?</span></a>
-      </nav>
+    <nav class="neighbours" aria-label="Outros ensaios">
+      <a href="the-drama-entre-romance-desconforto-e-colapso" rel="prev"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg> Ensaio anterior</span>The Drama: entre romance, desconforto e colapso</a>
+      <a href="o-que-separa-um-videoclipe-de-um-filme" rel="next"><span>Próximo ensaio <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>O que separa um videoclipe de um filme?</a>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+    <dialog id="ampliar" aria-labelledby="nome-ampliacao">
+      <div class="viewer-top">
+        <h2 id="nome-ampliacao">Figura</h2>
+        <div class="magnify">
+          <button data-minus aria-label="Reduzir imagem"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <button data-reset aria-label="Ajustar imagem à tela">Ajustar</button>
+          <button data-plus aria-label="Ampliar imagem"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14m-7-7v14"/></svg></button>
+        </div>
+        <button data-close aria-label="Fechar ampliação" autofocus><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Imagem ampliada"><div class="canvas"></div></div>
+      <div class="viewer-bottom">
+        <div id="nota"></div>
+        <div class="stepper">
+          <button data-prev aria-label="Figura anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg></button>
+          <button data-next aria-label="Próxima figura"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

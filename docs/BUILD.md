@@ -11,6 +11,20 @@ Edite a barra em `renderHeader`, em `scripts/build-site.mjs`. O comando `npm run
 
 Rode o build também depois de editar o CSS, a rubrica ou o JavaScript da navegação para atualizar as versões dos arquivos nos links.
 
+## Leitura dos ensaios
+
+Em `ensaios/posts/posts.json`, use `openingQuestion` para a pergunta de abertura e `openingText` para a frase que a contextualiza. Se faltar a frase, o gerador usa `excerpt`, que continua sendo o resumo da lista, dos metadados e do RSS. O primeiro `: ` do título separa o subtítulo. Uma ficha ou aviso em itálico no primeiro parágrafo desloca a capitular para o parágrafo seguinte.
+
+Use `coverCaption` para a legenda da capa. Se o arquivo tiver faixas laterais simétricas, `coverCropWidth` indica a largura útil central em pixels. As demais capas aparecem por inteiro. O título `## Referências` no fim do Markdown gera os atalhos para a bibliografia.
+
+O índice de figuras acompanha a ordem das imagens no Markdown. Para separar uma montagem de duas colunas no celular, adicione uma entrada em `montages` com o nome do arquivo, incluindo a extensão. Veja os exemplos em *Um povo sem fissuras*.
+
+- `widths` contém as larguras das duas colunas em pixels e `height` indica a altura de cada quadro. Exclua as divisórias internas das medidas.
+- `alts` descreve dois ou quatro quadros da esquerda para a direita, começando pela linha superior. Os recortes partem dos cantos externos da imagem.
+- A legenda do Markdown vale para o conjunto. O ampliador e o RSS preservam a montagem original.
+
+Rode `npm run build` também quando mudar `css/ensaio.css` ou `js/ensaio.js` para atualizar as versões nos links.
+
 ## Publicação e remoção de ensaios
 
 - `slug` deve ser único e conter apenas letras minúsculas sem acentos, números e hífens. `index` e `post` são reservados.

@@ -50,6 +50,9 @@
     header.classList.toggle("nav-folded", value);
   }
 
+  // A correção de posição após redimensionar o texto não é um gesto de rolagem.
+  header.addEventListener("readingposition", () => { pivot = scrollY; });
+
   function onScroll() {
     // Ignore o rebote nas extremidades e pequenos desvios durante o gesto.
     const bottom = document.documentElement.scrollHeight - innerHeight;

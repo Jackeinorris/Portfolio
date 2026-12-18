@@ -74,10 +74,19 @@ function validatePosts(posts) {
       ? new Date(`${post.date}T12:00:00Z`) : null;
     if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== post.date) fail("invalid date; use YYYY-MM-DD.");
     if (!Array.isArray(post.tags) || post.tags.some((tag) => typeof tag !== "string" || !tag.trim())) fail("tags must be an array of non-empty strings.");
-    for (const field of ["coverImage", "coverAlt", "coverPosition", "videoUrl", "location"]) {
+    for (const field of ["coverImage", "coverAlt", "coverPosition", "coverCaption", "openingQuestion", "openingText", "videoUrl", "location"]) {
       if (post[field] !== undefined && typeof post[field] !== "string") fail(`${field} must be a string.`);
     }
     if (post.coverImage && !siteImageExists(post.coverImage)) fail("coverImage must reference an existing site image.");
+    if (post.coverCropWidth !== undefined) {
+      const dims = imageDimensions(post.coverImage);
+      if (!dims || !Number.isSafeInteger(post.coverCropWidth) || post.coverCropWidth <= 0 || post.coverCropWidth > dims.width) {
+        fail("coverCropWidth must fit the cover image.");
+      }
+    }
+    if (post.montages !== undefined && (!post.montages || typeof post.montages !== "object" || Array.isArray(post.montages))) {
+      fail("montages must be an object keyed by image filename.");
+    }
     if (post.videoUrl && !/^https?:\/\/(?:www\.)?vimeo\.com\/\d+(?:[/?#].*)?$/.test(post.videoUrl)) fail("videoUrl must be a Vimeo video URL.");
     const file = path.join(POSTS_DIR, `${post.slug}.md`);
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) fail("missing markdown file.");
@@ -124,7 +133,7 @@ function inlineMarkdown(value) {
   return output + inlineEmphasis(value.slice(cursor));
 }
 
-function renderMarkdown(md, { absolute = false } = {}) {
+function renderMarkdown(md, { absolute = false, onFigure = figureMarkup } = {}) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const html = [];
   let para = [];
@@ -181,7 +190,7 @@ function renderMarkdown(md, { absolute = false } = {}) {
     const figure = trimmed.match(FIGURE_LINE);
     if (figure) {
       flushPara();
-      html.push(figureMarkup(figure[2], figure[1], figure[3], absolute));
+      html.push(onFigure(figure[2], figure[1], figure[3], absolute));
       continue;
     }
     if (trimmed === "---") {
@@ -560,28 +569,153 @@ ${CF_BEACON}
 `;
 }
 
+// As versões para RSS preservam a montagem e a legenda sem a interface de leitura.
+const readingPaths = {
+  book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+  back: "M20 12H4m6 6-6-6 6-6", next: "M4 12h16m-6-6 6 6-6 6",
+  down: "M12 3v18m-6-6 6 6 6-6", up: "M12 21V3m-6 6 6-6 6 6",
+  zoom: "M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5", close: "m5 5 14 14M5 19 19 5",
+  plus: "M5 12h14m-7-7v14", minus: "M5 12h14",
+  smaller: "M3 18 8 6l5 12m-8-4h6m4-2h6", larger: "M2 19 8 4l6 15M4 14h8m4-2h6m-3-3v6",
+};
+
+function readingIcon(id, size = 20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${readingPaths[id]}"/></svg>`;
+}
+
+function imageViewer() {
+  return `<dialog id="ampliar" aria-labelledby="nome-ampliacao">
+      <div class="viewer-top">
+        <h2 id="nome-ampliacao">Figura</h2>
+        <div class="magnify">
+          <button data-minus aria-label="Reduzir imagem">${readingIcon("minus")}</button>
+          <button data-reset aria-label="Ajustar imagem à tela">Ajustar</button>
+          <button data-plus aria-label="Ampliar imagem">${readingIcon("plus")}</button>
+        </div>
+        <button data-close aria-label="Fechar ampliação" autofocus>${readingIcon("close", 24)}</button>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Imagem ampliada"><div class="canvas"></div></div>
+      <div class="viewer-bottom">
+        <div id="nota"></div>
+        <div class="stepper">
+          <button data-prev aria-label="Figura anterior">${readingIcon("back")}</button>
+          <button data-next aria-label="Próxima figura">${readingIcon("next")}</button>
+        </div>
+      </div>
+    </dialog>`;
+}
+
+// Cada recorte reutiliza a imagem inteira, alinhada a um dos quatro cantos.
+// As medidas dos quadros excluem o filete central. A ordem segue a leitura.
+function frameSequence(imagePath, montage) {
+  if (!montage) return "";
+  const { widths, height, alts } = montage;
+  const source = imageDimensions(imagePath);
+  const valid = (n) => Number.isSafeInteger(n) && n > 0;
+  if (!source || !Array.isArray(widths) || widths.length !== 2 || !widths.every(valid) ||
+      widths[0] + widths[1] > source.width || !valid(height) || !Array.isArray(alts) ||
+      ![2, 4].includes(alts.length) || !alts.every((a) => typeof a === "string" && a.trim()) ||
+      height * alts.length / 2 > source.height) {
+    throw new Error(`Invalid montage dimensions or descriptions for ${imagePath}`);
+  }
+  const frames = alts.map((alt, index) => {
+    const width = widths[index % 2];
+    const style = `aspect-ratio:${width}/${height};--frame-width:${source.width / width * 100}%;--x:${index % 2 ? 100 : 0}%;--y:${index > 1 ? 100 : 0}%`;
+    return `<span class="slice" style="${style}">${pictureMarkup(imagePath, alt, 'loading="lazy" decoding="async"')}</span>`;
+  });
+  return `<span class="sequence">${frames.join("")}</span>`;
+}
+
+function readingFigure(imagePath, alt, caption, number, montage) {
+  const picture = pictureMarkup(imagePath, alt, 'loading="lazy" decoding="async"');
+  const sequence = frameSequence(imagePath, montage);
+  const label = caption && inlineMarkdown(caption).replace(/^Figura \d+\./, "<b>$&</b>");
+  const classes = ["ensaio-figure"];
+  if (sequence) classes.push("composite");
+  if (caption?.length > 155) classes.push("long-caption");
+  return `<figure class="${classes.join(" ")}" id="figura-${number}">
+        <a class="zoom" href="${escapeAttr(imagePath)}" data-zoom aria-haspopup="dialog">
+          <span class="sr">Ampliar figura ${number}. </span>
+          <span class="whole">${picture}</span>${sequence}
+          <span class="expand">${readingIcon("zoom", 17)}</span>
+        </a>${label ? `\n        <figcaption>${label}</figcaption>` : ""}
+      </figure>`;
+}
+
+function readingCover(post) {
+  if (!post.coverImage) return { html: "", layout: "text-only" };
+  const dims = imageDimensions(post.coverImage);
+  const width = post.coverCropWidth ?? dims?.width;
+  const portrait = dims && width < dims.height;
+  const crop = post.coverCropWidth ? ` data-crop="${width}" style="--ratio:${width}/${dims.height};--crop:${dims.width / width * 100}%"` : "";
+  const maxWidth = width && !portrait ? ` style="max-width:${width}px"` : "";
+  const caption = post.coverCaption ? `<figcaption>${escapeHtml(post.coverCaption)}</figcaption>` : "";
+  return {
+    layout: portrait ? "portrait" : "landscape",
+    html: `<figure class="cover"${maxWidth}>
+          <a href="${escapeAttr(post.coverImage)}" class="zoom" data-zoom aria-haspopup="dialog"${crop}>
+            <span class="sr">Ampliar capa. </span>
+            <span class="whole">${pictureMarkup(post.coverImage, post.coverAlt || post.title, 'fetchpriority="high" decoding="async"')}</span>
+            <span class="expand">${readingIcon("zoom", 18)}</span>
+          </a>${caption}
+        </figure>`,
+  };
+}
+
+function readingTitle(title) {
+  const divider = title.indexOf(": ");
+  if (divider < 0) return escapeHtml(title);
+  return `${escapeHtml(title.slice(0, divider))}<span class="punctuation">:</span> <span class="subtitle">${escapeHtml(title.slice(divider + 2))}</span>`;
+}
+
+function readingBody(post, md) {
+  const figures = [];
+  const render = (text) => renderMarkdown(text, {
+    onFigure(image, alt, caption) {
+      const number = figures.push(image);
+      return readingFigure(image, alt, caption, number, post.montages?.[path.basename(image)]);
+    },
+  });
+  const refs = /^##[ \t]+Referências[ \t]*\r?$/m.exec(md);
+  const prose = refs ? md.slice(0, refs.index) : md;
+  const body = render(prose);
+  // Um aviso ou ficha de abertura em itálico antecede a primeira capitular.
+  const preface = /^\*[^*\n]+\*[ \t]*(?:\r?\n\s*\r?\n|$)/.test(prose.trimStart());
+  const bibliography = refs ? `
+        <section class="sources" aria-labelledby="referencias">
+          <h2 id="referencias">Referências</h2>
+${render(md.slice(refs.index + refs[0].length))}
+        </section>` : "";
+  const links = figures.map((_, i) => `<a href="#figura-${i + 1}" aria-label="Figura ${i + 1}">${i + 1}</a>`);
+  const index = links.length ? `<aside>
+          <nav class="plate-index" aria-label="Ir para uma figura">
+            <h2>Figuras</h2>
+            <div>${links.join("")}</div>
+            ${refs ? `<a href="#referencias">Referências ${readingIcon("down", 16)}</a>` : ""}
+          </nav>
+        </aside>` : "";
+  return { body, bibliography, index, preface };
+}
+
 function renderStaticPost(post, index, published, md) {
   const prev = published[index + 1];
   const next = published[index - 1];
   const dateStr = formatDate(post.date);
   const readTime = readingTime(md);
-  const coverPosition = post.coverPosition || "center";
-  const coverAttrs = `style="object-position: ${escapeAttr(coverPosition)};" decoding="async"`;
-  const cover = post.coverImage
-    ? `<div class="ensaio-cover-hero">${pictureMarkup(post.coverImage, post.coverAlt || "", coverAttrs)}</div>`
-    : "";
-  const tags = post.tags?.length
-    ? `<div class="ensaio-tags">${post.tags.map((tag) => `<span class="ensaio-tag">${escapeHtml(tag)}</span>`).join("")}</div>`
-    : "";
+  const cover = readingCover(post);
+  const { body, bibliography, index: figureIndex, preface } = readingBody(post, md);
+  const summary = post.openingQuestion
+    ? `<span>${escapeHtml(post.openingQuestion)}</span> ${escapeHtml(post.openingText || post.excerpt)}`
+    : escapeHtml(post.openingText || post.excerpt);
   const videoId = post.videoUrl?.match(/vimeo\.com\/(\d+)/)?.[1];
   const video = videoId
-    ? `<div class="ensaio-video"><div class="ensaio-video-player"><iframe src="https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Vídeo: ${escapeAttr(post.title)}" loading="lazy" frameborder="0"></iframe></div></div>`
+    ? `<div class="ensaio-video-player"><iframe src="https://player.vimeo.com/video/${videoId}?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="Vídeo: ${escapeAttr(post.title)}" loading="lazy" frameborder="0"></iframe></div>`
     : "";
   const nav = prev || next
-    ? `<nav class="ensaio-nav">
-        ${prev ? `<a href="${prev.slug}" class="ensaio-nav-link ensaio-nav-prev"><span class="ensaio-nav-label">&larr; Anterior</span><span class="ensaio-nav-title">${escapeHtml(prev.title)}</span></a>` : "<span></span>"}
-        ${next ? `<a href="${next.slug}" class="ensaio-nav-link ensaio-nav-next"><span class="ensaio-nav-label">Próximo &rarr;</span><span class="ensaio-nav-title">${escapeHtml(next.title)}</span></a>` : "<span></span>"}
-      </nav>`
+    ? `<nav class="neighbours" aria-label="Outros ensaios">
+      ${prev ? `<a href="${prev.slug}" rel="prev"><span>${readingIcon("back", 16)} Ensaio anterior</span>${escapeHtml(prev.title)}</a>` : ""}
+      ${next ? `<a href="${next.slug}" rel="next"><span>Próximo ensaio ${readingIcon("next", 16)}</span>${escapeHtml(next.title)}</a>` : ""}
+    </nav>`
     : "";
 
   return `<!DOCTYPE html>
@@ -608,6 +742,8 @@ function renderStaticPost(post, index, published, md) {
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">
   <link rel="stylesheet" href="${CSS_HREF}">
+  <link rel="stylesheet" href="../${versioned("css/ensaio.css")}">
+  <script defer src="../${versioned("js/ensaio.js")}"></script>
 </head>
 <body>
 
@@ -615,33 +751,46 @@ function renderStaticPost(post, index, published, md) {
 
 ${renderHeader("essays", "true")}
 
-  <main class="ensaio-page" id="conteudo">
-    <a href="/ensaios/" class="back-link">&larr; Ensaios</a>
-
-    <article class="ensaio-article">
-      ${cover}
-
-      <header class="ensaio-header">
-        <h1 class="ensaio-title">${escapeHtml(post.title)}</h1>
-        <div class="ensaio-info"><time datetime="${post.date}">${dateStr}</time><span class="ensaio-info-sep">·</span><span>${readTime} min de leitura</span></div>
+  <main class="reading ${cover.layout}" id="conteudo">
+    <article id="inicio">
+      <nav class="reader-tools" aria-label="Leitura">
+        <a class="back" href="/ensaios/">${readingIcon("back", 18)} Ensaios</a>
+        ${bibliography ? `<a href="#referencias" class="refs-link" aria-label="Referências" title="Referências">${readingIcon("book", 22)}<span>Referências</span></a>` : ""}
+        <div class="font-controls" role="group" aria-label="Tamanho do texto" hidden>
+          <button data-font="-1" aria-label="Diminuir texto" title="Diminuir texto">${readingIcon("smaller", 23)}</button>
+          <button data-font="1" aria-label="Aumentar texto" title="Aumentar texto">${readingIcon("larger", 23)}</button>
+        </div>
+      </nav>
+      <header class="spread">
+        <div class="intro">
+          <h1>${readingTitle(post.title)}</h1>
+          <p class="abstract">${summary}</p>
+          <div class="byline">
+            <a href="/about">J. V. Dias</a>
+            <time datetime="${post.date}">${dateStr}</time>
+            <span>${readTime} min de leitura</span>
+          </div>
+        </div>
+        ${cover.html}
       </header>
-
-      ${video}
-
-      <div class="ensaio-body">
-${renderMarkdown(md)}
+      ${figureIndex ? `<div class="illustrated">${figureIndex}` : ""}
+      <div id="texto" class="ensaio-conteudo"${preface ? " data-preface" : ""}>
+        ${video}
+${body}${bibliography}
       </div>
-
-      <div class="ensaio-signature">
-        <div class="ensaio-signature-rule" aria-hidden="true">· · ·</div>
-        <div class="ensaio-signature-author">— J. V. Dias</div>
-        <div class="ensaio-signature-place">${escapeHtml(post.location || "São Paulo")}, ${formatMonth(post.date)}</div>
-      </div>
-
-      ${tags}
+      <footer id="fim">
+        <div class="sign">
+          <a href="/about">J. V. Dias</a>
+          <span>${escapeHtml(post.location || "São Paulo")}, ${formatMonth(post.date)}</span>
+        </div>
+        ${post.tags.length ? `<ul class="topics" aria-label="Temas">${post.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
+        <a class="toplink" href="#inicio">Voltar ao início ${readingIcon("up", 16)}</a>
+      </footer>
+      ${figureIndex ? "</div>" : ""}
     </article>
-
     ${nav}
+    <div class="progress" aria-hidden="true"></div>
+    ${cover.html || figureIndex ? imageViewer() : ""}
   </main>
 
 ${renderFooter()}
@@ -649,7 +798,7 @@ ${renderFooter()}
 ${CF_BEACON}
 </body>
 </html>
-`;
+`.replace(/^[ \t]+$/gm, "");
 }
 
 function renderSitemap(posts) {
@@ -736,7 +885,9 @@ function upsertCanonical(file, href) {
 function isGeneratedEssay(text, slug) {
   if (text.includes(GENERATED_ESSAY)) return true;
   // Recognize pre-marker build output without deleting arbitrary HTML in ensaios/.
-  if (!text.includes('<main class="ensaio-page" id="conteudo">') || !text.includes('class="ensaio-signature"')) return false;
+  const legacy = text.includes('<main class="ensaio-page" id="conteudo">') && text.includes('class="ensaio-signature"');
+  const reader = text.includes('<main class="reading ') && text.includes('<article id="inicio">') && text.includes('class="ensaio-conteudo"');
+  if (!legacy && !reader) return false;
   const data = text.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/);
   if (!data) return false;
   try {

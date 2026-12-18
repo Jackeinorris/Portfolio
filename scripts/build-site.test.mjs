@@ -187,10 +187,11 @@ test("renders figures with picture, caption and absolute URLs in the feed", (t) 
   f.write("ensaios/posts/first.md", 'Antes.\n\n![Leo diante da parede "x" <b>](../assets/images/optimized/frame.png "Figura 1. A parede de *Leo*")\n\nDepois.');
   f.build();
   const html = f.read("ensaios/first.html");
-  assert.ok(html.includes('<p>Antes.</p>\n<figure class="ensaio-figure">'));
+  assert.ok(html.includes('<p>Antes.</p>\n<figure class="ensaio-figure" id="figura-1">'));
+  assert.match(html, /<a class="zoom" href="\.\.\/assets\/images\/optimized\/frame.png" data-zoom/);
   assert.ok(html.includes('<source srcset="../assets/images/optimized/frame.webp" type="image/webp">'));
   assert.ok(html.includes('<img src="../assets/images/optimized/frame.png" alt="Leo diante da parede &quot;x&quot; &lt;b&gt;" width="640" height="360" loading="lazy" decoding="async">'));
-  assert.ok(html.includes('<figcaption>Figura 1. A parede de <em>Leo</em></figcaption></figure>\n<p>Depois.</p>'));
+  assert.ok(html.includes('<figcaption><b>Figura 1.</b> A parede de <em>Leo</em></figcaption>\n      </figure>\n<p>Depois.</p>'));
   const feed = f.read("ensaios/feed.xml");
   assert.ok(feed.includes('srcset="https://jvdiasfilms.com.br/assets/images/optimized/frame.webp"'));
   assert.ok(feed.includes('src="https://jvdiasfilms.com.br/assets/images/optimized/frame.png"'));
@@ -203,7 +204,63 @@ test("accepts quotes inside a figure caption", (t) => {
   f.build();
   const html = f.read("ensaios/first.html");
   assert.match(html, /<img src="\.\.\/assets\/images\/optimized\/frame\.png" alt="Letreiro luminoso"/);
-  assert.match(html, /<figcaption>Figura 6\. (&quot;|")Heil Hitler(&quot;|") em lâmpadas<\/figcaption>/);
+  assert.match(html, /<figcaption><b>Figura 6\.<\/b> (&quot;|")Heil Hitler(&quot;|") em lâmpadas<\/figcaption>/);
+});
+
+test("reading layout keeps the lead separate from the index and supports text-only posts", (t) => {
+  const f = fixture(t);
+  f.write("css/ensaio.css", ".reading {}");
+  f.write("js/ensaio.js", "// reader");
+  Object.assign(f.posts[0], {
+    title: "Filme: uma análise: parte 2", openingQuestion: "Luz & sombra?",
+    openingText: "Olhar <de perto>.", videoUrl: "https://vimeo.com/12345",
+  });
+  f.save();
+  f.build();
+  const first = f.read("ensaios/first.html");
+  const second = f.read("ensaios/second.html");
+  assert.match(first, /class="subtitle">uma análise: parte 2<\/span>/);
+  assert.match(first, /<p class="abstract"><span>Luz &amp; sombra\?<\/span> Olhar &lt;de perto&gt;\.<\/p>/);
+  assert.match(first, /player\.vimeo\.com\/video\/12345/);
+  assert.match(first, /href="second" rel="prev"/);
+  assert.match(second, /href="first" rel="next"/);
+  assert.match(second, /<p class="abstract">Example essay<\/p>/);
+  assert.match(second, /<h1>second<\/h1>/);
+  assert.match(second, /class="progress"/);
+  assert.doesNotMatch(second, /plate-index|#referencias|data-zoom|<dialog/);
+  assert.match(second, /css\/ensaio\.css\?v=[a-f\d]{10}/);
+  assert.match(second, /js\/ensaio\.js\?v=[a-f\d]{10}/);
+  for (const file of ["ensaios/index.html", "ensaios/feed.xml"]) {
+    assert.doesNotMatch(f.read(file), /Luz &amp; sombra|js\/ensaio\.js/);
+  }
+});
+
+test("montages keep one caption, an original for zoom and a separate frame sequence outside RSS", (t) => {
+  const f = fixture(t);
+  f.write("assets/grid.png", png(640, 364));
+  Object.assign(f.posts[0], {
+    coverImage: "../assets/grid.png", coverCropWidth: 190, coverCaption: "Cartaz & filme",
+    montages: { "grid.png": { widths: [310, 320], height: 180, alts: ["A", "B", "C", 'D "final"'] } },
+  });
+  f.save();
+  f.write("ensaios/posts/first.md", '*Aviso.*\n\nTexto.\n\n![Originais](../assets/grid.png "Figura 1. Juntos")\n\n## Referências\n\nFinal.');
+  f.build();
+  const html = f.read("ensaios/first.html");
+  assert.ok(html.includes('data-crop="190"'));
+  assert.ok(html.includes('Cartaz &amp; filme'));
+  assert.ok(html.includes('class="ensaio-conteudo" data-preface'));
+  assert.equal(html.match(/class="slice"/g)?.length, 4);
+  assert.equal(html.match(/Juntos/g)?.length, 1);
+  assert.match(html, /aspect-ratio:310\/180/);
+  assert.ok(html.includes('alt="D &quot;final&quot;"'));
+  assert.ok(html.includes('href="#figura-1"'));
+  assert.ok(html.includes('id="referencias"'));
+  const feed = f.read("ensaios/feed.xml");
+  assert.match(feed, /<figcaption>Figura 1\. Juntos<\/figcaption>/);
+  assert.doesNotMatch(feed, /data-zoom|class="slice"|<dialog/);
+  f.posts[0].montages["grid.png"].height = 200;
+  f.save();
+  f.build(false, /Invalid montage/);
 });
 
 test("each essay card is named by its own heading when focused", (t) => {
@@ -300,6 +357,8 @@ test("rejects invalid metadata before changing any published outputs", async (t)
     ["impossible date", (f) => { f.posts[1].date = "2026-02-30"; f.save(); }, /invalid date/],
     ["missing title", (f) => { delete f.posts[1].title; f.save(); }, /title is required/],
     ["invalid tags", (f) => { f.posts[1].tags = "cinema"; f.save(); }, /tags must/],
+    ["invalid opening", (f) => { f.posts[1].openingText = 3; f.save(); }, /openingText must/],
+    ["invalid cover crop", (f) => { f.posts[1].coverCropWidth = -1; f.save(); }, /coverCropWidth must/],
     ["invalid draft", (f) => { f.posts[1].draft = "false"; f.save(); }, /draft must/],
     ["missing cover", (f) => { f.posts[1].coverImage = "../assets/missing.jpg"; f.save(); }, /coverImage must/],
     ["invalid video", (f) => { f.posts[1].videoUrl = "https://example.com/123"; f.save(); }, /videoUrl must/],

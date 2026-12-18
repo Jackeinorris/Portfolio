@@ -4,6 +4,57 @@
     "slug": "depois-da-sirene-uma-noite-de-crime-anarquia",
     "date": "2026-12-07",
     "excerpt": "Em Uma Noite de Crime: Anarquia, James DeMonaco denuncia a desigualdade americana, mas conduz o espectador à mesma catarse que parece criticar. Uma leitura do filme pelo sistema trágico coercitivo de Augusto Boal.",
+    "openingQuestion": "De que vale denunciar a desigualdade se a revolta acaba junto com o filme?",
+    "openingText": "A partir de Augusto Boal, acompanho a vingança de Leo até a sirene que encerra o expurgo.",
+    "coverCaption": "Uma Noite de Crime: Anarquia, 2014",
+    "montages": {
+      "depois-da-sirene-fig4.jpg": {
+        "widths": [
+          637,
+          637
+        ],
+        "height": 281,
+        "alts": [
+          "Leo prepara uma arma sentado na cama, no quarto em penumbra.",
+          "Um retrato de Leo com o filho ao lado do abajur na mesa de cabeceira."
+        ]
+      },
+      "depois-da-sirene-martirio.jpg": {
+        "widths": [
+          637,
+          637
+        ],
+        "height": 280,
+        "alts": [
+          "Uma mão segura a carta manuscrita de Papa Rico para Eva e Cali.",
+          "Um jovem de terno reza de olhos fechados.",
+          "Papa Rico sentado entre quatro pessoas numa sala forrada de plástico.",
+          "Rosto de Papa Rico em primeiro plano, com a legenda “Peguem o dinheiro.”"
+        ]
+      },
+      "depois-da-sirene-fig8.jpg": {
+        "widths": [
+          637,
+          637
+        ],
+        "height": 281,
+        "alts": [
+          "Leo se inclina com uma faca na mão.",
+          "Leo imobiliza Warren Grass e aproxima a lâmina de seu pescoço."
+        ]
+      },
+      "depois-da-sirene-fig9.jpg": {
+        "widths": [
+          637,
+          637
+        ],
+        "height": 281,
+        "alts": [
+          "Eva e Cali amparam Leo ferido junto à porta do carro.",
+          "Duas ambulâncias na rua e a legenda que anuncia o fim do Expurgo Anual."
+        ]
+      }
+    },
     "coverImage": "../assets/images/optimized/depois-da-sirene-capa.jpg",
     "coverAlt": "Três figuras mascaradas numa rua da cidade à noite; à frente, alguém de capuz com máscara branca, uma cruz na testa e a boca costurada.",
     "coverPosition": "center 30%",
@@ -20,6 +71,58 @@
     "slug": "um-povo-sem-fissuras-o-triunfo-da-vontade",
     "date": "2026-11-30",
     "excerpt": "Em O Triunfo da Vontade, a propaganda está à vista de todos. Uma leitura do filme de Leni Riefenstahl pela ideologia, em Marx, Chauí e Eagleton, atrás daquilo que ele dá como natural: um povo sem classes, uma hierarquia sem história e um líder que fala por todos.",
+    "openingQuestion": "Se a propaganda nazista está à vista, o que o filme ainda consegue esconder?",
+    "openingText": "Na montagem, Riefenstahl alterna rostos e multidões para fazer uma sociedade dividida parecer um só povo.",
+    "coverCaption": "Cartaz de O Triunfo da Vontade, 1935",
+    "coverCropWidth": 292,
+    "montages": {
+      "um-povo-sem-fissuras-fig1.jpg": {
+        "widths": [
+          534,
+          738
+        ],
+        "height": 415,
+        "alts": [
+          "A escadaria de Odessa com corpos espalhados e uma mulher de pé no centro.",
+          "Tropas em formação no campo de Nuremberg diante de três estandartes."
+        ]
+      },
+      "um-povo-sem-fissuras-fig3.jpg": {
+        "widths": [
+          636,
+          636
+        ],
+        "height": 476,
+        "alts": [
+          "Homens do Serviço de Trabalho perfilados, apoiados nas pás.",
+          "A tropa marcha com as pás ao ombro como fuzis."
+        ]
+      },
+      "um-povo-sem-fissuras-fig4.jpg": {
+        "widths": [
+          636,
+          636
+        ],
+        "height": 476,
+        "alts": [
+          "Um homem em close pergunta de onde vem o camarada.",
+          "Outro responde que vem da Frísia.",
+          "Uma fileira de rostos se perde na massa.",
+          "Um homem com a bandeira diante da tropa, com a legenda “Um povo, um Führer, um Reich, uma Alemanha”."
+        ]
+      },
+      "um-povo-sem-fissuras-fig7.jpg": {
+        "widths": [
+          636,
+          636
+        ],
+        "height": 476,
+        "alts": [
+          "A tribuna de pedra vista de baixo, com uma suástica na parede.",
+          "Homens uniformizados na tribuna diante de grandes estandartes com suásticas."
+        ]
+      }
+    },
     "coverImage": "../assets/images/optimized/um-povo-sem-fissuras-capa.jpg",
     "coverAlt": "Cartaz original de O Triunfo da Vontade, de 1935: um homem da SA de uniforme pardo segura a bandeira nazista, com a águia e um castelo ao fundo, sobre o título Triumph des Willens em letras góticas.",
     "coverPosition": "center",
@@ -36,6 +139,9 @@
     "slug": "o-couracado-potemkin-montagem-choque-e-propaganda",
     "date": "2026-10-13",
     "excerpt": "Em O Couraçado Potemkin, Serguei Eisenstein transforma um motim de 1905 em laboratório de montagem: uma peça de propaganda que pôs em prática, antes de escrevê-la, uma teoria do choque entre planos.",
+    "openingQuestion": "Como um prato quebrado ganha o peso de uma revolta?",
+    "openingText": "Do convés à escadaria de Odessa, Eisenstein faz do choque entre planos uma arma de propaganda.",
+    "coverCaption": "O Couraçado Potemkin, 1925",
     "coverImage": "../assets/images/optimized/potemkin-thumb.jpg",
     "coverAlt": "Fotograma em preto e branco: botas de soldados descem em fila os degraus da escadaria de Odessa.",
     "coverPosition": "center",
@@ -52,6 +158,9 @@
     "slug": "digger-petroleo-velhice-e-encenacao",
     "date": "2026-10-03",
     "excerpt": "Em Digger, Alejandro G. Iñárritu põe Tom Cruise na pele de um magnata do petróleo para satirizar a crise climática e a gerontocracia, mas a forma escolhida para a crítica acaba diluindo o que está em jogo.",
+    "openingQuestion": "Dá para rir do fim do mundo e ainda sair da sala com medo?",
+    "openingText": "Iñárritu põe Tom Cruise na pele de um magnata do petróleo, mas a sátira acaba diluindo a urgência da crise climática.",
+    "coverCaption": "Digger, 2026",
     "coverImage": "../assets/images/optimized/digger-thumb.jpg",
     "coverAlt": "Tom Cruise, de chapéu de caubói, terno azul-claro e gravata bolo, apoia-se numa pá com uma bota de couro de cobra sobre um globo terrestre, diante de um mural pintado com icebergs e ondas.",
     "coverPosition": "center top",
@@ -68,6 +177,9 @@
     "slug": "o-que-separa-um-videoclipe-de-um-filme",
     "date": "2026-09-10",
     "excerpt": "A partir do videoclipe, do cinema e dos videogames, uma reflexão sobre como música, movimento e participação afetiva organizam diferentes experiências audiovisuais.",
+    "openingQuestion": "O que aproxima um videoclipe de um videogame?",
+    "openingText": "Na coreografia do BTS e nas fases de Sayonara Wild Hearts, a música dita o ritmo da imagem e convida o corpo a participar.",
+    "coverCaption": "KPop Demon Hunters",
     "coverImage": "../assets/images/optimized/kpop-demon-hunters-thumb.jpg",
     "coverAlt": "Três protagonistas de KPop Demon Hunters em figurinos de palco, iluminadas por luzes rosas, roxas e azuis.",
     "coverPosition": "center 35%",
@@ -84,6 +196,9 @@
     "slug": "carlota-joaquina-farsa-caricatura-e-a-divida-com-a-historia",
     "date": "2026-06-09",
     "excerpt": "Marco inaugural da Retomada, o filme de Carla Camurati reconta a vinda da família real ao Brasil como farsa declarada — e reabre a pergunta sobre o que o cinema deve, de fato, à História.",
+    "openingQuestion": "O que uma comédia deve à História quando se apresenta como farsa?",
+    "openingText": "Carla Camurati reconta a chegada da corte portuguesa ao Brasil e põe em jogo a forma como um país prefere lembrar do próprio passado.",
+    "coverCaption": "Carlota Joaquina, Princesa do Brazil, 1995",
     "coverImage": "../assets/images/optimized/carlota-thumb.jpg",
     "coverAlt": "Carlota Joaquina, de turbante e vestido vermelhos, segura um leque diante de um mar pintado, com um navio adernando entre icebergs ao fundo.",
     "coverPosition": "60% center",
@@ -100,6 +215,9 @@
     "slug": "the-drama-entre-romance-desconforto-e-colapso",
     "date": "2026-04-19",
     "excerpt": "Em The Drama, Kristoffer Borgli transforma uma crise afetiva em comédia incômoda, mas a ambição tonal do filme nem sempre encontra unidade entre romance, tensão e colapso emocional.",
+    "openingQuestion": "Uma câmera inquieta basta para nos deixar desconfortáveis?",
+    "openingText": "Borgli nos aproxima de Emma e Charlie nos pequenos gestos, mas apressa os cortes quando a tensão pede tempo.",
+    "coverCaption": "The Drama, 2026",
     "coverImage": "../assets/images/optimized/the-drama-thumb.jpg",
     "coverAlt": "Zendaya, de véu de noiva e jaqueta laranja, segura um buquê ao lado de Robert Pattinson, com o rosto machucado, contra um fundo azul.",
     "coverPosition": "center 20%",
@@ -116,6 +234,9 @@
     "slug": "manha-cinzenta-alegoria-repressao-e-forma",
     "date": "2026-04-13",
     "excerpt": "Em Manhã Cinzenta, Olney São Paulo transforma a repressão política em linguagem cinematográfica. O curta articula alegoria, fragmentação e urgência formal para fazer o espectador sentir o sufocamento de viver sob a ditadura.",
+    "openingQuestion": "Como fazer o espectador sentir o sufoco de viver sob uma ditadura?",
+    "openingText": "Olney São Paulo põe um robô e um cérebro eletrônico no comando do inquérito de dois estudantes.",
+    "coverCaption": "Manhã Cinzenta, 1969",
     "coverImage": "../assets/images/optimized/manha-cinzenta-thumb.jpg",
     "coverAlt": "Fotograma em preto e branco: uma mulher sentada ao centro de uma sala branca é cercada por guardas uniformizados, sob uma bandeira com símbolo circular.",
     "videoUrl": "",
@@ -131,6 +252,9 @@
     "slug": "entre-o-instinto-e-o-infinito-perfectly-a-strangeness",
     "date": "2026-04-06",
     "excerpt": "Em Perfectly a Strangeness, Alison McAlpine transforma o deserto em campo de tensão entre matéria, percepção e imaginação cósmica.",
+    "openingQuestion": "Por que um observatório nos faz sentir tão pequenos?",
+    "openingText": "Ao seguir três burros pelo deserto, Alison McAlpine usa a luz e a escala dos enquadramentos para nos fazer estranhar a paisagem.",
+    "coverCaption": "Perfectly a Strangeness, 2024",
     "coverImage": "../assets/images/optimized/perfectly-thumb.jpg",
     "coverAlt": "Três burros sobem uma estrada deserta de montanha ladeada por observatórios astronômicos, com um espelho convexo de trânsito em primeiro plano.",
     "coverPosition": "center",
@@ -147,6 +271,9 @@
     "slug": "taste-pintura-repeticao-e-presenca",
     "date": "2026-03-30",
     "excerpt": "Em Taste, Lê Bảo organiza a experiência menos pela progressão narrativa do que pela observação dos corpos, do espaço e da repetição.",
+    "openingQuestion": "O que percebemos dos personagens antes que troquem a primeira palavra?",
+    "openingText": "Até o primeiro diálogo, por volta do minuto 18, Lê Bảo nos convida a observar os gestos mais comuns.",
+    "coverCaption": "Taste, 2021",
     "coverImage": "../assets/images/optimized/taste-thumb.jpg",
     "coverAlt": "Homem agachado no topo de uma balança segura um porco no colo, observado por duas mulheres numa sala de concreto nu.",
     "coverPosition": "center 1%",
