@@ -24,6 +24,10 @@ function versioned(file) {
 }
 
 const CSS_HREF = "../" + versioned("css/styles.css");
+// Na troca de documentos, o navegador pode consultar a adesão à transição
+// antes de processar a folha externa. Mantenha a condição de styles.css.
+const ESSAY_STYLES = `<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="${CSS_HREF}">`;
 const NAV_SCRIPT = "/" + versioned("js/navigation.js");
 const RUBRICA = "/" + versioned("assets/images/optimized/rubrica.svg");
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -74,7 +78,7 @@ function validatePosts(posts) {
       ? new Date(`${post.date}T12:00:00Z`) : null;
     if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== post.date) fail("invalid date; use YYYY-MM-DD.");
     if (!Array.isArray(post.tags) || post.tags.some((tag) => typeof tag !== "string" || !tag.trim())) fail("tags must be an array of non-empty strings.");
-    for (const field of ["coverImage", "coverAlt", "coverPosition", "coverCaption", "openingQuestion", "openingText", "videoUrl", "location"]) {
+    for (const field of ["coverImage", "coverAlt", "coverPosition", "coverCaption", "openingQuestion", "openingText", "indexTopic", "searchTerms", "videoUrl", "location"]) {
       if (post[field] !== undefined && typeof post[field] !== "string") fail(`${field} must be a string.`);
     }
     if (post.coverImage && !siteImageExists(post.coverImage)) fail("coverImage must reference an existing site image.");
@@ -495,26 +499,114 @@ function renderFooter() {
   </footer>`;
 }
 
-function renderEssayIndex(posts) {
-  const entries = posts.map((post) => {
-    const style = post.coverPosition ? `style="object-position: ${escapeAttr(post.coverPosition)};" ` : "";
-    const cover = post.coverImage
-      ? `<div class="ensaio-cover">${pictureMarkup(post.coverImage, post.coverAlt || "", `${style}loading="lazy" decoding="async"`)}</div>`
-      : "";
+function indexTitle(title) {
+  const divider = title.indexOf(": ");
+  if (divider < 0) return escapeHtml(title);
+  return `${escapeHtml(title.slice(0, divider))}<span class="sub"><span class="sr">:</span> ${escapeHtml(title.slice(divider + 2))}</span>`;
+}
 
-    return `      <!-- ENSAIO: ${post.slug} -->
-      <a href="${post.slug}" class="ensaio-entry" aria-labelledby="titulo-${post.slug}">
-        ${cover}
-        <div class="ensaio-entry-content">
-          <time class="ensaio-date" datetime="${post.date}">${formatDate(post.date)}</time>
-          <h2 class="ensaio-entry-title" id="titulo-${post.slug}">${escapeHtml(post.title)}</h2>
-          <p class="ensaio-excerpt">${escapeHtml(post.excerpt)}</p>
-          <div class="ensaio-meta">
-            ${post.tags.map((tag) => `<span class="ensaio-tag">${escapeHtml(tag)}</span>`).join("\n            ")}
-          </div>
-        </div>
+function indexPhoto(post, { thumbnail = false, priority = false } = {}) {
+  if (!post.coverImage) return "";
+  const dims = imageDimensions(post.coverImage);
+  const width = post.coverCropWidth || dims?.width;
+  const portrait = dims && width < dims.height;
+  const crop = portrait ? `;--crop:${width}/${dims.height}` : "";
+  const loading = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  const alt = thumbnail ? "" : post.coverAlt || post.title;
+  return `<span class="photo${portrait ? " poster" : ""}" style="--position:${escapeAttr(post.coverPosition || "center")}${crop}">${pictureMarkup(post.coverImage, alt, `${loading} decoding="async"`)}</span>`;
+}
+
+function indexMeta(post, label = "") {
+  const [year, month, day] = post.date.split("-");
+  const monthName = "jan fev mar abr mai jun jul ago set out nov dez".split(" ")[Number(month) - 1];
+  const badge = label ? `<strong>${escapeHtml(label)}</strong>` : "";
+  return `<span class="when">${badge}<time datetime="${post.date}">${day} ${monthName} ${year}</time><span>${post.minutes} min</span></span>`;
+}
+
+function indexReadLink() {
+  return `<span class="read">Ler ensaio ${readingIcon("next", 21)}</span>`;
+}
+
+// A abertura é permanente. O índice reutiliza só a prévia do ensaio selecionado.
+function indexFeature(post, latest = false) {
+  const id = latest ? "titulo" : "previa";
+  const heading = latest ? "h2" : "h3";
+  const name = `${id}-${post.slug}`;
+  const question = `pergunta-${name}`;
+  const caption = post.coverCaption ? `<figcaption>${escapeHtml(post.coverCaption)}</figcaption>` : "";
+  const figure = post.coverImage ? `<figure>${indexPhoto(post, { priority: latest })}${caption}</figure>` : "";
+  const label = post.isLatest ? "Mais recente" : post.indexTopic;
+  const lead = `<div class="lead">
+          <${heading} id="${name}">${indexTitle(post.title)}</${heading}>
+          ${indexMeta(post, label)}
+          <p class="question" id="${question}">${escapeHtml(post.question)}</p>
+          ${indexReadLink()}
+        </div>`;
+  return `<a href="/ensaios/${post.slug}" class="feature" aria-labelledby="${name}" aria-describedby="${question}">
+        ${latest ? lead + figure : figure + lead}
       </a>`;
-  }).join("\n\n");
+}
+
+function indexRow(post, index) {
+  const { slug, title, question, isLatest, indexTopic, searchTerms } = post;
+  const terms = [title, question, post.coverCaption, indexTopic, searchTerms, ...post.tags].filter(Boolean).join(" ");
+  return `        <li data-entry="${index}" data-slug="${slug}" data-topic="${escapeAttr(indexTopic)}" data-time="${post.minutes}" data-stills="${post.figures}" data-search="${escapeAttr(terms)}"${isLatest ? " hidden" : ""}>
+          <a href="/ensaios/${slug}" aria-labelledby="entrada-${slug}">
+            ${indexPhoto(post, { thumbnail: true })}
+            <div><h3 id="entrada-${slug}">${indexTitle(title)}</h3>${indexMeta(post)}</div>
+          </a>
+          <button class="preview" hidden aria-label="Prévia de ${escapeAttr(title)}">${readingIcon("eye", 21)}<span>Prévia</span></button>
+          <div class="inline" id="linha-${slug}" hidden>
+            <p>${escapeHtml(question)}</p>
+            <a href="/ensaios/${slug}" aria-label="Ler ensaio ${escapeAttr(title)}">${indexReadLink()}</a>
+          </div>
+          <template>${indexFeature(post)}</template>
+        </li>`;
+}
+
+function indexArchive(posts) {
+  const topics = [...new Set(posts.map((p) => p.indexTopic).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const options = topics.map((topic) => `<option value="${escapeAttr(topic)}">${escapeHtml(topic)}</option>`).join("");
+  return `<section id="arquivo" aria-labelledby="collection" tabindex="-1">
+      <div class="archive-bar">
+        <h2 id="collection">Anteriores</h2>
+        <div class="tools" hidden>
+          <label class="search">${readingIcon("find", 21)}<input type="search" aria-label="Buscar por título, filme ou assunto" placeholder="Buscar ensaios" autocomplete="off"></label>
+          <label class="filter">
+            <select aria-label="Filtrar ensaios" data-filter>
+              <option value="">Todos os ensaios</option>
+              <optgroup label="Leitura">
+                <option value="breve">Até 5 minutos</option>
+                <option value="ilustrado">Com figuras</option>
+              </optgroup>
+              ${options ? `<optgroup label="Assunto">${options}</optgroup>` : ""}
+            </select>${readingIcon("chevron", 21)}
+          </label>
+        </div>
+      </div>
+      <div class="feedback"><p role="status"></p><button data-reset hidden>Limpar filtros ${readingIcon("close", 21)}</button></div>
+      <div class="spread">
+        <div class="stage" id="destaque">${indexFeature(posts[1])}</div>
+        <span class="sr" data-selection role="status"></span>
+        <ol id="ensaio-list">
+${posts.map(indexRow).join("\n")}
+        </ol>
+      </div>
+    </section>`;
+}
+
+function renderEssayIndex(posts, markdown) {
+  const essays = posts.map((post, index) => {
+    const md = markdown.get(post.slug);
+    return {
+      ...post,
+      isLatest: index === 0,
+      question: post.openingQuestion?.trim() || post.excerpt,
+      minutes: readingTime(md),
+      figures: md.split(/\r?\n/).filter((line) => FIGURE_LINE.test(line.trim())).length,
+    };
+  });
+  const hasArchive = essays.length > 1;
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -537,7 +629,9 @@ function renderEssayIndex(posts) {
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">
-  <link rel="stylesheet" href="${CSS_HREF}">
+  ${ESSAY_STYLES}
+  <link rel="stylesheet" href="../${versioned("css/lista-ensaios.css")}">
+  <script defer src="../${versioned("js/lista-ensaios.js")}"></script>
 </head>
 <body>
 
@@ -545,20 +639,23 @@ function renderEssayIndex(posts) {
 
 ${renderHeader("essays")}
 
-  <main class="ensaios-page" id="conteudo">
-
-    <div class="ensaios-masthead">
-      <span class="ensaios-dateline">Vol. 01 · 2026</span>
-      <h1 class="ensaios-title">Ensaios</h1>
-      <p class="ensaios-subtitle">Textos sobre imagem, processo e construção visual.</p>
+  <main class="shelf" id="conteudo">
+    <div class="mast">
+      <h1>Ensaios</h1>
+      <nav aria-label="Ensaios">
+        ${hasArchive ? `<a href="#arquivo">Arquivo ${readingIcon("down", 21)}</a>` : ""}
+        <a data-rss href="/ensaios/feed.xml" aria-label="Acompanhar por RSS">${readingIcon("rss", 21)} RSS</a>
+      </nav>
     </div>
-
-    <div class="ensaio-list" id="ensaio-list">
-
-${entries}
-
-    </div>
-
+    ${essays.length ? `<div class="latest">${indexFeature(essays[0], true)}</div>` : "<p>Ainda não há ensaios publicados.</p>"}
+    ${hasArchive ? indexArchive(essays) : ""}
+    <dialog aria-labelledby="rss-title">
+      <form method="dialog"><h2 id="rss-title">Acompanhar por RSS</h2><button autofocus aria-label="Fechar">${readingIcon("close", 21)}</button></form>
+      <p>Para receber os próximos ensaios, copie o endereço e cole no seu leitor de RSS.</p>
+      <input aria-label="Endereço do feed" readonly value="${SITE_URL}/ensaios/feed.xml">
+      <div><button data-copy>Copiar endereço</button><a href="/ensaios/feed.xml">Abrir feed</a></div>
+      <p role="status"></p>
+    </dialog>
   </main>
 
 ${renderFooter()}
@@ -571,6 +668,9 @@ ${CF_BEACON}
 
 // As versões para RSS preservam a montagem e a legenda sem a interface de leitura.
 const readingPaths = {
+  eye: "M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+  find: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
+  chevron: "m6 9 6 6 6-6", rss: "M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M6 19a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
   book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
   back: "M20 12H4m6 6-6-6 6-6", next: "M4 12h16m-6-6 6 6-6 6",
   down: "M12 3v18m-6-6 6 6 6-6", up: "M12 21V3m-6 6 6-6 6 6",
@@ -741,7 +841,7 @@ function renderStaticPost(post, index, published, md) {
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="${SITE_URL}/ensaios/feed.xml">
-  <link rel="stylesheet" href="${CSS_HREF}">
+  ${ESSAY_STYLES}
   <link rel="stylesheet" href="../${versioned("css/ensaio.css")}">
   <script defer src="../${versioned("js/ensaio.js")}"></script>
 </head>
@@ -906,7 +1006,7 @@ const published = posts
   .sort((a, b) => new Date(b.date) - new Date(a.date));
 
 // Prepare every output before writing: content/template errors leave the last build intact.
-const outputs = new Map([["ensaios/index.html", renderEssayIndex(published)]]);
+const outputs = new Map([["ensaios/index.html", renderEssayIndex(published, markdown)]]);
 for (const [index, post] of published.entries()) {
   outputs.set(`ensaios/${post.slug}.html`, renderStaticPost(post, index, published, markdown.get(post.slug)));
 }

@@ -207,7 +207,7 @@ test("accepts quotes inside a figure caption", (t) => {
   assert.match(html, /<figcaption><b>Figura 6\.<\/b> (&quot;|")Heil Hitler(&quot;|") em lâmpadas<\/figcaption>/);
 });
 
-test("reading layout keeps the lead separate from the index and supports text-only posts", (t) => {
+test("reading layout shares only the lead question with the index and supports text-only posts", (t) => {
   const f = fixture(t);
   f.write("css/ensaio.css", ".reading {}");
   f.write("js/ensaio.js", "// reader");
@@ -230,9 +230,9 @@ test("reading layout keeps the lead separate from the index and supports text-on
   assert.doesNotMatch(second, /plate-index|#referencias|data-zoom|<dialog/);
   assert.match(second, /css\/ensaio\.css\?v=[a-f\d]{10}/);
   assert.match(second, /js\/ensaio\.js\?v=[a-f\d]{10}/);
-  for (const file of ["ensaios/index.html", "ensaios/feed.xml"]) {
-    assert.doesNotMatch(f.read(file), /Luz &amp; sombra|js\/ensaio\.js/);
-  }
+  assert.match(f.read("ensaios/index.html"), /class="question"[^>]*>Luz &amp; sombra\?<\/p>/);
+  assert.doesNotMatch(f.read("ensaios/index.html"), /Olhar &lt;de perto&gt;|js\/ensaio\.js/);
+  assert.doesNotMatch(f.read("ensaios/feed.xml"), /Luz &amp; sombra|js\/ensaio\.js/);
 });
 
 test("montages keep one caption, an original for zoom and a separate frame sequence outside RSS", (t) => {
@@ -263,14 +263,79 @@ test("montages keep one caption, an original for zoom and a separate frame seque
   f.build(false, /Invalid montage/);
 });
 
-test("each essay card is named by its own heading when focused", (t) => {
+test("index links are named by their own headings and keep the latest essay out of previous results", (t) => {
   const f = fixture(t);
   f.build();
   const html = f.read("ensaios/index.html");
+  const latest = html.split('<div class="latest">')[1].split("</a>")[0];
+  assert.match(latest, /href="\/ensaios\/first" class="feature" aria-labelledby="titulo-first"/);
+  assert.match(latest, /<h2 id="titulo-first">first<\/h2>/);
+  assert.match(latest, /class="question"[^>]*>Example essay<\/p>/);
+  assert.match(html, /id="destaque"><a href="\/ensaios\/second"/);
   for (const { slug, title } of f.posts) {
-    const card = html.split(`<a href="${slug}"`)[1]?.split("</a>")[0];
-    assert.ok(card?.includes(`aria-labelledby="titulo-${slug}"`));
-    assert.ok(card.includes(`id="titulo-${slug}">${title}</h2>`));
+    const entry = html.split(`data-slug="${slug}"`)[1].split("</li>")[0];
+    assert.equal(entry.split(">")[0].includes(" hidden"), slug === "first");
+    const card = entry.split("</a>")[0];
+    assert.ok(card.includes(`href="/ensaios/${slug}" aria-labelledby="entrada-${slug}"`));
+    assert.ok(card.includes(`<h3 id="entrada-${slug}">${title}</h3>`));
+    assert.match(entry, /class="preview" hidden/);
+    assert.match(entry, /<template><a [^>]+class="feature"/);
+  }
+  assert.match(html, /<a data-rss href="\/ensaios\/feed.xml"/);
+  assert.doesNotMatch(html, /undefined|class="photo/);
+});
+
+test("index sorts by date, uses current questions, searchable topics, original figures and reading times", (t) => {
+  const f = fixture(t);
+  f.write("assets/poster.png", png(1280, 548));
+  f.write("css/lista-ensaios.css", ".shelf {}");
+  f.write("js/lista-ensaios.js", "// index");
+  Object.assign(f.posts[1], {
+    date: "2026-12-07", title: "Como olhar: a câmera: parte dois", openingQuestion: "Qual <filme>?",
+    indexTopic: "Cinema & jogos", searchTerms: 'autor "abc"', coverImage: "../assets/poster.png",
+    coverCropWidth: 292, coverAlt: "Um cartaz",
+  });
+  f.write("ensaios/posts/second.md", "Cinema ".repeat(1200) + '\n\n![Cena](../assets/poster.png "Legenda")');
+  f.save([...f.posts, { slug: "hidden", draft: true, indexTopic: "Assunto privado" }]);
+  f.build();
+  const html = f.read("ensaios/index.html");
+  const latest = html.split('<div class="latest">')[1].split("</a>")[0];
+  assert.match(latest, /href="\/ensaios\/second"/);
+  assert.match(latest, /a câmera: parte dois/);
+  assert.match(latest, /Qual &lt;filme&gt;\?/);
+  assert.match(latest, /07 dez 2026<\/time><span>6 min/);
+  assert.match(latest, /--crop:292\/548/);
+  assert.match(latest, /alt="Um cartaz".*fetchpriority="high"/);
+  assert.match(html, /id="destaque"><a href="\/ensaios\/first"/);
+  assert.match(html, /<option value="Cinema &amp; jogos">Cinema &amp; jogos<\/option>/);
+  assert.match(html, /data-time="6" data-stills="1" data-search="[^"]*autor &quot;abc&quot;/);
+  assert.match(html, /css\/lista-ensaios\.css\?v=[a-f\d]{10}/);
+  assert.match(html, /js\/lista-ensaios\.js\?v=[a-f\d]{10}/);
+  assert.doesNotMatch(html, /Assunto privado/);
+  for (const path of ["ensaios/second.html", "ensaios/feed.xml"]) {
+    assert.doesNotMatch(f.read(path), /lista-ensaios|autor &quot;abc&quot;|Cinema &amp; jogos/);
+  }
+});
+
+test("index with zero or one published essay has no empty archive or inactive filters", (t) => {
+  const f = fixture(t);
+  for (const posts of [[], f.posts.slice(0, 1)]) {
+    f.save(posts);
+    f.build();
+    const html = f.read("ensaios/index.html");
+    assert.equal(html.includes('class="latest"'), !!posts.length);
+    assert.equal(html.includes("Ainda não há ensaios publicados."), !posts.length);
+    assert.doesNotMatch(html, /#arquivo|data-filter|id="destaque"/);
+    assert.match(html, /data-rss href="\/ensaios\/feed.xml"/);
+  }
+});
+
+test("list and essay opt into navigation transitions before external CSS, respecting reduced motion", (t) => {
+  const f = fixture(t);
+  f.build();
+  for (const file of ["ensaios/index.html", "ensaios/first.html", "ensaios/second.html"]) {
+    const head = f.read(file).split('<link rel="stylesheet"')[0];
+    assert.match(head, /@media \(prefers-reduced-motion: no-preference\) \{ @view-transition \{ navigation: auto;/);
   }
 });
 
@@ -358,6 +423,8 @@ test("rejects invalid metadata before changing any published outputs", async (t)
     ["missing title", (f) => { delete f.posts[1].title; f.save(); }, /title is required/],
     ["invalid tags", (f) => { f.posts[1].tags = "cinema"; f.save(); }, /tags must/],
     ["invalid opening", (f) => { f.posts[1].openingText = 3; f.save(); }, /openingText must/],
+    ["invalid index topic", (f) => { f.posts[1].indexTopic = {}; f.save(); }, /indexTopic must/],
+    ["invalid search terms", (f) => { f.posts[1].searchTerms = []; f.save(); }, /searchTerms must/],
     ["invalid cover crop", (f) => { f.posts[1].coverCropWidth = -1; f.save(); }, /coverCropWidth must/],
     ["invalid draft", (f) => { f.posts[1].draft = "false"; f.save(); }, /draft must/],
     ["missing cover", (f) => { f.posts[1].coverImage = "../assets/missing.jpg"; f.save(); }, /coverImage must/],
