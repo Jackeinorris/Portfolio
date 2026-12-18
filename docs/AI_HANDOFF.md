@@ -54,7 +54,7 @@ Antes de começar qualquer trabalho, confira `git status` e `git log --oneline -
 - **Versão Brasileira** — página do documentário da Farol Filmes. Créditos: assistência de direção, produtor assistente, operador de câmera e fotografia; concepção da identidade visual e trailer 3D.
 - Os demais projetos receberam uma apresentação mais consistente: contexto, crédito, função, links e navegação entre trabalhos.
 - O visual ganhou uma camada discreta de transição entre páginas, grão fílmico e vinheta no hero. Respeita `prefers-reduced-motion`; em telas pequenas o grão fica estático.
-- `scripts/build-cv.py` gera o currículo audiovisual em PDF. O arquivo de saída padrão fica em `output/pdf/`, que é propositalmente ignorado pelo Git e pelo deploy.
+- **Sobre** reúne o retrato, os estudos interativos de cor, enquadramento e arte e a trajetória profissional. A página usa `about.html`, `css/about.css` e `js/about.js`. O botão de download aponta para a cópia pública do currículo em `assets/docs/curriculo-j-v-dias.pdf`.
 
 ## Arquitetura
 
@@ -90,7 +90,7 @@ npm run deploy
 - `npm run build` é obrigatório após qualquer mudança em `ensaios/posts/`; também atualiza canonicals das páginas estáticas.
 - `npm run serve` abre a prévia em `http://localhost:3000` e simula URLs sem extensão.
 - Imagens de produção devem ir para `assets/images/optimized/`, normalmente pelo comando `optimize-image`.
-- O currículo pode ser gerado com `python scripts/build-cv.py`. Ele requer Python com `reportlab` e fontes padrão do Windows; o PDF fica fora do versionamento em `output/`. Neste computador, o comando `python` não está no `PATH`; use um Python instalado/configurado ou o runtime fornecido pelo ambiente Codex.
+- Para gerar uma nova versão do currículo, use `python scripts/build-cv.py` com `reportlab` e as fontes padrão do Windows. Neste computador, use um Python instalado ou o runtime do Codex se o comando `python` estiver fora do `PATH`. A saída em `output/pdf/` fica fora do Git e da publicação. Para atualizar o download do Sobre, copie o PDF revisado para `assets/docs/curriculo-j-v-dias.pdf`.
 
 Não há lint nem CI. `npm test` roda os testes do build, do Worker de vídeos e da trava de deploy. Para mudanças de site, rode `npm run build`, `git diff --check` e faça uma prévia local; depois commit, `git push` e `npm run deploy`.
 

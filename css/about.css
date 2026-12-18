@@ -1,0 +1,627 @@
+/* Sobre. A navegação e o contato usam os estilos compartilhados. */
+:root {
+  color-scheme: dark;
+  scrollbar-color: #8a7761 #10100f;
+}
+
+.profile {
+  container: sobre / inline-size;
+  font-size: 1rem;
+  --ink: #ede9e2;
+  --quiet: #c9c3bc;
+  --tone: #f2d2a8;
+  --rule: rgb(233 216 194 / 0.23);
+  --display: "Cormorant Garamond", Georgia, serif;
+  --space: clamp(3rem, 6vw, 6rem);
+  --small: clamp(0.875rem, 0.78rem + 0.19vw, 1rem);
+}
+
+.profile .profile-story {
+  color: var(--ink);
+  font: 400 clamp(1rem, 0.94rem + 0.16vw, 1.125rem)/1.64 Inter, sans-serif;
+  text-wrap: pretty;
+}
+
+.profile .profile-story ::selection {
+  background: var(--tone);
+  color: #100e0b;
+}
+
+.profile .profile-wrap {
+  width: min(88%, 81rem);
+  margin-inline: auto;
+}
+
+.profile :is(section, article)[id] { scroll-margin-top: calc(var(--nav-offset, 0px) + 1.25rem); }
+.profile-story :is(h1, h2, h3, .profile-study dt) {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.45rem, 2rem + 1.86vw, 4rem);
+  line-height: 1.03;
+  text-wrap: balance;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+
+.profile .profile-story :is(h3, .profile-study dt) {
+  font-size: clamp(1.85rem, 1.45rem + 0.98vw, 2.4rem);
+  line-height: 1.09;
+}
+
+.profile-story p, .profile-practice dd {
+  color: var(--quiet);
+  max-width: 68ch;
+}
+
+.profile p + p { margin-top: 0.78em; }
+.profile :is(p, dd) a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tone);
+  text-underline-offset: 0.21em;
+  text-decoration-thickness: 1px;
+}
+
+.profile :is(a, button, input):focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 4px;
+}
+
+.profile :is(p, dd) a:hover {
+  color: var(--tone);
+  text-decoration-thickness: 2px;
+}
+
+.profile picture { display: block; }
+.profile picture img { width: 100%; }
+.profile svg { flex-shrink: 0; }
+.profile .profile-link, .profile .profile-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.profile .profile-download {
+  padding: 0.82em 1.18em;
+  color: #181513;
+  background: var(--tone);
+  border-radius: 3px;
+  justify-content: center;
+}
+
+.profile-download small {
+  margin-left: 0.25em;
+  font-size: 0.75em;
+}
+
+.profile .profile-download:hover { background: #ffead0; }
+.profile .profile-link {
+  color: var(--ink);
+  gap: 0.45em;
+}
+
+.profile .profile-link svg { color: var(--tone); }
+.profile .profile-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--tone);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.65rem;
+  align-items: center;
+  margin-top: 1.65rem;
+}
+
+/* Retrato */
+.profile-opening {
+  max-width: 111rem;
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  min-height: clamp(33rem, 45vw, 45rem);
+  background: #080808;
+}
+
+.profile-still {
+  position: absolute;
+  inset: 0 0 0 26%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #0003 19%, #000 45%, #000 92%, transparent 100%);
+}
+
+.profile-still picture {
+  height: 100%;
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+}
+
+.profile-still img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.profile-intro {
+  max-width: min(41%, 30rem);
+  padding-block: 4.25rem;
+}
+
+.profile .profile-intro h1 {
+  font-size: clamp(4.3rem, 7.45vw, 6rem);
+  line-height: 0.91;
+}
+
+.profile-intro h1 em {
+  color: var(--tone);
+  font-style: normal;
+}
+
+.profile-intro strong {
+  color: var(--tone);
+  font-weight: 500;
+}
+
+.profile .profile-intro p {
+  font-size: clamp(1.05rem, 0.8rem + 0.43vw, 1.27rem);
+  line-height: 1.58;
+  margin-top: 1.55em;
+  color: #e1dcd4;
+  text-shadow: 0 2px 8px #080808;
+}
+
+/* Técnicas e comparação de imagens */
+.profile-bench { border-top: 1px solid var(--rule); }
+.profile-bench { margin-top: clamp(1rem, 2vw, 1.75rem); }
+.profile-bench [hidden] { display: none !important; }
+.profile-selector {
+  display: flex;
+  gap: 0 clamp(1.5rem, 3vw, 3.1rem);
+  flex-wrap: wrap;
+  margin: 0 0 1.75rem;
+}
+
+.profile-selector button {
+  font: 500 1.05rem/1.4 Inter, sans-serif;
+  letter-spacing: -0.012em;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  color: var(--quiet);
+  min-width: 44px;
+  min-height: 48px;
+  padding-block: 1.1em 0.84em;
+  position: relative;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.profile-selector button::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  height: 2px;
+  bottom: 0;
+  background: transparent;
+}
+
+.profile-selector button:hover { color: var(--ink); }
+.profile-selector button:hover::after { background: var(--rule); }
+.profile-selector [aria-pressed=true] { color: var(--tone); }
+.profile-selector [aria-pressed=true]::after, .profile-selector [aria-pressed=true]:hover::after {
+  background: var(--tone);
+}
+
+.profile-bench article {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 59% 1fr;
+  gap: 5%;
+  margin-bottom: var(--space);
+}
+
+.profile-bench:not(.enhanced) article { margin-block: 2rem; }
+.profile-bench figure { margin: 0; }
+.profile-image {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.profile-image picture { aspect-ratio: 16/9; }
+.profile-image picture img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-image .profile-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+#perspectiva {
+  width: 100%;
+  height: 100%;
+  display: block;
+  stroke: #171513;
+  stroke-width: 6;
+}
+
+#perspectiva .ink {
+  stroke: #ffe4af;
+  stroke-width: 3;
+}
+
+.profile-image input {
+  appearance: none;
+  cursor: ew-resize;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.profile-image input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 44px;
+}
+
+.profile-image input::-moz-range-thumb {
+  width: 1px;
+  height: 44px;
+  border: none;
+}
+
+.profile-image input:focus-visible { outline: 0; }
+.profile-image:has(:focus-visible) {
+  outline: 3px solid var(--tone);
+  outline-offset: 5px;
+}
+
+.profile-grip {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  background: #fff4e6;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 6px #190e0177;
+  pointer-events: none;
+}
+
+.profile-grip svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  color: #251d14;
+  background: #fff4e6;
+  border-radius: 100%;
+  box-shadow: 0 3px 15px #13090266;
+}
+
+.profile-image:hover .profile-grip svg, .profile-image:has(:focus-visible) .profile-grip svg {
+  background: var(--tone);
+}
+
+.profile-bench figcaption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--quiet);
+  margin-top: 0.65em;
+  font-size: var(--small);
+}
+
+.profile-help { color: var(--tone); }
+
+/* Sem JavaScript, cada estudo mantém as duas imagens com suas legendas. */
+.profile-bench:not(.enhanced) .profile-image {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-bench:not(.enhanced) .profile-layer { clip-path: none; }
+.profile-bench:not(.enhanced) .profile-layer:has(picture) {
+  position: static;
+  order: -2;
+}
+
+.profile-bench:not(.enhanced) .profile-image:has(.profile-layer picture)::before {
+  content: attr(data-left);
+  order: -1;
+}
+
+.profile-bench:not(.enhanced) .profile-image:has(.profile-layer picture)::after {
+  content: attr(data-right);
+}
+
+.profile-bench:not(.enhanced) .profile-image::before, .profile-bench:not(.enhanced) .profile-image::after {
+  font-size: var(--small);
+  color: var(--quiet);
+  margin: 0.35rem 0 1rem;
+}
+
+.profile-bench .profile-decision p { margin-top: 1.2em; }
+.profile-bench .profile-decision .profile-link {
+  margin-top: 1.15em;
+  color: var(--tone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-bench .reveal { animation: profile-reveal 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes profile-reveal {
+    from {
+      opacity: 0.52;
+      clip-path: inset(0 3% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Experiência e formação */
+.profile :is(.profile-jobs, .profile-study) { margin-block: var(--space); }
+.profile .profile-jobs article {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr) 8rem;
+  grid-template-rows: auto 1fr;
+  gap: 0.45rem 4%;
+  padding-block: 2.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.profile .profile-jobs h2, .profile .profile-study h2 { margin-bottom: 1.8rem; }
+.profile .profile-jobs article:last-child { padding-bottom: 0; }
+.profile .profile-employer {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+}
+
+.profile .profile-employer p {
+  margin-top: 0.42em;
+  color: var(--tone);
+}
+
+.profile .profile-detail {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.profile-year {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--quiet);
+}
+
+.profile-study dl {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 2rem;
+  border-block: 1px solid var(--rule);
+  padding-block: 1.85rem;
+}
+
+.profile-study dd {
+  color: var(--quiet);
+  margin-top: 0.4em;
+}
+
+.profile-study dd:last-child {
+  color: var(--tone);
+  font-size: var(--small);
+}
+
+.profile-study dl + p { margin-top: 1.5em; }
+.profile-practice { margin-top: 1.7rem; }
+.profile-practice div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.55rem;
+}
+
+.profile-practice div:last-child { padding-bottom: 0; }
+.profile-practice dt {
+  font-weight: 500;
+  color: var(--tone);
+  padding-right: 1rem;
+}
+
+.profile-jobs img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile .profile-jobs figure {
+  grid-row: 1 / 3;
+  grid-column: 3;
+}
+
+.profile .profile-jobs picture { height: 9.25rem; }
+.profile .profile-jobs :where(article:not(:has(figure))) .profile-detail { grid-column: 2 / -1; }
+.profile .profile-jobs figure img { object-position: 50% 30%; }
+
+/* A composição acompanha a largura e o tamanho do texto. */
+@media (max-width: 72rem) {
+  .profile .profile-wrap { width: 90%; }
+  .profile-bench article {
+    grid-template-columns: 55% 1fr;
+    gap: 4%;
+  }
+  .profile .profile-bench .profile-decision h2 { font-size: clamp(2.5rem, 4vw, 3.4rem); }
+  .profile-intro { max-width: 45%; }
+}
+
+@container sobre (max-width: 59rem) {
+  .profile .profile-jobs article {
+    grid-template-columns: 1fr auto;
+    gap: 0.9rem 1rem;
+  }
+  .profile .profile-jobs figure {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .profile .profile-jobs article:has(figure) { grid-template-columns: 1fr 8rem; }
+  .profile .profile-jobs .profile-detail {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  .profile-still {
+    left: 26%;
+    mask-image: linear-gradient(to right, transparent, #0003 26%, #000 44%, #000);
+  }
+  .profile-still img { object-position: 51% 26%; }
+  .profile .profile-intro h1 { font-size: clamp(3.85rem, 7.7vw, 4.85rem); }
+  .profile-intro {
+    padding-block: 3.5rem;
+    max-width: 46%;
+  }
+  .profile-actions { column-gap: 1.15rem; }
+  .profile-bench article {
+    grid-template-columns: 1fr;
+    gap: 1.45rem;
+  }
+  .profile-bench figure {
+    max-width: 44rem;
+    width: 100%;
+  }
+}
+
+@container sobre (max-width: 45rem) {
+  .profile .profile-wrap { width: 89%; }
+  .profile .profile-story h2 { font-size: clamp(2.25rem, 9.5vw, 3.5rem); }
+  .profile-opening {
+    display: block;
+    min-height: 0;
+  }
+  .profile-still {
+    position: relative;
+    inset: auto;
+    mask-image: none;
+  }
+  .profile-still img { object-position: center 9%; }
+  .profile-still picture {
+    height: clamp(228px, 76vw, 384px);
+    mask-image: linear-gradient(#000 53%, transparent 100%);
+  }
+  .profile-intro {
+    padding: 0;
+    position: relative;
+    max-width: none;
+    margin-top: -40px;
+  }
+  .profile .profile-intro h1 {
+    font-size: clamp(3rem, 12.7vw, 5.3rem);
+    line-height: 1;
+  }
+  .profile-intro h1 br { display: none; }
+  .profile .profile-intro p {
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+  .profile-actions {
+    margin-top: 1.25rem;
+    column-gap: 1.2rem;
+  }
+  .profile .profile-download { padding: 0.82em 0.86em; }
+  .profile-bench { margin-top: 2rem; }
+  .profile-practice div, .profile-study dl { grid-template-columns: 1fr; }
+  .profile-practice dt { margin-bottom: 0.4rem; }
+  .profile .profile-jobs article {
+    grid-template-columns: 1fr;
+    gap: 0.38rem;
+    padding-block: 1.45rem;
+  }
+  .profile .profile-detail { margin-top: 0.75rem; }
+  .profile .profile-jobs article:has(figure) { grid-template-columns: 1fr 23%; }
+  .profile .profile-jobs picture { height: 7.5rem; }
+  .profile-selector {
+    margin: 0 0 1.25rem;
+    column-gap: clamp(0.85rem, 4.5vw, 2rem);
+  }
+  .profile-selector button {
+    font-size: 1rem;
+    padding: 0.9em 0 0.65em;
+  }
+  .profile-bench article { gap: 1rem; }
+  .profile-help { display: none; }
+  .profile-grip svg {
+    width: 37px;
+    height: 37px;
+    padding: 7px;
+  }
+  .profile-bench .profile-decision p { margin-top: 0.9em; }
+  .profile-bench .profile-decision .profile-link { margin-top: 0.7em; }
+  .profile-bench figure { max-width: none; }
+}
+
+@container sobre (max-width: 23rem) {
+  .profile :is(.profile-download, .profile-link, .profile-selector button) { font-size: 0.94rem; }
+  .profile .profile-download { padding-inline: 0.72em; }
+  .profile .profile-actions { column-gap: 1rem; }
+  .profile-selector { column-gap: 0.75rem; }
+  .profile .profile-jobs article:has(figure) { grid-template-columns: 1fr; }
+  .profile .profile-jobs figure {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .profile .profile-jobs picture {
+    height: auto;
+    max-width: 13rem;
+    margin-top: 1rem;
+  }
+}
+
+@container sobre (max-width: 19rem) {
+  .profile .profile-year { white-space: normal; }
+  .profile .profile-story h1 { font-size: clamp(1.9rem, 19vw, 2.6rem); }
+  .profile .profile-actions :is(a, .profile-download) {
+    padding-inline: 0;
+    min-width: 0;
+  }
+  .profile .profile-actions .profile-download {
+    padding: 0.7em 0.5em;
+    gap: 0.3em;
+  }
+  .profile .profile-selector {
+    align-items: start;
+    flex-direction: column;
+  }
+  .profile .profile-selector button {
+    font-size: 0.9rem;
+    min-height: 48px;
+    padding-block: 0.34em;
+  }
+  .profile .profile-story :is(h2, h3, .profile-study dt) {
+    font-size: clamp(1.32rem, 13vw, 1.9rem);
+  }
+}

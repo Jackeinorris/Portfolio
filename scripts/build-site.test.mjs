@@ -108,13 +108,14 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   assert.deepEqual(f.snapshot(), first);
 });
 
-for (const slug of ["aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
+for (const slug of ["about", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
   test(`versions the ${slug} stylesheet and script independently`, (t) => {
     const f = fixture(t);
-    const file = `projects/${slug}.html`;
+    const file = slug === "about" ? "about.html" : `projects/${slug}.html`;
+    const base = slug === "about" ? "" : "../";
     f.write(file, page.replace("Fixture</body>", [
-      `<link rel="stylesheet" href="../css/${slug}.css">`,
-      `<script defer src="../js/${slug}.js?v=antiga"></script></body>`,
+      `<link rel="stylesheet" href="${base}css/${slug}.css">`,
+      `<script defer src="${base}js/${slug}.js?v=antiga"></script></body>`,
     ].join("\n")));
     f.write(`css/${slug}.css`, ".intro {}");
     f.write(`js/${slug}.js`, "// primeira versão");

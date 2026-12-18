@@ -93,6 +93,8 @@
   <link rel="icon" type="image/png" href="assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css?v=6ffa560950">
+  <link rel="stylesheet" href="css/about.css?v=bfba0c4fa5">
+  <script defer src="js/about.js?v=594dd63f09"></script>
 </head>
 <body>
 
@@ -131,139 +133,305 @@
     <script defer src="/js/navigation.js?v=f76a575b3b"></script>
   </header>
 
-  <main class="about-page" id="conteudo">
+  <main id="conteudo" class="profile">
+    <div class="profile-story">
+      <section class="profile-opening" id="inicio">
+        <div class="profile-still">
+          <picture>
+            <source type="image/webp" srcset="/assets/images/optimized/foto-sobre.webp">
+            <img src="/assets/images/optimized/foto-sobre.jpg" width="1800" height="1013" alt="João com seu cachorro no sofá, atrás de uma mesa com livros e objetos de cinema." decoding="async" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="profile-wrap">
+          <div class="profile-intro">
+            <h1>Da câmera<br> ao <em>3D.</em></h1>
+            <p>
+              Sou João, artista 3D e estudante de cinema.
+              Em <a href="/projects/maquina-de-guerra#luz">Máquina de Guerra</a>, operei a <strong>Sony FX3</strong> com uma lente de cinema <strong>ZEISS de 50&nbsp;mm</strong>.
+              Em <a href="/projects/versao-brasileira">Versão Brasileira</a>, filmei as entrevistas e animei a câmera do trailer em 3D.
+            </p>
+            <div class="profile-actions">
+              <a class="profile-download" href="/assets/docs/curriculo-j-v-dias.pdf" download="Curriculo-J-V-Dias.pdf">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                <span>Baixar currículo <small>PDF</small></span>
+              </a>
+              <a class="profile-link" href="#contact">
+                Contato
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="profile-wrap">
+        <section class="profile-bench" id="habilidades" aria-label="Habilidades em prática">
+          <div class="profile-selector" role="group" aria-label="Técnica para explorar" hidden>
+            <button type="button" data-topic="cor" aria-pressed="true" aria-controls="estudo-cor">Cor</button>
+            <button type="button" data-topic="camera" aria-pressed="false" aria-controls="estudo-camera">Enquadramento</button>
+            <button type="button" data-topic="arte" aria-pressed="false" aria-controls="estudo-arte">Arte</button>
+          </div>
 
-    <div class="about-hero">
-      <div class="about-photo">
-        <picture>
-          <source srcset="assets/images/optimized/foto-sobre.webp" type="image/webp">
-          <img src="assets/images/optimized/foto-sobre.jpg" alt="J. V. Dias e seu cão em retrato editorial de estúdio, sentados em um sofá cercados por livros e objetos de cinema e cultura pop" decoding="async" width="1800" height="1013">
-        </picture>
+          <article data-panel="cor" id="estudo-cor" aria-labelledby="titulo-cor">
+            <figure>
+              <div class="profile-image" data-left="Antes" data-right="Depois">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/optimized/maquina-de-guerra-dia-depois.webp">
+                  <img src="/assets/images/optimized/maquina-de-guerra-dia-depois.jpg" width="1920" height="1080" alt="Abraço junto à janela com a cor final do clipe." decoding="async" loading="lazy">
+                </picture>
+                <div class="profile-layer">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/images/optimized/maquina-de-guerra-dia-antes.webp">
+                    <img src="/assets/images/optimized/maquina-de-guerra-dia-antes.jpg" width="1920" height="1080" alt="O mesmo plano antes da correção, com contraste mais baixo." decoding="async" loading="lazy">
+                  </picture>
+                </div>
+                <div class="profile-grip" hidden>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4"/>
+                  </svg>
+                </div>
+                <input type="range" min="0" max="100" value="42" aria-label="Comparar a cor antes e depois" hidden>
+              </div>
+              <figcaption hidden><span>Antes</span><span class="profile-help">Arraste para comparar</span><span>Depois</span></figcaption>
+            </figure>
+            <div class="profile-decision">
+              <h2 id="titulo-cor">Quando a luz muda</h2>
+              <p>
+                A luz da janela mudou ao longo da diária de <i>Máquina de Guerra</i>.
+                Tínhamos uma luz principal e um spot.
+                Passei três dias ajustando cor e exposição no DaVinci Resolve para que os planos gravados em horários diferentes parecessem contínuos.
+              </p>
+              <a class="profile-link" href="/projects/maquina-de-guerra#cor">
+                Ver o processo de cor
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article data-panel="camera" id="estudo-camera" aria-labelledby="titulo-camera">
+            <figure>
+              <div class="profile-image" data-left="Linhas de fuga" data-right="Plano">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/optimized/coelho-corredor.webp">
+                  <img src="/assets/images/optimized/coelho-corredor.jpg" width="1280" height="720" alt="Corredor comprido. Um rapaz espera ao lado do elevador." decoding="async" loading="lazy">
+                </picture>
+                <div class="profile-layer">
+                  <svg id="perspectiva" viewBox="0 0 1280 720" aria-hidden="true" fill="none">
+                    <g>
+                      <path d="M596 0V720" stroke-dasharray="8 9"/>
+                      <path d="M418 0 596 349"/>
+                      <path d="M782 0 596 349"/>
+                      <path d="M356 720 596 349"/>
+                      <path d="M802 720 596 349"/>
+                      <circle cx="596" cy="349" r="13"/>
+                    </g>
+                    <g class="ink">
+                      <path d="M596 0V720" stroke-dasharray="8 9"/>
+                      <path d="M418 0 596 349"/>
+                      <path d="M782 0 596 349"/>
+                      <path d="M356 720 596 349"/>
+                      <path d="M802 720 596 349"/>
+                      <circle cx="596" cy="349" r="13"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="profile-grip" hidden>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4"/>
+                  </svg>
+                </div>
+                <input type="range" min="0" max="100" value="78" aria-label="Revelar linhas de fuga sobre o plano" hidden>
+              </div>
+              <figcaption hidden><span>Linhas de fuga</span><span class="profile-help">Arraste para comparar</span><span>Plano</span></figcaption>
+            </figure>
+            <div class="profile-decision">
+              <h2 id="titulo-camera">O fundo do corredor</h2>
+              <p>
+                Estudei a simetria dos planos de Kubrick para a fotografia de <i>Coelho Vermelho</i>.
+                Enquadrei o corredor de modo que as linhas do teto e do piso levassem o olhar até o elevador.
+                Também cuidei da iluminação e da decupagem.
+              </p>
+              <a class="profile-link" href="/projects/coelho-vermelho#decupagem">
+                Ver a decupagem
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article data-panel="arte" id="estudo-arte" aria-labelledby="titulo-arte">
+            <figure>
+              <div class="profile-image" data-left="Soldados" data-right="Tabuleiro">
+                <picture>
+                  <source type="image/webp" srcset="/assets/images/optimized/maquina-de-guerra-tabuleiro.webp">
+                  <img src="/assets/images/optimized/maquina-de-guerra-tabuleiro.jpg" width="960" height="540" alt="Tabuleiro personalizado com os soldados e as peças coloridas." decoding="async" loading="lazy">
+                </picture>
+                <div class="profile-layer">
+                  <picture>
+                    <source type="image/webp" srcset="/assets/images/optimized/maquina-de-guerra-soldados.webp">
+                    <img src="/assets/images/optimized/maquina-de-guerra-soldados.jpg" width="960" height="540" alt="Detalhe dos soldados pintados nas cores dos personagens." decoding="async" loading="lazy">
+                  </picture>
+                </div>
+                <div class="profile-grip" hidden>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M8 8l-4 4 4 4m8-8 4 4-4 4"/>
+                  </svg>
+                </div>
+                <input type="range" min="0" max="100" value="52" aria-label="Alternar a vista dos soldados e do tabuleiro" hidden>
+              </div>
+              <figcaption hidden><span>Soldados</span><span class="profile-help">Arraste para comparar</span><span>Tabuleiro</span></figcaption>
+            </figure>
+            <div class="profile-decision">
+              <h2 id="titulo-arte">Um tabuleiro sem reflexos</h2>
+              <p>
+                Antes de imprimir o tabuleiro de <i>Máquina de Guerra</i>, pensei em como a luz bateria no papel.
+                Escolhi o papel opaco.
+                Pintei os soldados com as cores dos personagens e passei verniz nas peças.
+              </p>
+              <a class="profile-link" href="/projects/maquina-de-guerra#arte">
+                Ver a direção de arte
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+            </div>
+          </article>
+          <h2>Do set ao código</h2>
+          <dl class="profile-practice">
+            <div>
+              <dt>Operação de câmera</dt>
+              <dd>
+                Em <a href="/projects/maquina-de-guerra#ficha-tecnica">Máquina de Guerra</a>, gravei em 4K com a Sony FX3 em S-Log3 de 10 bits.
+                Usei a ZEISS Cine 50&nbsp;mm e a Sony FE 24-70&nbsp;mm GM II, com tripé e controle de foco.
+              </dd>
+            </div>
+            <div>
+              <dt>Fotografia e animação</dt>
+              <dd>
+                Para as <a href="/projects/versao-brasileira#o-documentario">entrevistas sobre dublagem</a>, planejei a fotografia e operei uma Sony a6400.
+                Na <a href="/projects/versao-brasileira#trailer-3d">sala do trailer</a>, construí o ambiente em torno da televisão de tubo e defini de onde vinha a luz.
+              </dd>
+            </div>
+            <div>
+              <dt>Arte 3D e efeitos</dt>
+              <dd>
+                Em <a href="/projects/vr-zen-garden">VR Zen Garden</a>, gerenciei a produção de arte 3D, da modelagem e texturização aos efeitos visuais que respondem aos movimentos do jogador.
+              </dd>
+            </div>
+            <div>
+              <dt>Programação</dt>
+              <dd>
+                Precisei gravar um vídeo-ensaio sozinho.
+                Programei o <a href="/teleprompter/">Teleprompter JVDias</a> em Python e criei um controle pelo celular para pausar a leitura e voltar no roteiro sem sair da frente da câmera.
+              </dd>
+            </div>
+            <div>
+              <dt>Interface e pesquisa</dt>
+              <dd>
+                Para o <a href="/mapa/">Museu da Ilusão</a>, projeto coletivo da faculdade, concebi o mapa de pré-cinema, desenhei a interface e desenvolvi a navegação.
+                Também apresentei o <a href="/mapa/#mapa/taumatropio">vídeo sobre o taumatrópio</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Ferramentas</dt>
+              <dd>DaVinci Resolve, Adobe Premiere, Maya, Cinema 4D, Substance Painter, Redshift, Unity, C# e Python.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="profile-jobs" id="experiencia" aria-labelledby="exp-title">
+          <h2 id="exp-title">Experiência</h2>
+
+          <article>
+            <div class="profile-employer">
+              <h3>Ana Maria Braga</h3>
+              <p>Assistente de Mídias</p>
+            </div>
+            <span class="profile-year">2025 a 2026</span>
+            <div class="profile-detail">
+              <p>
+                Planejei campanhas e coordenei equipes de mídia.
+                Nas cinco diárias de <a href="/projects/aprendi-vivendo">Aprendi Vivendo</a>, preparei o caminho da câmera, operei o monitor de direção e organizei as mídias.
+              </p>
+              <p>
+                Na campanha da <a href="/projects/ana-maria-friboi">Friboi Reserva</a>, trabalhei do esboço do roteiro à organização do set.
+                Para a <a href="/projects/ana-maria-braga">Frutap</a>, tratei a imagem e legendei o vídeo.
+              </p>
+            </div>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="/assets/images/optimized/friboi-monitor.webp">
+                <img src="/assets/images/optimized/friboi-monitor.jpg" width="1200" height="1600" alt="Monitor no set da campanha Friboi Reserva." decoding="async" loading="lazy">
+              </picture>
+            </figure>
+          </article>
+
+          <article>
+            <div class="profile-employer">
+              <h3>Digital Firewood</h3>
+              <p>Produtor</p>
+            </div>
+            <span class="profile-year">2024 a 2025</span>
+            <div class="profile-detail">
+              <p>
+                Divulguei <a href="/projects/breach-the-abyss">Breach the Abyss</a> e Electrifye.
+                Apresentei os jogos na CNE e na XP e representei a equipe diante de investidores e da imprensa.
+              </p>
+              <p>
+                Coordenei parcerias com publicadoras.
+                Na MIGS, em Montreal, fui o único representante do estúdio e iniciei conversas com possíveis parceiros.
+              </p>
+            </div>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="/assets/images/optimized/foto-perfil.webp">
+                <img src="/assets/images/optimized/foto-perfil.jpg" width="800" height="803" alt="João na MIGS em Montreal, em 2024." decoding="async" loading="lazy">
+              </picture>
+            </figure>
+          </article>
+
+          <article>
+            <div class="profile-employer">
+              <h3>Centennial College</h3>
+              <p>Peer Tutor</p>
+            </div>
+            <span class="profile-year">2023 a 2024</span>
+            <div class="profile-detail">
+              <p>
+                Em Toronto, acompanhei estudantes de desenvolvimento de jogos em sessões individuais.
+                Ajudei cada aluno a dividir a produção em etapas e a resolver problemas técnicos.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section class="profile-study" id="formacao" aria-labelledby="study-title">
+          <h2 id="study-title">Formação</h2>
+          <dl>
+            <div>
+              <dt>Cinema</dt>
+              <dd>Belas Artes, São Paulo</dd>
+              <dd>Em curso</dd>
+            </div>
+            <div>
+              <dt>Desenvolvimento de jogos</dt>
+              <dd>Centennial College, Toronto</dd>
+              <dd>Concluído</dd>
+            </div>
+          </dl>
+          <p>
+            Escrevo <a href="/ensaios/">ensaios sobre cinema</a> toda semana.
+            Em um deles, investigo <a href="/ensaios/o-que-separa-um-videoclipe-de-um-filme">o que aproxima um videoclipe de um videogame</a>.
+          </p>
+        </section>
       </div>
-      <div class="about-intro">
-        <h1 class="about-page-title">J. V. Dias</h1>
-        <p class="about-page-subtitle">Fotografia · Produção audiovisual · Arte 3D</p>
-        <p>
-          Sou João. Me formei em <a href="#formacao">desenvolvimento de jogos</a>
-          no Centennial College, em Toronto, onde também fui tutor. Hoje estudo
-          cinema na Belas Artes, em São Paulo.
-        </p>
-        <p>
-          No documentário <a href="/projects/versao-brasileira">Versão Brasileira</a>,
-          cuidei da fotografia e operei a câmera. Criei a
-          <a href="/projects/versao-brasileira#trailer-3d">sala em 3D do trailer</a>,
-          iluminei a cena e animei a câmera.
-        </p>
-        <div class="profile-links">
-          <a class="hero-action hero-action--primary" href="#contact">Entrar em contato <span aria-hidden="true">↓</span></a>
-          <a class="home-link" href="/#works">Ver projetos <span aria-hidden="true">→</span></a>
-        </div>
+    </div>
+
+    <section id="contact" class="contact-cta" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="home-label">Contato profissional</h2>
+      <a class="contact-email" href="mailto:joaodias@jvdias.com"><span>joaodias<wbr>@jvdias.com</span></a>
+      <div class="contact-actions">
+        <button type="button" class="home-link" data-copy-email hidden>Copiar e-mail</button>
+        <a class="home-link" href="https://www.linkedin.com/in/JvDiasM" target="_blank" rel="noopener noreferrer">LinkedIn <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
-    </div>
-
-    <div class="about-content">
-
-      <section class="about-section" aria-labelledby="experiencia">
-        <h2 class="about-heading" id="experiencia">Experiência</h2>
-
-        <div class="about-role">
-          <div class="about-role-header">
-            <span class="about-entry-title">Assistente de Mídias</span>
-            <span class="about-entry-year">2025 a 2026</span>
-          </div>
-          <span class="about-entry-place">Ana Maria Braga</span>
-          <p class="about-role-desc">
-            Planejei campanhas e coordenei equipes de mídia nas redes de Ana Maria Braga.
-            Nas cinco diárias da série <a href="/projects/aprendi-vivendo">Aprendi Vivendo</a>,
-            preparei o set, operei o monitor de direção e organizei as mídias.
-          </p>
-        </div>
-
-        <div class="about-role">
-          <div class="about-role-header">
-            <span class="about-entry-title">Produtor</span>
-            <span class="about-entry-year">2024 a 2025</span>
-          </div>
-          <span class="about-entry-place">Digital Firewood</span>
-          <p class="about-role-desc">
-            Trabalhei na divulgação de <a href="/projects/breach-the-abyss">Breach the Abyss</a>
-            e Electrifye. Coordenei parcerias com publicadoras, apresentei os jogos
-            em eventos como CNE e XP e representei a empresa diante de investidores e da imprensa.
-          </p>
-        </div>
-
-        <div class="about-role">
-          <div class="about-role-header">
-            <span class="about-entry-title">Peer Tutor</span>
-            <span class="about-entry-year">2023 a 2024</span>
-          </div>
-          <span class="about-entry-place">Centennial College · Toronto, Canadá</span>
-          <p class="about-role-desc">
-            Acompanhei projetos de estudantes de desenvolvimento de jogos em sessões
-            individuais. Ajudei cada aluno a organizar as etapas de produção e a
-            resolver problemas técnicos.
-          </p>
-        </div>
-
-      </section>
-
-      <section class="about-section" id="formacao" aria-labelledby="formacao-titulo">
-        <h2 class="about-heading" id="formacao-titulo">Formação</h2>
-        <div class="about-entry">
-          <span class="about-entry-title">Cinema</span>
-          <span class="about-entry-place">Belas Artes · São Paulo</span>
-          <span class="about-entry-year">Em curso</span>
-        </div>
-        <div class="about-entry">
-          <span class="about-entry-title">Desenvolvimento de jogos</span>
-          <span class="about-entry-place">Centennial College · Toronto, Canadá</span>
-          <span class="about-entry-year">Concluído</span>
-        </div>
-        <p>
-          Nos meus <a href="/ensaios/">ensaios semanais sobre cinema</a>,
-          também investigo <a href="/ensaios/o-que-separa-um-videoclipe-de-um-filme">o que aproxima um videoclipe de um videogame</a>.
-        </p>
-      </section>
-
-      <section class="about-section" aria-labelledby="habilidades">
-        <h2 class="about-heading" id="habilidades">Habilidades</h2>
-        <div class="about-skills">
-          <div class="about-skill-group">
-            <h3 class="about-skill-label">Direção de arte e cor</h3>
-            <p>Em <a href="/projects/maquina-de-guerra">Máquina de Guerra</a>, criei o tabuleiro e pintei os soldados com as cores dos personagens. Também operei a Sony FX3 e fiz o <a href="/projects/maquina-de-guerra#cor">color grading no DaVinci Resolve</a>.</p>
-          </div>
-          <div class="about-skill-group">
-            <h3 class="about-skill-label">Cinema e audiovisual</h3>
-            <p>Trabalhei na fotografia, na câmera, na iluminação e na decupagem de <a href="/projects/coelho-vermelho">Coelho Vermelho</a>. Também trabalho com edição e pós-produção. Na <a href="/projects/ana-maria-braga">campanha da Frutap</a>, tratei a imagem e legendei o vídeo.</p>
-          </div>
-          <div class="about-skill-group">
-            <h3 class="about-skill-label">3D e efeitos visuais</h3>
-            <p>Em <a href="/projects/vr-zen-garden">VR Zen Garden</a>, gerenciei o pipeline de arte 3D, da modelagem e texturização aos efeitos visuais. Também trabalho com iluminação, animação de câmera e renderização.</p>
-          </div>
-          <div class="about-skill-group">
-            <h3 class="about-skill-label">Desenvolvimento de software</h3>
-            <p>Programei o <a href="/teleprompter/">Teleprompter JVDias</a> em Python para gravar um vídeo-ensaio sozinho. Criei um controle pelo celular para pausar a leitura e voltar no roteiro sem sair da frente da câmera.</p>
-            <p>Para o Museu da Ilusão, um projeto coletivo da faculdade, concebi e desenvolvi o mapa interativo sobre pré-cinema. Desenhei a interface e apresentei o <a href="/mapa/#mapa/taumatropio">vídeo sobre o taumatrópio</a>.</p>
-          </div>
-          <div class="about-skill-group">
-            <h3 class="about-skill-label">Ferramentas</h3>
-            <p>DaVinci Resolve, Adobe Premiere, Maya, Cinema 4D, Substance Painter, Redshift, Unity e C#.</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-  <section id="contact" class="contact-cta" aria-labelledby="contact-title">
-    <h2 id="contact-title" class="home-label">Contato profissional</h2>
-    <a class="contact-email" href="mailto:joaodias@jvdias.com"><span>joaodias<wbr>@jvdias.com</span></a>
-    <div class="contact-actions">
-      <button type="button" class="home-link" data-copy-email hidden>Copiar e-mail</button>
-      <a class="home-link" href="https://www.linkedin.com/in/JvDiasM" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
-    <p class="copy-status" role="status"></p>
-  </section>
-
+      <p class="copy-status" role="status"></p>
+    </section>
   </main>
 
   <footer class="site-footer">
