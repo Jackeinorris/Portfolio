@@ -20,6 +20,20 @@
   font-display: swap;
 }
 
+/* Nas aberturas de Sobre e Friboi, as fontes locais mantêm as quebras de linha
+   próximas às de Inter e Cormorant enquanto os arquivos do site chegam. */
+@font-face {
+  font-family: "Inter Ajuste";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 106%;
+}
+
+@font-face {
+  font-family: "Cormorant Ajuste";
+  src: local("Times New Roman"), local("Liberation Serif"), local("Noto Serif");
+  size-adjust: 94%;
+}
+
 @font-face {
   font-family: "Libre Baskerville";
   src: url("../assets/fonts/libre-baskerville-latin.woff2") format("woff2");
@@ -1795,7 +1809,9 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   clip-path: inset(0 0 0 var(--split, 0%));
 }
 
-.grade-images input {
+/* Na abertura e na galeria, o controle cobre a imagem inteira. */
+:is(.split, .grade-images) input {
+  appearance: none;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1804,6 +1820,10 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   cursor: ew-resize;
   touch-action: pan-y pinch-zoom;
 }
+
+/* O cursor nativo largo encurta o percurso nas pontas, mesmo invisível. */
+:is(.split, .grade-images) input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
+:is(.split, .grade-images) input::-moz-range-thumb { border: 0; width: 1px; height: 44px; }
 
 .grade-images:has(input:focus-visible) {
   outline: 2px solid #efeae1;
@@ -1815,7 +1835,8 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   top: 0;
   bottom: 0;
   left: var(--split);
-  border-left: 2px solid #fff;
+  width: 2px;
+  background: #fff;
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 1px 3px rgba(0,0,0,.5));
@@ -1825,6 +1846,7 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   content: "↔";
   position: absolute;
   top: 76%;
+  left: 50%;
   transform: translate(-50%,-50%);
   display: grid;
   place-items: center;

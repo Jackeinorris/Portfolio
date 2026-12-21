@@ -28,6 +28,7 @@
   });
   selectStage(0);
   steps.hidden = false;
+  steps.removeAttribute("inert");
 
   const film = document.getElementById("filme");
   const gallery = document.getElementById("galeria");

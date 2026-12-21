@@ -151,6 +151,8 @@
 }
 
 .profile-intro {
+  --display: "Cormorant Garamond", "Cormorant Ajuste", Georgia, serif;
+  font-family: Inter, "Inter Ajuste", sans-serif;
   max-width: min(41%, 30rem);
   padding-block: 4.25rem;
 }
@@ -187,6 +189,12 @@
   gap: 0 clamp(1.5rem, 3vw, 3.1rem);
   flex-wrap: wrap;
   margin: 0 0 1.75rem;
+}
+
+/* A primeira imagem já começa abaixo da linha de controles. */
+.profile-selector[inert] { visibility: hidden; }
+@media (scripting: none) {
+  .profile-selector[inert] { display: none; }
 }
 
 .profile-selector button {
@@ -231,6 +239,9 @@
 }
 
 .profile-bench:not(.enhanced) article { margin-block: 2rem; }
+@media (scripting: enabled) {
+  .profile-bench:not(.enhanced) .profile-selector + article { margin-top: 0; }
+}
 .profile-bench figure { margin: 0; }
 .profile-image {
   width: 100%;

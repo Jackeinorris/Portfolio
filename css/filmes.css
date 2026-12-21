@@ -204,8 +204,11 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
 .decisions .jump:hover { color: var(--paper); }
 
 /* Comparação de cor na abertura do clipe. */
-.raw, .split input { position: absolute; inset: 0; }
-.raw { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.raw {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
 .blade {
   position: absolute;
   inset-block: 0;
@@ -230,19 +233,6 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
   display: grid;
   place-items: center;
 }
-
-.split input {
-  appearance: none;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y pinch-zoom;
-}
-
-/* O controle nativo cobre o quadro. Um cursor largo encurta o percurso nas pontas. */
-.split input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; }
-.split input::-moz-range-thumb { border: 0; width: 1px; height: 44px; }
 
 .left-caption, .right-caption {
   position: absolute;

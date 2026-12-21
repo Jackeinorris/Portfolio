@@ -6,6 +6,11 @@
   --body: clamp(1rem, 1.24vw, 1.18rem);
 }
 
+.reserva .opening, .reserva .journal {
+  --serif: "Cormorant Garamond", "Cormorant Ajuste", Georgia, serif;
+  font-family: Inter, "Inter Ajuste", Arial, sans-serif;
+}
+
 /* Claquete. O mosaico e o percurso empilhado usam a mesma coluna. */
 .contact {
   display: grid;
@@ -31,6 +36,10 @@
 
 @container film (width < 56rem) {
   .wide, .steps picture { display: none; }
+  .steps[inert] { visibility: hidden; }
+  @media (scripting: none) {
+    .steps[inert] { display: none; }
+  }
 }
 @container film (width < 30rem) {
   .steps button { font-size: .85rem; }
@@ -61,9 +70,14 @@
   .watch { flex: none; }
 
   .journal { border: 0; display: block; padding-top: clamp(1.8rem, 2.5vw, 3.4rem); }
-  /* Sem o seletor interativo, a primeira foto é a da equipe, com a legenda correspondente. */
-  .journal:has(.steps[hidden]) .wide { display: none; }
-  .journal:has(.steps:not([hidden])) :is(h2, .frame, .narrow) { display: none; }
+  /* As três fotos já compõem a página enquanto os controles são preparados. */
+  .journal :is(h2, .frame, .narrow) { display: none; }
+  @media (scripting: none) {
+    .journal :is(.steps, .wide) { display: none; }
+    .journal h2 { display: block; }
+    .journal .frame { display: flex; }
+    .journal .narrow { display: inline; }
+  }
   .steps { display: flex; gap: clamp(.65rem, 1.25vw, 1.5rem); }
   .steps button {
     display: grid;
@@ -90,7 +104,8 @@
   .gallery-link { flex: none; margin-top: 0; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .steps button { transition: flex-grow .36s cubic-bezier(.21, .84, .28, 1), color .18s; }
+    /* Só a troca de etapa deve animar as larguras, depois da primeira composição. */
+    .steps:not([inert]) button { transition: flex-grow .36s cubic-bezier(.21, .84, .28, 1), color .18s; }
   }
 }
 @container film (56rem <= width < 68rem) {

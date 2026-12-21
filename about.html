@@ -101,9 +101,11 @@
 
   <link rel="icon" type="image/png" href="assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=b1ee18d1db">
-  <link rel="stylesheet" href="css/about.css?v=bfba0c4fa5">
-  <script defer src="js/about.js?v=594dd63f09"></script>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=7f480b2993">
+  <link rel="stylesheet" href="css/about.css?v=54d16f4e88">
+  <script defer src="js/about.js?v=db84c9f4ca"></script>
 </head>
 <body>
 
@@ -174,7 +176,7 @@
       </section>
       <div class="profile-wrap">
         <section class="profile-bench" id="habilidades" aria-label="Habilidades em prática">
-          <div class="profile-selector" role="group" aria-label="Técnica para explorar" hidden>
+          <div class="profile-selector" role="group" aria-label="Técnica para explorar" inert>
             <button type="button" data-topic="cor" aria-pressed="true" aria-controls="estudo-cor">Cor</button>
             <button type="button" data-topic="camera" aria-pressed="false" aria-controls="estudo-camera">Enquadramento</button>
             <button type="button" data-topic="arte" aria-pressed="false" aria-controls="estudo-arte">Arte</button>
@@ -462,7 +464,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=8352466eed"></script>
+  <script src="js/main.js?v=35e1c601a0"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5111ddaf126b4d4da730a4847b7031a9"}'></script>
 </body>

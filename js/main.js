@@ -139,6 +139,7 @@ if (gradeViewer) {
   const divider = document.createElement("span");
   const note = gradeViewer.querySelector(".grade-note");
   slider.type = "range";
+  slider.step = "any";
   slider.value = "50";
   divider.className = "grade-divider";
   divider.setAttribute("aria-hidden", "true");
@@ -148,8 +149,9 @@ if (gradeViewer) {
 
   function updateGradeSplit() {
     const before = slider.valueAsNumber;
+    const percent = Math.round(before);
     slider.parentElement.style.setProperty("--split", before + "%");
-    slider.setAttribute("aria-valuetext", before + "% antes, " + (100 - before) + "% depois");
+    slider.setAttribute("aria-valuetext", percent + "% antes, " + (100 - percent) + "% depois");
     beforeButton.setAttribute("aria-pressed", String(before === 100));
     afterButton.setAttribute("aria-pressed", String(before === 0));
     divider.hidden = before === 0 || before === 100;

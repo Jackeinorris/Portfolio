@@ -61,7 +61,7 @@ function enableWorkshop(section) {
   // Sem script, os três estudos permanecem visíveis, com os controles ocultos.
   panels.forEach(enableComparison);
   show(buttons[0], false);
-  selector.hidden = false;
+  selector.removeAttribute("inert");
   section.classList.add("enhanced");
 }
 

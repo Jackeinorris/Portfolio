@@ -10,6 +10,8 @@ O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do b
 | Comando | Uso |
 | --- | --- |
 | `npm run serve` | Prévia rápida da pasta de trabalho na porta 3000, inclusive os estudos em `output/`. |
+| `npm run check:comparator` | Mede o arraste em Máquina de Guerra a 1280 e 1920 px. Testa abertura, galeria, ampliação, troca de cena, teclado e botões. Falha se o desvio chegar a 1 px. |
+| `npm run check:openings` | Mede o CLS de Sobre e Friboi em cinco aberturas sem cache a 360 e 1280 px. Inclui Friboi a 960 px. Alterna atrasos de fontes e controles e falha acima de 0,1. |
 | `npm run check:site` | Gera as páginas, monta o pacote da edição local, confere referências e grava `output/publicacao/local.json`. Dispensa acesso ao GitHub. |
 | `npm run preview` | Faz a mesma validação e abre a cópia isolada em [localhost:3001](http://localhost:3001/) com o Wrangler local. Reinicie o comando para incluir novas alterações. |
 | `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
@@ -26,6 +28,8 @@ As duas prévias usam a mesma lógica para intervalos de bytes e cache condicion
 | `npm run check:videos` | Calcula tamanho e SHA-256 dos cinco arquivos locais. |
 | `npm run check:videos -- ../Mapa` | Compara também os MP4 de `public/media/videos/` do projeto de origem. Substitua o caminho pelo checkout correto. |
 | `npm run check:videos -- ../Mapa --remote` | Compara ainda os objetos do R2 de produção, somente para leitura. Exige acesso ao bucket e lê os cinco arquivos, cerca de 103 MB nesta edição. O caminho do projeto é opcional. |
+
+Os testes do comparador e das aberturas usam Playwright Core com um navegador Chromium instalado. Para escolher o executável, defina `CHROME_PATH` antes de rodar o comando. Cada teste abre um servidor temporário e uma sessão sem janela, fecha os dois ao terminar e pode rodar sem o preview. Eles ficam separados de `npm test` para manter a publicação independente do navegador local.
 
 Para trocar um vídeo, confira as cópias do Mapa, do portfólio e do R2. `npm run build:map` verifica os arquivos locais antes de gerar as miniaturas. Use a comparação remota após atualizar o bucket. O deploy do portfólio inclui as cópias estáticas e o Worker. A atualização dos objetos no R2 é uma operação separada.
 

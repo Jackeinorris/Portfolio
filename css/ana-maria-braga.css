@@ -134,7 +134,7 @@ main button svg, .watch svg, .jump svg { flex: none; }
 [data-entry="2"] picture:last-child img { object-position: center 36%; }
 [data-entry="1"] img { object-position: center 43%; }
 #relato figcaption { margin-top: 1rem; color: #e6dfd6; max-width: 68ch; }
-.journal:has(.steps:not([hidden])) .stage-name {
+.journal:has(.steps:not([hidden], [inert])) .stage-name {
   position: absolute;
   width: 1px;
   height: 1px;
