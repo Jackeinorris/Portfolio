@@ -91,6 +91,7 @@ npm run deploy
 
 - `npm run build` é obrigatório após qualquer mudança em `ensaios/posts/`; também atualiza canonicals das páginas estáticas.
 - `npm run serve` abre a prévia em `http://localhost:3000` e simula URLs sem extensão.
+- Os [vídeos do Museu](BUILD.md#vídeos-do-museu) usam trechos do disco na porta 3000 e um R2 temporário na porta 3001. Antes de trocar um MP4, confira o inventário com `npm run check:videos`. A comparação com o R2 de produção requer a opção explícita `--remote` e só faz leitura.
 - `npm run check:site` valida o pacote da edição local. `npm run preview` serve esse pacote isolado na porta 3001, com o Worker local. Consulte [a conferência do pacote](BUILD.md#como-conferir-o-pacote) para os critérios de inclusão e a diferença entre a prévia e a publicação.
 - Imagens de produção devem ir para `assets/images/optimized/`, normalmente pelo comando `optimize-image`.
 - O currículo do Sobre usa a opção B, [Fotogramas](BUILD.md#currículo-fotogramas). O subtítulo é “Câmera, arte e pós-produção”. Preserve o crédito de direção de arte em Máquina de Guerra e a composição dos cinco cartazes de Aprendi Vivendo. A matriz portátil está no acervo privado, fora da árvore servida. O estudo original fica em `output/curriculo/`. O script legado `scripts/build-cv.py` gera a versão anterior.

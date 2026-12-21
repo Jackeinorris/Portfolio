@@ -6,9 +6,12 @@ import { readFile, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { verifyMapVideos } from "./map-videos.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.resolve(root, process.argv[2] || "../Mapa");
+// O Vite não copia public/. Compare os MP4 antes de regravar qualquer miniatura.
+await verifyMapVideos(root, { source });
 const fromMap = createRequire(path.join(source, "package.json"));
 const { build } = fromMap("vite");
 const react = fromMap("@vitejs/plugin-react").default;

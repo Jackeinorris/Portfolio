@@ -15,7 +15,21 @@ O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do b
 | `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
 | `npm run deploy` | Único comando de publicação. Repete essas verificações e envia o pacote conferido. |
 
-A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Ela usa um R2 local. Quando ele está vazio, os vídeos vêm das cópias estáticas. O teste de trechos no R2 de produção é uma verificação separada.
+A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Antes de abrir, o Wrangler copia os cinco vídeos para um R2 local descartável. Os arquivos de teste ficam fora de `dist/`. A porta 3000 continua disponível para testar no celular pela mesma rede.
+
+### Vídeos do Museu
+
+As duas prévias usam a mesma lógica para intervalos de bytes e cache condicional. Na porta 3000, o servidor lê os trechos do disco em fluxo e revalida a cópia a cada edição. Na porta 3001, o Worker usa o R2 local e os cabeçalhos de produção. Abra [Taumatrópio](http://localhost:3001/mapa/#mapa/taumatropio), inicie a reprodução, salte para o meio e amplie o vídeo. Ao voltar à ficha, a posição deve ser mantida.
+
+| Comando | Verificação |
+| --- | --- |
+| `npm run check:videos` | Calcula tamanho e SHA-256 dos cinco arquivos locais. |
+| `npm run check:videos -- ../Mapa` | Compara também os MP4 de `public/media/videos/` do projeto de origem. Substitua o caminho pelo checkout correto. |
+| `npm run check:videos -- ../Mapa --remote` | Compara ainda os objetos do R2 de produção, somente para leitura. Exige acesso ao bucket e lê os cinco arquivos, cerca de 103 MB nesta edição. O caminho do projeto é opcional. |
+
+Para trocar um vídeo, confira as cópias do Mapa, do portfólio e do R2. `npm run build:map` verifica os arquivos locais antes de gerar as miniaturas. Use a comparação remota após atualizar o bucket. O deploy do portfólio inclui as cópias estáticas e o Worker. A atualização dos objetos no R2 é uma operação separada.
+
+O inventário em `worker/video-files.mjs` limita as leituras do R2 aos nomes conhecidos em `/mapa/media/videos/`. Se o arquivo estiver ausente ou a leitura falhar antes do envio, o Worker tenta a cópia estática com o pedido original. Essa cópia pode devolver o arquivo completo. O evento `video-fallback` indica o arquivo, a etapa, o motivo e o status devolvido. Se a transferência já começou e o navegador sinalizar erro, o player permite tentar novamente a partir da posição salva.
 
 ### O que entra no pacote
 

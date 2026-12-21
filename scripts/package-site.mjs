@@ -7,15 +7,17 @@ import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkReferences } from "./check-references.mjs";
+import { videoBucket } from "./map-videos.mjs";
+import { VIDEO_FILES } from "../worker/video-files.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const RUNTIME = ["wrangler.jsonc", "worker/index.mjs", "worker/video-files.mjs"];
 const REQUIRED = [
   "_headers", "404.html", "index.html", "about.html", "robots.txt", "sitemap.xml",
   "ensaios/index.html", "ensaios/post.html", "ensaios/feed.xml",
   "teleprompter/index.html", "teleprompter/privacy.html",
   "assets/docs/curriculo-j-v-dias.pdf", "mapa/index.html", "mapa/entrada.js",
-  ...["fenaquistoscopio", "lanterna", "praxinoscopio", "taumatropio", "zootropio"]
-    .map(name => "mapa/media/videos/" + name + ".mp4"),
+  ...VIDEO_FILES.map(name => "mapa/media/videos/" + name),
 ];
 const PUBLIC = [
   /^google[a-f0-9]+\.html$/,
@@ -70,7 +72,7 @@ function stage(root, dir, commit) {
     if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(commit)) throw new Error("Commit inválido.");
     git(["read-tree", commit]);
   }
-  const config = ["wrangler.jsonc", "worker/index.mjs", ".assetsignore"];
+  const config = [...RUNTIME, ".assetsignore"];
   // No Windows, o Git pode materializar um link simbólico como arquivo de texto.
   const candidates = [];
   for (const record of list("--stage")) {
@@ -112,7 +114,7 @@ export function withSitePackage(root, commit, fn) {
   try {
     const files = stage(root, dir, commit);
     const dist = path.join(dir, "dist");
-    const runtime = ["wrangler.jsonc", "worker/index.mjs"].map(file => describe(dir, file));
+    const runtime = RUNTIME.map(file => describe(dir, file));
     const config = JSON.parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, ""));
     if (config.assets?.directory !== "./dist" || config.main !== "worker/index.mjs") {
       throw new Error("Confira a pasta de ativos e o Worker no wrangler.jsonc.");
@@ -120,7 +122,7 @@ export function withSitePackage(root, commit, fn) {
     const manifest = { commit, runtime, files: files.map(file => describe(dist, file)) };
     const { errors, count } = checkReferences(dist, files);
     if (errors.length) throw new Error("Referências inválidas no pacote:\n" + errors.join("\n"));
-    return fn({ dir, dist, manifest, count });
+    return fn({ dir, dist, manifest, count, config });
   } finally {
     if (path.dirname(dir) === temp && path.basename(dir).startsWith("portfolio-site-")) {
       fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
@@ -145,13 +147,22 @@ export function runWrangler(dir, args) {
   if (result.status !== 0) throw new Error("O Wrangler não concluiu a operação.");
 }
 
+// O estado do R2 fica ao lado de dist, dentro da pasta descartável desta prévia.
+export function previewPackage({ dir, dist, config }, run = runWrangler) {
+  const bucket = videoBucket(config);
+  const local = ["--local", "--persist-to", path.join(dir, "preview-state")];
+  for (const name of VIDEO_FILES) {
+    run(dir, ["r2", "object", "put", bucket + "/" + name, ...local,
+      "--file", path.join(dist, "mapa/media/videos", name), "--content-type", "video/mp4"]);
+  }
+  run(dir, ["dev", ...local, "--ip", "127.0.0.1", "--port", "3001", "--show-interactive-dev-session=false"]);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     withSitePackage(ROOT, null, pkg => {
       saveManifest(pkg);
-      if (process.argv.includes("--preview")) {
-        runWrangler(pkg.dir, ["dev", "--local", "--ip", "127.0.0.1", "--port", "3001", "--show-interactive-dev-session=false"]);
-      }
+      if (process.argv.includes("--preview")) previewPackage(pkg);
     });
   } catch (error) {
     console.error(error.message);

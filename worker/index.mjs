@@ -1,73 +1,106 @@
-// Worker do portfólio. Só é executado para /mapa/media/videos/* (ver "run_worker_first" em wrangler.jsonc);
-// todo o resto do site continua saindo direto dos arquivos estáticos.
-//
-// Por quê: os arquivos estáticos do Worker não respondem a pedidos de trecho (Range) quando o vídeo não
-// está no cache da Cloudflare, e o Chrome, o Edge e o Android então tratam o vídeo como não navegável
-// (não dá para avançar). O R2 entrega trechos sempre, com ou sem cache (B-004 do Museu da Ilusão).
-//
-// Se o vídeo não estiver no bucket, a resposta cai na cópia estática, como antes.
+// A cópia estática pode ignorar Range quando o vídeo ainda não está no cache.
+// Preferimos o R2 para permitir saltos inclusive no primeiro acesso (B-004 do Museu).
+import { VIDEO_FILES } from "./video-files.mjs";
 
 const VIDEO_PREFIX = "/mapa/media/videos/";
-const VIDEO_NAME = /^[a-z0-9-]+\.mp4$/;
 const ONE_DAY = 86400;
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const key = pathname.startsWith(VIDEO_PREFIX) ? pathname.slice(VIDEO_PREFIX.length) : "";
-    if (env.MAPA_VIDEOS && VIDEO_NAME.test(key) && (request.method === "GET" || request.method === "HEAD")) {
-      const response = await serveVideo(request, env.MAPA_VIDEOS, key);
-      if (response) return response;
+    if (!VIDEO_FILES.includes(key) || !["GET", "HEAD"].includes(request.method)) {
+      return env.ASSETS.fetch(request);
     }
-    return env.ASSETS.fetch(request);
+    const fallback = (stage, reason) => staticVideo(request, env.ASSETS, key, stage, reason);
+    if (!env.MAPA_VIDEOS) return fallback("binding", "missing");
+    return serveVideo(request, env.MAPA_VIDEOS, key, fallback);
   },
 };
 
-export async function serveVideo(request, bucket, key) {
-  const meta = await bucket.head(key);
-  if (!meta) return null;
+async function staticVideo(request, assets, video, stage, reason) {
+  let response;
+  try {
+    response = await assets.fetch(request);
+    if (response.status >= 500) {
+      await response.body?.cancel();
+      response = null;
+    }
+  } catch {
+    response = null;
+  }
+  // Registra só o nome conhecido e o desfecho. Nunca a URL, os cabeçalhos ou a exceção.
+  console.warn({ event: "video-fallback", video, stage, reason, status: response?.status ?? 503 });
+  return response ?? new Response(null, {
+    status: 503, headers: { "cache-control": "no-store", "retry-after": "5" },
+  });
+}
 
-  const size = meta.size;
+// A contingência só pode começar antes do envio. Se um fluxo já aberto falhar,
+// o player do Museu oferece nova tentativa na posição em que a reprodução parou.
+export async function serveVideo(request, bucket, key, fallback = () => null) {
+  let stage = "get";
+  try {
+    if (request.method === "GET" && !request.headers.has("range") && !request.headers.has("if-none-match")) {
+      const object = await bucket.get(key);
+      if (!object) return fallback(stage, "missing");
+      return new Response(object.body, videoPlan(request, object));
+    }
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      stage = "head";
+      const meta = await bucket.head(key);
+      if (!meta) return fallback(stage, "missing");
+      const plan = videoPlan(request, meta);
+      if (request.method === "HEAD" || plan.status === 304 || plan.status === 416) {
+        return new Response(null, plan);
+      }
+
+      stage = "get";
+      const options = { onlyIf: { etagMatches: meta.etag } };
+      const { range } = plan;
+      if (range) options.range = { offset: range.start, length: range.end - range.start + 1 };
+      const object = await bucket.get(key, options);
+      if (!object) return fallback(stage, "missing");
+      // Em caso de troca, R2 pode devolver só metadados. Recalcule inclusive
+      // If-Range e o fim do intervalo com a versão nova, no máximo uma vez.
+      if (!object.body || object.httpEtag !== meta.httpEtag || object.size !== meta.size ||
+          object.version !== meta.version) {
+        await object.body?.cancel();
+        continue;
+      }
+      return new Response(object.body, plan);
+    }
+    return fallback(stage, "changed");
+  } catch {
+    return fallback(stage, "unavailable");
+  }
+}
+
+// Mesmas decisões de cache e intervalo no Worker e no servidor local.
+export function videoPlan(request, meta) {
+  const { size, httpEtag } = meta;
   const headers = new Headers();
   meta.writeHttpMetadata(headers);
   headers.set("content-type", "video/mp4");
   headers.set("accept-ranges", "bytes");
-  headers.set("etag", meta.httpEtag);
+  headers.set("etag", httpEtag);
   headers.set("cache-control", `public, max-age=${ONE_DAY}`);
   headers.set("x-content-type-options", "nosniff");
 
-  if (etagMatches(request.headers.get("if-none-match"), meta.httpEtag)) {
-    return new Response(null, { status: 304, headers });
+  if (etagMatches(request.headers.get("if-none-match"), httpEtag)) {
+    return { status: 304, headers, range: null };
   }
-
-  // If-Range: só honra o trecho se o validador ainda corresponde ao arquivo; caso contrário, arquivo inteiro.
   const ifRange = request.headers.get("if-range");
-  const rangeAllowed = !ifRange || ifRange === meta.httpEtag;
-  const range = rangeAllowed ? parseRange(request.headers.get("range"), size) : null;
-
+  const allowed = request.method === "GET" && (!ifRange || ifRange === httpEtag);
+  const range = allowed ? parseRange(request.headers.get("range"), size) : null;
   if (range === "unsatisfiable") {
     headers.set("content-range", `bytes */${size}`);
-    return new Response(null, { status: 416, headers });
+    return { status: 416, headers, range: null };
   }
-
-  if (request.method === "HEAD") {
-    headers.set("content-length", String(size));
-    return new Response(null, { status: 200, headers });
-  }
-
-  if (!range) {
-    const object = await bucket.get(key);
-    if (!object) return null;
-    headers.set("content-length", String(size));
-    return new Response(object.body, { status: 200, headers });
-  }
-
-  const length = range.end - range.start + 1;
-  const object = await bucket.get(key, { range: { offset: range.start, length } });
-  if (!object) return null;
-  headers.set("content-range", `bytes ${range.start}-${range.end}/${size}`);
-  headers.set("content-length", String(length));
-  return new Response(object.body, { status: 206, headers });
+  if (range) headers.set("content-range", `bytes ${range.start}-${range.end}/${size}`);
+  headers.set("content-length", String(range ? range.end - range.start + 1 : size));
+  return { status: range ? 206 : 200, headers, range };
 }
 
 // Interpreta um único intervalo "bytes=início-fim". Retorna null quando o cabeçalho deve ser ignorado

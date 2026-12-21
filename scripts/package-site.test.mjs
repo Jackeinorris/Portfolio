@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { isPublic, withSitePackage } from "./package-site.mjs";
+import { isPublic, previewPackage, withSitePackage } from "./package-site.mjs";
 
 function fixture(t) {
   const temp = fs.realpathSync(os.tmpdir());
@@ -27,7 +27,7 @@ function fixture(t) {
     "ensaios/index.html", "ensaios/feed.xml", "ensaios/post.html", "assets/docs/curriculo-j-v-dias.pdf",
     "mapa/index.html", "mapa/entrada.js", "teleprompter/index.html", "teleprompter/privacy.html",
     "assets/images/Carlota.jpg", "css/privado.css", "css/tema novo.css", "docs/BUILD.md", "output/teste.html",
-    "worker/index.mjs", "js/pagina.js", "ensaios/posts/ensaio.md"]) write(file, "arquivo\n");
+    "worker/index.mjs", "worker/video-files.mjs", "js/pagina.js", "ensaios/posts/ensaio.md"]) write(file, "arquivo\n");
   for (const name of ["lanterna", "fenaquistoscopio", "praxinoscopio", "taumatropio", "zootropio"]) {
     write("mapa/media/videos/" + name + ".mp4", Buffer.from([10, 13, 10, 0, 255]));
   }
@@ -101,6 +101,27 @@ test("recusa links simbólicos rastreados, inclusive em checkouts que os materia
   assert.throws(() => withSitePackage(root, commit, () => assert.fail("Não deve enviar")), /índice Git: js\/atalho\.js/);
 });
 
+test("a prévia popula os cinco objetos só no R2 descartável que serve o Worker", () => {
+  const dir = path.resolve("preview-test");
+  const dist = path.join(dir, "dist");
+  const config = { r2_buckets: [{ binding: "MAPA_VIDEOS", bucket_name: "teste" }] };
+  const commands = [];
+  previewPackage({ dir, dist, config }, (cwd, args) => {
+    assert.equal(cwd, dir);
+    assert.ok(args.includes("--local"));
+    assert.ok(!args.includes("--remote"));
+    assert.equal(args[args.indexOf("--persist-to") + 1], path.join(dir, "preview-state"));
+    commands.push(args);
+  });
+  assert.equal(commands.pop()[0], "dev");
+  assert.equal(new Set(commands.map(args => args[3])).size, 5);
+  for (const args of commands) {
+    assert.deepEqual(args.slice(0, 3), ["r2", "object", "put"]);
+    assert.match(args[3], /^teste\/[a-z0-9-]+\.mp4$/);
+    assert.equal(args[args.indexOf("--file") + 1], path.join(dist, "mapa/media/videos", path.basename(args[3])));
+  }
+});
+
 test("o pacote isolado do site inclui as páginas e a configuração do Worker", () => {
   const root = fileURLToPath(new URL("../", import.meta.url));
   withSitePackage(root, null, ({ manifest, count, dist }) => {
@@ -110,7 +131,7 @@ test("o pacote isolado do site inclui as páginas e a configuração do Worker",
     }
     assert.ok(!fs.existsSync(path.join(dist, "output")));
     assert.ok(!fs.existsSync(path.join(dist, "worker")));
-    assert.equal(manifest.runtime.length, 2);
+    assert.deepEqual(manifest.runtime.map(f => f.path), ["wrangler.jsonc", "worker/index.mjs", "worker/video-files.mjs"]);
     // Protege também as páginas fora do sitemap, como o redirecionador antigo.
     const hashes = new Map(manifest.files.map(f => ["/" + f.path, f.sha256.slice(0, 10)]));
     for (const file of manifest.files.filter(f => f.path.endsWith(".html"))) {
