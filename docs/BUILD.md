@@ -12,12 +12,22 @@ O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do b
 | `npm run serve` | Prévia rápida da pasta de trabalho na porta 3000, inclusive os estudos em `output/`. |
 | `npm run check:comparator` | Mede o arraste em Máquina de Guerra a 1280 e 1920 px. Testa abertura, galeria, ampliação, troca de cena, teclado e botões. Falha se o desvio chegar a 1 px. |
 | `npm run check:openings` | Mede o CLS de Sobre e Friboi em cinco aberturas sem cache a 360 e 1280 px. Inclui Friboi a 960 px. Alterna atrasos de fontes e controles e falha acima de 0,1. |
+| `npm run check:navigation` | Percorre a home, dois projetos, Sobre, contatos, currículo, ensaios e Museu. Usa toque emulado a 360 e 768 px e mouse e teclado a 1280 px. |
+| `npm run check:browser` | Executa em sequência navegação, comparador e estabilidade das aberturas. |
 | `npm run check:site` | Gera as páginas, monta o pacote da edição local, confere referências e grava `output/publicacao/local.json`. Dispensa acesso ao GitHub. |
 | `npm run preview` | Faz a mesma validação e abre a cópia isolada em [localhost:3001](http://localhost:3001/) com o Wrangler local. Reinicie o comando para incluir novas alterações. |
 | `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
 | `npm run deploy` | Único comando de publicação. Repete essas verificações e envia o pacote conferido. |
 
 A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Antes de abrir, o Wrangler copia os cinco vídeos para um R2 local descartável. Os arquivos de teste ficam fora de `dist/`. A porta 3000 continua disponível para testar no celular pela mesma rede.
+
+### Testes de navegador
+
+Em uma cópia limpa, use Node 24, Git e um navegador da família Chromium. Execute `npm ci`, `npm test`, `npm run check:site` e `npm run check:browser`. Para escolher o executável do navegador, defina `CHROME_PATH` antes de rodar o comando. A prévia local pode ficar fechada.
+
+Cada roteiro usa Playwright Core, abre um servidor local em porta livre e uma sessão sem janela. Fecha ambos mesmo em caso de falha. As páginas usam o servidor de desenvolvimento com a rede externa bloqueada. Navegação e comparador usam a preferência de movimento reduzido. O teste de aberturas mantém as animações. A navegação simula cópia e compartilhamento, confere os dados enviados a essas APIs e compara o PDF baixado com o arquivo do repositório. Ainda é necessário conferir as transições entre páginas, os gestos, o leitor de tela e o menu de compartilhamento em aparelho real.
+
+O [fluxo de navegação](../.github/workflows/navegacao.yml) usa o Chrome do ambiente Ubuntu do GitHub Actions. Roda em envios à `master` e à branch de validação `codex/testes-navegacao` e em pull requests para `master`. Também verifica se a geração deixou arquivos alterados ou novos. Tem permissão de leitura, dispensa credenciais da Cloudflare e não publica. Os testes de navegador ficam separados de `npm test` para manter o deploy independente do navegador local.
 
 ### Vídeos do Museu
 
@@ -28,8 +38,6 @@ As duas prévias usam a mesma lógica para intervalos de bytes e cache condicion
 | `npm run check:videos` | Calcula tamanho e SHA-256 dos cinco arquivos locais. |
 | `npm run check:videos -- ../Mapa` | Compara também os MP4 de `public/media/videos/` do projeto de origem. Substitua o caminho pelo checkout correto. |
 | `npm run check:videos -- ../Mapa --remote` | Compara ainda os objetos do R2 de produção, somente para leitura. Exige acesso ao bucket e lê os cinco arquivos, cerca de 103 MB nesta edição. O caminho do projeto é opcional. |
-
-Os testes do comparador e das aberturas usam Playwright Core com um navegador Chromium instalado. Para escolher o executável, defina `CHROME_PATH` antes de rodar o comando. Cada teste abre um servidor temporário e uma sessão sem janela, fecha os dois ao terminar e pode rodar sem o preview. Eles ficam separados de `npm test` para manter a publicação independente do navegador local.
 
 Para trocar um vídeo, confira as cópias do Mapa, do portfólio e do R2. `npm run build:map` verifica os arquivos locais antes de gerar as miniaturas. Use a comparação remota após atualizar o bucket. O deploy do portfólio inclui as cópias estáticas e o Worker. A atualização dos objetos no R2 é uma operação separada.
 

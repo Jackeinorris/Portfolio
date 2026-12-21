@@ -1,0 +1,42 @@
+name: Navegação do portfólio
+
+on:
+  push:
+    branches: [master, codex/testes-navegacao]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  navegador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Conferir pacote e páginas geradas
+        run: |
+          npm run check:site
+          git status --short
+          test -z "$(git status --porcelain)"
+      - name: Verificar navegador do ambiente
+        run: '"$CHROME_PATH" --version'
+      - run: npm run check:navigation
+      - run: npm run check:comparator
+      - run: npm run check:openings

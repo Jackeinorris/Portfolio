@@ -26,7 +26,11 @@ export async function withBrowserPreview(check) {
     async function newPage(options = {}) {
       const page = await browser.newPage({ baseURL: origin, ...options });
       page.setDefaultTimeout(8000);
-      page.on("pageerror", error => errors.push(error.message));
+      page.on("pageerror", error => {
+        const report = `${new URL(page.url()).pathname} • ${error.name} • ${error.message}`;
+        console.error(report);
+        errors.push(report);
+      });
       await page.route("**/*", route =>
         route.request().url().startsWith(origin + "/") ? route.continue() : route.abort());
       return page;
