@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
 import { withBrowserPreview } from "./browser-preview.mjs";
 
 // O site só pode enviar dados ao registro desta página de teste.
@@ -31,6 +32,20 @@ async function headerLink(page, activate, path) {
   await page.waitForURL(path);
 }
 
+// A folha externa pode chegar depois de o navegador decidir se anima a entrada.
+async function enterAbout(page, activate, expectMotion) {
+  let delayed = false;
+  await page.route(/\/css\/styles\.css(?:\?|$)/, async route => {
+    await wait(140);
+    delayed = true;
+    return route.fallback();
+  }, { times: 1 });
+  await headerLink(page, activate, "/about");
+  assert.ok(delayed, "O teste deve atrasar a folha de estilos do Sobre.");
+  await page.waitForFunction(() => typeof window.aboutTransition === "boolean");
+  assert.equal(await page.evaluate(() => window.aboutTransition), expectMotion, "Transição de entrada do Sobre");
+}
+
 async function checkContact(page, activate) {
   const email = page.locator('#contact .contact-email[href^="mailto:"]');
   await email.waitFor();
@@ -59,7 +74,7 @@ async function portfolio(page, activate, touch) {
   await checkContact(page, activate);
   console.log("Projetos, compartilhamento e contato pela home • OK");
 
-  await headerLink(page, activate, "/about");
+  await enterAbout(page, activate, false);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     activate(page.locator(".profile-download")),
@@ -134,16 +149,32 @@ async function essays(page, activate, touch) {
 
 async function museum(page, activate) {
   await page.goto("/");
+  const count = Number(await page.locator("#museu [data-museum-count]").textContent());
+  assert.ok(Number.isInteger(count) && count > 0);
   await activate(page.locator("#museu .museum-link"));
   await page.waitForURL(url => url.pathname === "/mapa/");
-  await page.locator(".map-node[data-piece]").first().waitFor();
+  const pieces = page.locator(".map-node[data-piece]");
+  await pieces.first().waitFor();
+  assert.equal(await pieces.count(), count, "Contagem de fichas na home");
+  for (const key of ['property="og:description"', 'name="twitter:description"']) {
+    const description = await page.locator(`meta[${key}]`).getAttribute("content");
+    assert.ok(description.includes(count + " fichas"), key);
+  }
+  // Uma recarga deve abrir a ficha sem depender de uma escolha na sessão anterior.
+  await page.goto("/mapa/#mapa/taumatropio");
+  await page.reload();
+  await page.getByRole("heading", { name: "Taumatrópio", exact: true }).first().waitFor();
+  assert.equal(await page.locator("a.portfolio-return").count(), 0);
+  await activate(page.locator("button.back-to-map"));
+  await page.waitForURL("/mapa/#mapa");
+  await pieces.first().waitFor();
   await activate(page.locator("a.portfolio-return"));
   await page.waitForURL("/#museu");
   await page.waitForFunction(() => {
     const { top, bottom } = document.getElementById("museu").getBoundingClientRect();
     return top < innerHeight && bottom > 0;
   });
-  console.log("Entrada no Museu e retorno à seção de origem • OK");
+  console.log("Museu, contagem, ficha por link direto e retorno à seção de origem • OK");
 }
 
 await withBrowserPreview(async newPage => {
@@ -155,9 +186,23 @@ await withBrowserPreview(async newPage => {
     const activate = locator => touch ? locator.tap() : locator.click();
     try {
       await page.addInitScript(captureActions);
+      await page.addInitScript(() => {
+        if (location.pathname !== "/about") return;
+        addEventListener("pagereveal", async ({ viewTransition }) => {
+          if (viewTransition) {
+            await viewTransition.ready;
+            await viewTransition.finished;
+          }
+          window.aboutTransition = !!viewTransition;
+        }, { once: true });
+      });
       await portfolio(page, activate, touch);
       await essays(page, activate, touch);
       await museum(page, activate);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto("/");
+      await enterAbout(page, activate, true);
+      console.log("Entrada no Sobre com CSS atrasado, com e sem movimento reduzido • OK");
     } finally {
       await page.close();
     }

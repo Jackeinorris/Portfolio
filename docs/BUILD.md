@@ -25,9 +25,21 @@ A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. A
 
 Em uma cópia limpa, use Node 24, Git e um navegador da família Chromium. Execute `npm ci`, `npm test`, `npm run check:site` e `npm run check:browser`. Para escolher o executável do navegador, defina `CHROME_PATH` antes de rodar o comando. A prévia local pode ficar fechada.
 
-Cada roteiro usa Playwright Core, abre um servidor local em porta livre e uma sessão sem janela. Fecha ambos mesmo em caso de falha. As páginas usam o servidor de desenvolvimento com a rede externa bloqueada. Navegação e comparador usam a preferência de movimento reduzido. O teste de aberturas mantém as animações. A navegação simula cópia e compartilhamento, confere os dados enviados a essas APIs e compara o PDF baixado com o arquivo do repositório. Ainda é necessário conferir as transições entre páginas, os gestos, o leitor de tela e o menu de compartilhamento em aparelho real.
+Cada roteiro usa Playwright Core, abre um servidor local em porta livre e uma sessão sem janela. Fecha ambos mesmo em caso de falha. As páginas usam o servidor de desenvolvimento com a rede externa bloqueada. Navegação e comparador usam movimento reduzido. A entrada do Sobre é testada nas duas preferências de movimento com o CSS atrasado em 140 ms. A medição de estabilidade mantém as animações.
+
+A navegação simula cópia e compartilhamento, confere os dados enviados a essas APIs e compara o PDF baixado com o arquivo do repositório. Verifica a contagem de fichas do Museu, recarrega o link do Taumatrópio e volta ao mapa e à seção de origem. Gestos, leitor de tela e menu de compartilhamento precisam de conferência em aparelho real.
 
 O [fluxo de navegação](../.github/workflows/navegacao.yml) usa o Chrome do ambiente Ubuntu do GitHub Actions. Roda em envios à `master` e à branch de validação `codex/testes-navegacao` e em pull requests para `master`. Também verifica se a geração deixou arquivos alterados ou novos. Tem permissão de leitura, dispensa credenciais da Cloudflare e não publica. Os testes de navegador ficam separados de `npm test` para manter o deploy independente do navegador local.
+
+### Atualizar o Museu
+
+O build do portfólio, os testes públicos e o deploy usam a edição compilada em `mapa/`. Só a importação exige uma cópia de confiança do repositório privado do Atlas com a interface `scripts/portfolio.mjs` (versão 1). O importador executa código dessa cópia. Use Node 24 e instale as dependências dos dois projetos com `npm ci`.
+
+1. Na origem, rode `npm test` e `npm run build` para validar a edição acadêmica. Mantenha `public/media/` e `mapa/media/` iguais. Ao mudar o catálogo de vídeos, atualize também o inventário do Worker.
+2. No portfólio, rode `npm run build:map -- <pasta-do-Atlas>`. O caminho explícito tem precedência sobre `MAPA_SOURCE` e sobre o padrão `../Mapa`. O Atlas informa fichas, mídias aprovadas e larguras. O Vite recebe as miniaturas, as imagens de leitura, o CSS e o destino de retorno como opções. A quantidade de fichas atualiza a home e os metadados sociais juntos.
+3. Repita a importação e espere zero alterações. Confira o diff da home, da entrada, dos arquivos com hash e das imagens. Rode `npm test`, `npm run check:site` e `npm run check:browser`. Abra a ficha por link direto e confira a volta ao mapa e à home em `npm run preview`.
+
+O importador compara os originais, monta a saída em `tmp/` e confere módulos e referências antes de substituir os arquivos locais. Durante a instalação mantém uma cópia de cada arquivo substituído. Em caso de erro tenta restaurá-los. Se a restauração falhar, preserve a pasta indicada no erro, confira o diff e recupere os arquivos pendentes de `anterior/` antes de tentar novamente. Evite importar e publicar ao mesmo tempo.
 
 ### Vídeos do Museu
 

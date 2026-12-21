@@ -542,11 +542,10 @@ ${group(essays, teleprompter, museumShort, about)}
   </header>`;
 }
 
-// Somente o cabeçalho principal das páginas escritas à mão é compartilhado.
-// Mantém o restante do HTML e as quebras de linha do checkout.
+// Compartilha o cabeçalho e antecipa a transição sem alterar as quebras do checkout.
 function withNavigation(html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
-  if (section === "projects" && !html.includes("@view-transition")) {
+  if ((section === "projects" || section === "about") && !html.includes("@view-transition")) {
     html = html.replace(/^([ \t]*)(?=<link rel="stylesheet")/m, (_, indent) =>
       indent + NAV_TRANSITION + newline + indent);
   }

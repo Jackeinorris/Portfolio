@@ -642,13 +642,14 @@ test("index with zero or one published essay has no empty archive or inactive fi
   }
 });
 
-test("projects, list and essays opt into navigation transitions before external CSS, respecting reduced motion", (t) => {
+test("about, projects, list and essays opt into navigation transitions before external CSS, respecting reduced motion", (t) => {
   const f = fixture(t);
+  f.write("about.html", page.replace("</head>", '\n  <link rel="stylesheet" href="css/styles.css">\n</head>'));
   f.write("projects/example.html", page.replace("</head>", '\r\n  <link rel="stylesheet" href="../css/styles.css">\r\n</head>'));
   f.build();
   f.build();
-  for (const file of ["projects/example.html", "ensaios/index.html", "ensaios/first.html", "ensaios/second.html"]) {
-    assert.equal(f.read(file).match(/@view-transition/g)?.length, 1);
+  for (const file of ["about.html", "projects/example.html", "ensaios/index.html", "ensaios/first.html", "ensaios/second.html"]) {
+    assert.equal(f.read(file).match(/@view-transition/g)?.length, 1, file);
     const head = f.read(file).split('<link rel="stylesheet"')[0];
     assert.match(head, /@media \(prefers-reduced-motion: no-preference\) \{ @view-transition \{ navigation: auto;/);
   }

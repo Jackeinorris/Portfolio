@@ -53,7 +53,7 @@ function scanMarkup(text, ids, add) {
 
 // O manifesto, e não o disco do desenvolvedor, decide o que está disponível.
 // A comparação exata também detecta diferenças de maiúsculas no Windows.
-export function checkReferences(root, files) {
+export function checkReferences(root, files, scan = () => true) {
   const targets = new Map();
   const anchors = new Map();
   const canonical = new Set();
@@ -67,6 +67,7 @@ export function checkReferences(root, files) {
       targets.set(url, file);
       if (url.endsWith("/") && url !== "/") targets.set(url.slice(0, -1), file);
     }
+    if (!scan(file)) continue;
     if (!/\.(html|css|svg)$/.test(file) && !["sitemap.xml", "ensaios/feed.xml"].includes(file)) continue;
     const text = fs.readFileSync(path.join(root, file), "utf8");
     const add = (kind, value) => {
