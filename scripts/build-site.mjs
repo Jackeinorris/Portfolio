@@ -82,7 +82,23 @@ const TOP_LEVEL_PAGES = [
 ];
 
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
-const write = (file, text) => fs.writeFileSync(path.join(ROOT, file), text, "utf8");
+
+// As páginas manuais são entrada e saída. Reutilize a leitura feita nesta execução.
+const originals = new Map();
+function readPage(file) {
+  const text = read(file);
+  originals.set(file, text);
+  return text;
+}
+
+function currentOutput(file) {
+  try {
+    return originals.get(file) ?? read(file);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return undefined;
+  }
+}
 
 function siteImageExists(relative) {
   const image = path.resolve(ENSAIOS_DIR, relative);
@@ -1092,7 +1108,7 @@ function withLatestEssay(html, latest) {
 }
 
 function upsertCanonical(file, href) {
-  const text = read(file);
+  const text = readPage(file);
   const newline = text.includes("\r\n") ? "\r\n" : "\n";
   const canonical = `<link rel="canonical" href="${escapeAttr(href)}">`;
   let found = false;
@@ -1156,15 +1172,24 @@ for (const file of fs.readdirSync(path.join(ROOT, "projects")).filter((name) => 
 }
 
 if (fs.existsSync(path.join(ROOT, "404.html"))) {
-  outputs.set("404.html", withNavigation(read("404.html"), null));
+  outputs.set("404.html", withNavigation(readPage("404.html"), null));
 }
 
 // O redirecionador legado só recebe a versão do script, sem header ou canonical.
 if (fs.existsSync(path.join(ROOT, "ensaios/post.html"))) {
-  outputs.set("ensaios/post.html", read("ensaios/post.html"));
+  outputs.set("ensaios/post.html", readPage("ensaios/post.html"));
 }
-for (const [file, html] of outputs) {
-  if (file.endsWith(".html")) outputs.set(file, withAssetVersions(file, html));
+
+// Compare o resultado final, inclusive as versões dos recursos. A lista completa
+// continua disponível para distinguir ensaios mantidos de páginas obsoletas.
+const changes = [];
+for (const [file, source] of outputs) {
+  const next = file.endsWith(".html") ? withAssetVersions(file, source) : source;
+  const current = currentOutput(file);
+  if (next === current) continue;
+  // O Git pode entregar as páginas geradas com CRLF no Windows.
+  const text = current?.includes("\r\n") ? next.replace(/\r?\n/g, "\r\n") : next;
+  if (text !== current) changes.push([file, text]);
 }
 
 const obsolete = fs.readdirSync(ENSAIOS_DIR, { withFileTypes: true })
@@ -1173,8 +1198,8 @@ const obsolete = fs.readdirSync(ENSAIOS_DIR, { withFileTypes: true })
   .filter((file) => !outputs.has(file) && isGeneratedEssay(read(file), path.basename(file, ".html")));
 
 covers.write();
-for (const [file, text] of outputs) write(file, text);
+for (const [file, text] of changes) fs.writeFileSync(path.join(ROOT, file), text, "utf8");
 // Only direct, recognized generated essay files are eligible for removal.
 for (const file of obsolete) fs.unlinkSync(path.join(ROOT, file));
 
-console.log(`Built ${published.length} essay pages, feed.xml, sitemap.xml, and robots.txt. Removed ${obsolete.length} obsolete essay pages.`);
+console.log(`Ensaios no site · ${published.length} | Arquivos de texto gravados · ${changes.length} de ${outputs.size} | Páginas obsoletas removidas · ${obsolete.length}`);

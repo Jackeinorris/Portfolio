@@ -118,6 +118,65 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   assert.deepEqual(f.snapshot(), first);
 });
 
+test("keeps unchanged files and timestamps, even on a CRLF checkout, and writes only affected outputs", (t) => {
+  const f = fixture(t);
+  f.write("404.html", page);
+  f.write("about.html", page.replaceAll("\n", "\r\n"));
+  f.build();
+  const article = path.join("ensaios", "first.html");
+  const feed = path.join("ensaios", "feed.xml");
+  for (const file of [article, feed]) f.write(file, f.read(file).replace(/\r?\n/g, "\r\n"));
+
+  // Uma data antiga evita depender da resolução do relógio ou de pausas entre builds.
+  const snapshot = f.snapshot();
+  const files = Object.keys(snapshot);
+  const mtime = file => fs.statSync(path.join(f.root, file)).mtimeMs;
+  const past = new Date("2001-01-01T00:00:00Z");
+  for (const file of files) fs.utimesSync(path.join(f.root, file), past, past);
+  const times = new Map(files.map(file => [file, mtime(file)]));
+  const changed = () => files.filter(file => mtime(file) !== times.get(file)).sort();
+
+  f.write("ensaios/obsolete.html", f.read(article));
+  f.build();
+  assert.equal(f.exists("ensaios/obsolete.html"), false);
+  assert.deepEqual(f.snapshot(), snapshot);
+  assert.deepEqual(changed(), []);
+
+  // Mesmo tamanho e tempo de leitura. Somente o ensaio e o RSS contêm o parágrafo.
+  f.write("ensaios/posts/first.md", "## Example\n\nEssay text.");
+  f.build();
+  assert.deepEqual(changed(), [article, feed].sort());
+  for (const file of [article, feed]) {
+    assert.match(f.read(file), /Essay text\./);
+    assert.doesNotMatch(f.read(file), /(?<!\r)\n/);
+  }
+});
+
+test("recreates missing outputs and repairs stale content of the same size", (t) => {
+  const f = fixture(t);
+  f.build();
+  const snapshot = f.snapshot();
+  fs.unlinkSync(path.join(f.root, "robots.txt"));
+  fs.unlinkSync(path.join(f.root, "ensaios/first.html"));
+  f.write("ensaios/second.html", f.read("ensaios/second.html").replace("Essay body.", "Stale body."));
+  assert.match(f.read("ensaios/second.html"), /Stale body/);
+  f.build();
+  assert.deepEqual(f.snapshot(), snapshot);
+});
+
+test("a failed output read stops the build before pending edits and removals", (t) => {
+  const f = fixture(t);
+  f.build();
+  f.write("ensaios/posts/first.md", "Updated essay.");
+  f.save([f.posts[0]]);
+  const robots = path.join(f.root, "robots.txt");
+  fs.unlinkSync(robots);
+  fs.mkdirSync(robots);
+  const before = f.snapshot();
+  f.build(false, /EISDIR|EPERM|EACCES/);
+  assert.deepEqual(f.snapshot(), before);
+});
+
 for (const slug of ["about", "filmes", "aprendi-vivendo", "vr-zen-garden", "coelho-vermelho", "ana-maria-braga", "breach-the-abyss"]) {
   test(`versions the ${slug} stylesheet and script independently`, (t) => {
     const f = fixture(t);

@@ -3,7 +3,10 @@
 Execute `npm run build` depois de editar os metadados ou o Markdown dos ensaios.
 Execute `npm test` para verificar o gerador, o pacote, os links internos, o Worker e os bloqueios de publicação.
 Os testes não alteram as páginas do portfólio e não exigem novas dependências.
-O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do build: rodar o build sem mudar conteúdo não altera nenhum arquivo. O `npm run deploy` depende disso para recusar publicação de um build que não foi commitado.
+
+O gerador valida os textos e prepara as páginas a cada execução. Depois de atualizar as versões de CSS e JavaScript, compara o conteúdo final com o disco e grava apenas os arquivos novos ou diferentes. Arquivos iguais conservam a data de modificação. A data `lastBuildDate` do RSS acompanha o ensaio mais recente. As capas têm verificação própria.
+
+Se você rodar `npm run build` duas vezes seguidas, a segunda execução deve indicar zero arquivos de texto gravados e zero páginas removidas. Uma edição no corpo de um ensaio pode afetar também o RSS e a lista, por exemplo se mudar o tempo de leitura. Ao retirar um ensaio, confira a remoção do HTML gerado. O comando `npm run check:site` também grava o manifesto de verificação em `output/`, fora do site.
 
 ## Como conferir o pacote
 
