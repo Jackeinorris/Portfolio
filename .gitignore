@@ -48,6 +48,14 @@ AGENTS.md
 # Wrangler local state and deploy temp files (never commit).
 .wrangler/
 
+# Local environment files. Keep sanitized example templates versionable.
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+
 # Local session scratch and generated deliverables (never commit).
 tmp/
 output/

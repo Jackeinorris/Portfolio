@@ -1,4 +1,19 @@
-# Build e validação editorial
+# Build, validação e publicação
+
+Para começar, use Git e Node 24 e execute `npm ci` na raiz do repositório. A versão compilada do Museu já está em `mapa/`. Só a [importação de uma nova edição](#atualizar-o-museu) precisa do código do Atlas.
+
+## Fluxo de publicação
+
+1. Valide as mudanças com `npm test`, `npm run check:site` e `npm run check:browser`. Os [testes de navegador](#testes-de-navegador) precisam de um navegador Chromium e são independentes do comando de publicação.
+2. Confira as páginas afetadas com `npm run preview`. Revise `git status --short`, `git diff` e `git diff --check`. Inclua as fontes e as saídas geradas na revisão. Confira os arquivos preparados com `git diff --cached`.
+3. Após aprovação, envie o commit revisado à `master`. Acompanhe as verificações do [GitHub Actions](../.github/workflows/navegacao.yml). O fluxo valida as mudanças sem publicá-las.
+4. Com a `master` limpa e sincronizada com `origin/master`, use `npm run deploy -- --check` para conferir o pacote sem enviá-lo. Se houver diferenças, revise os arquivos ou commits indicados antes de prosseguir.
+5. **Publique somente com `npm run deploy`.** O [script](../scripts/deploy.mjs) refaz as verificações, monta o [pacote do commit](#o-que-entra-no-pacote) e confere o Git de novo antes do envio. Nunca execute o Wrangler diretamente para publicar nem configure a raiz como pasta de ativos.
+6. Confira o commit e a confirmação de envio no terminal. Abra as páginas afetadas em [produção](https://jvdiasfilms.com.br/). Se o Worker ou os vídeos mudaram, teste também a reprodução e o salto para outro trecho do vídeo. A atualização do R2 é separada.
+
+O Worker `portfolio` atende `jvdiasfilms.com.br` e `www.jvdiasfilms.com.br`. O [wrangler.jsonc](../wrangler.jsonc) aponta para `./dist` dentro de uma pasta temporária. O manifesto em `output/publicacao/` também é produzido pelo modo de verificação. Ele identifica o pacote preparado e, sozinho, não confirma que o site foi atualizado.
+
+## Geração dos ensaios
 
 Execute `npm run build` depois de editar os metadados ou o Markdown dos ensaios.
 Execute `npm test` para verificar o gerador, o pacote, os links internos, o Worker e os bloqueios de publicação.
@@ -23,7 +38,9 @@ Se você rodar `npm run build` duas vezes seguidas, a segunda execução deve in
 | `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
 | `npm run deploy` | Único comando de publicação. Repete essas verificações e envia o pacote conferido. |
 
-A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Antes de abrir, o Wrangler copia os cinco vídeos para um R2 local descartável. Os arquivos de teste ficam fora de `dist/`. A porta 3000 continua disponível para testar no celular pela mesma rede.
+A prévia da porta 3001 aplica `_headers`, as rotas do Worker e a página 404. Antes de abrir, o Wrangler copia os cinco vídeos para um R2 local descartável. Os arquivos de teste ficam fora de `dist/`.
+
+Para conferir a edição no celular, use a porta 3000 apenas em rede de confiança. O servidor de desenvolvimento lê a pasta de trabalho, inclusive arquivos ignorados pelo Git. Mantenha dados privados e credenciais fora dessa pasta. As regras de `.gitignore` evitam a inclusão acidental de arquivos locais como `.env` e `.dev.vars` em novos commits. Preserve apenas valores fictícios nos modelos `.env.example` e `.dev.vars.example`.
 
 ### Testes de navegador
 
@@ -37,7 +54,7 @@ O teste dos vídeos simula as respostas de Vimeo e YouTube em 360 e 1280 px. Ver
 
 Para testar o YouTube neste computador, abra a [home](http://localhost:3001/) e [Versão Brasileira](http://localhost:3001/projects/versao-brasileira) por `localhost`. No Brave e no Edge, o documentário tocou nesse endereço e em produção. Em `127.0.0.1:3001`, o YouTube indicou que o vídeo estava indisponível mesmo com o conteúdo idêntico.
 
-O [fluxo de navegação](../.github/workflows/navegacao.yml) usa o Chrome do ambiente Ubuntu do GitHub Actions. Roda em envios à `master` e à branch de validação `codex/testes-navegacao` e em pull requests para `master`. Também verifica se a geração deixou arquivos alterados ou novos. Tem permissão de leitura, dispensa credenciais da Cloudflare e não publica. Os testes de navegador ficam separados de `npm test` para manter o deploy independente do navegador local.
+O [fluxo de navegação](../.github/workflows/navegacao.yml) usa o Chrome do ambiente Ubuntu do GitHub Actions. Roda em envios à `master` e à branch de validação `codex/testes-navegacao`, em pull requests para `master` e por acionamento manual. Também verifica se a geração deixou arquivos alterados ou novos. Tem permissão de leitura, dispensa credenciais da Cloudflare e não publica. Os testes de navegador ficam separados de `npm test` para manter o deploy independente do navegador local.
 
 ### Atualizar o Museu
 
@@ -150,12 +167,12 @@ Execute `npm run build` ao alterar o componente para atualizar as versões dos a
 - Coloque cada figura em sua própria linha, por exemplo `![Descrição](../assets/images/optimized/cena.jpg "Legenda")`. Use caminhos sem espaços. Se a figura for inválida, a mensagem indica o arquivo e a linha.
 - Cada chave em `montages` precisa corresponder ao nome de uma figura no Markdown. Confira a extensão, as dimensões e as descrições dos quadros antes de publicar.
 - Imagens de capa devem apontar para arquivos existentes do site, com caminho relativo à pasta `ensaios`. O vídeo opcional deve usar uma URL de vídeo do Vimeo.
-- Rascunhos podem ter conteúdo editorial incompleto; precisam de slug válido e único e `draft: true`.
+- Rascunhos podem ter conteúdo editorial incompleto. Precisam de slug válido e único e `draft: true`.
 - Remover uma entrada do JSON, trocar seu slug ou marcar como rascunho remove o HTML antigo gerado no próximo build bem-sucedido. O Markdown original é preservado.
 - A limpeza reconhece o comentário de geração nos novos HTML e a estrutura dos ensaios antigos. Preserva `ensaios/index.html`, o redirecionador `ensaios/post.html` e HTML avulso sem identificação de ensaio gerado.
 
 ## Comportamento em caso de erro
 
-O gerador valida os dados, lê os Markdown e prepara todas as páginas, feeds e canonical antes de gravar as saídas. Erros de conteúdo ou de template deixam os arquivos do último build intactos. Isso não é uma transação de sistema de arquivos: falhas de disco ou interrupções durante a gravação ainda podem exigir executar o build novamente.
+O gerador valida os dados, lê os arquivos Markdown e prepara as páginas, o feed e os endereços canônicos antes de gravar as saídas. Erros de conteúdo ou de template deixam os arquivos do último build intactos. Em caso de falha de disco ou interrupção durante a gravação, confira as saídas e execute o build novamente.
 
 Os canonical das páginas autoradas são atualizados conforme o endereço configurado, inseridos quando ausentes e deduplicados. Essa atualização não reescreve outros metadados autorados manualmente, como Open Graph e JSON-LD.
