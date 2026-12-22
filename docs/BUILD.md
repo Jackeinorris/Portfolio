@@ -90,7 +90,11 @@ A prévia reflete a edição em disco, incluindo novos arquivos públicos ainda 
 
 ## Navegação do portfólio
 
-Edite a barra em `renderHeader`, em `scripts/build-site.mjs`. O comando `npm run build` atualiza o bloco `<header class="site-header">` das páginas do portfólio, inclusive a página 404, e gera a mesma barra nos ensaios. A página do mapa mantém a navegação própria em tela cheia.
+Edite a barra em `renderHeader` e o rodapé em `renderFooter`, em `scripts/build-site.mjs`. O comando `npm run build` atualiza os blocos `<header class="site-header">` e `<footer class="site-footer">` das páginas do portfólio, inclusive a página 404, e gera os mesmos blocos nos ensaios. O mapa mantém a navegação própria em tela cheia.
+
+Em `scripts/contact.mjs`, `scenes` associa cada projeto à imagem do contato. Use o nome do par JPEG e WebP em `assets/images/optimized/`, sem extensão. A home reúne três planos. As páginas sem cena própria recebem um rodapé compacto, sem imagem. Ajuste o enquadramento em `css/contato.css` e rode `npm run build`. Confira o recorte no celular e no computador.
+
+Todos os links de contato apontam para `#contact` na página atual. Confira a chegada pelo teclado, o retorno pelo histórico, o destino `mailto:` e a seleção manual caso o navegador negue a cópia. O endereço e o LinkedIn continuam disponíveis sem JavaScript.
 
 Rode o build também depois de editar os arquivos em `css/` ou `js/`, a rubrica ou o PDF do currículo. O gerador calcula a versão pelo conteúdo, inclusive no Teleprompter e no redirecionador de ensaios. Os nomes com hash de `mapa/assets/` continuam sob controle do Vite.
 

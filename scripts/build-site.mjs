@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { essayCovers, validateShareCrop } from "./essay-covers.mjs";
+import { renderContact } from "./contact.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = "https://jvdiasfilms.com.br";
@@ -58,8 +59,10 @@ const CSS_HREF = "../css/styles.css";
 // Na troca de documentos, o navegador pode consultar a adesão à transição
 // antes de processar a folha externa. Mantenha a condição de styles.css.
 const NAV_TRANSITION = "<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>";
+const CONTACT_STYLE = '<link rel="stylesheet" href="/css/contato.css">';
 const ESSAY_STYLES = `${NAV_TRANSITION}
-  <link rel="stylesheet" href="${CSS_HREF}">`;
+  <link rel="stylesheet" href="${CSS_HREF}">
+  ${CONTACT_STYLE}`;
 const NAV_SCRIPT = "/js/navigation.js";
 const RUBRICA = "/assets/images/optimized/rubrica.svg";
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -524,8 +527,7 @@ function renderHeader(section, current = "page") {
   const essays = link("essays", "/ensaios/", "Ensaios");
   const teleprompter = link("teleprompter", "/teleprompter/", "Teleprompter");
   const about = link("about", "/about", "Sobre");
-  const localContact = home || section === "about";
-  const contact = link("contact", localContact ? "#contact" : "/#contact", "Contato " + arrow("M5 19 19 5M5 5h14v14"));
+  const contact = link("contact", "#contact", "Contato");
   const museum = '<a href="/mapa/">Museu da Ilusão</a>';
   const museumShort = '<a href="/mapa/" aria-label="Museu da Ilusão">Museu</a>';
   const signature = `<a class="nav-signature" href="${home ? "#top" : "/"}" aria-label="J. V. Dias, início"><svg viewBox="105 33 1130 320" aria-hidden="true" focusable="false"><use href="${RUBRICA}#rubrica"/></svg></a>`;
@@ -555,25 +557,45 @@ ${group(essays, teleprompter, museumShort, about)}
       </div>
     </nav>
     <script defer src="${NAV_SCRIPT}"></script>
+    <script defer src="/js/contato.js"></script>
   </header>`;
 }
 
-// Compartilha o cabeçalho e antecipa a transição sem alterar as quebras do checkout.
-function withNavigation(html, section, current) {
+// Cabeçalho e rodapé são comuns. Preserve os demais headers e footers, como os do artigo.
+function withNavigation(file, html, section, current) {
   const newline = html.includes("\r\n") ? "\r\n" : "\n";
+  if (html.includes('<footer class="site-footer">') && !html.includes('href="/css/contato.css')) {
+    html = html.replace(/[ \t]*(?:\r?\n)?<\/head>/, `${newline}  ${CONTACT_STYLE}${newline}</head>`);
+  }
   if ((section === "projects" || section === "about") && !html.includes("@view-transition")) {
     html = html.replace(/^([ \t]*)(?=<link rel="stylesheet")/m, (_, indent) =>
       indent + NAV_TRANSITION + newline + indent);
   }
-  return html.replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
-    () => renderHeader(section, current).replaceAll("\n", newline));
+  return html
+    .replace(/^[ \t]*<header class="site-header">[\s\S]*?<\/header>/m,
+      () => renderHeader(section, current).replaceAll("\n", newline))
+    .replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/m,
+      () => renderFooter(file).replaceAll("\n", newline));
 }
 
-function renderFooter() {
+function contactPicture(name) {
+  // Os caminhos também precisam funcionar na página 404, em qualquer profundidade.
+  return pictureMarkup(`../assets/images/optimized/${name}.jpg`, "", 'loading="lazy" decoding="async"')
+    .replaceAll('"../assets/', '"/assets/');
+}
+
+function renderFooter(file) {
+  // Nestes dois filmes a rubrica e o projeto seguinte ficam junto dos créditos.
+  const previous = {
+    "projects/maquina-de-guerra.html": ["breach-the-abyss", "Breach the Abyss"],
+    "projects/versao-brasileira.html": ["maquina-de-guerra", "Máquina de Guerra"],
+  }[file];
   return `  <footer class="site-footer">
-    <div class="footer-inner">
-      <span class="footer-name">J. V. Dias</span>
-      <nav class="footer-nav" aria-label="Rodapé">
+${renderContact(file, contactPicture)}
+    <div class="footer-inner">${previous ? "" : '\n      <span class="footer-name">J. V. Dias</span>'}
+      <nav class="footer-nav" aria-label="Rodapé">${previous ? `
+        <a href="/projects/${previous[0]}" rel="prev" aria-label="${previous[1]}, projeto anterior">${previous[1]}</a>
+        <span class="footer-sep">·</span>` : ""}
         <a href="/#works">Projetos</a>
         <span class="footer-sep">·</span>
         <a href="/ensaios/">Ensaios</a>
@@ -582,15 +604,10 @@ function renderFooter() {
         <span class="footer-sep">·</span>
         <a href="/mapa/">Museu da Ilusão</a>
         <span class="footer-sep">·</span>
-        <a href="/">Início</a>
+        <a href="${file === "index.html" ? "#conteudo" : "/"}">Início</a>
         <span class="footer-sep">·</span>
         <a href="/about">Sobre</a>
       </nav>
-      <div class="footer-links">
-        <a href="mailto:joaodias@jvdias.com">joaodias@jvdias.com</a>
-        <span class="footer-sep">·</span>
-        <a href="https://www.linkedin.com/in/JvDiasM" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
     </div>
   </footer>`;
 }
@@ -767,7 +784,7 @@ ${renderHeader("essays")}
     </dialog>
   </main>
 
-${renderFooter()}
+${renderFooter("ensaios/index.html")}
 
 ${CF_BEACON}
 </body>
@@ -1014,7 +1031,7 @@ ${body}${bibliography}
     ${cover.html || figureIndex ? imageViewer() : ""}
   </main>
 
-${renderFooter()}
+${renderFooter(`ensaios/${post.slug}.html`)}
 
 ${CF_BEACON}
 </body>
@@ -1163,16 +1180,16 @@ for (const page of TOP_LEVEL_PAGES) {
   if (!page.file) continue;
   let html = upsertCanonical(page.file, `${SITE_URL}${page.loc}`);
   if (page.section === "home") html = withLatestEssay(html, published[0]);
-  outputs.set(page.file, withNavigation(html, page.section, page.current));
+  outputs.set(page.file, withNavigation(page.file, html, page.section, page.current));
 }
 
 for (const file of fs.readdirSync(path.join(ROOT, "projects")).filter((name) => name.endsWith(".html"))) {
   const html = upsertCanonical(`projects/${file}`, `${SITE_URL}/projects/${file.replace(/\.html$/, "")}`);
-  outputs.set(`projects/${file}`, withNavigation(html, "projects", "true"));
+  outputs.set(`projects/${file}`, withNavigation(`projects/${file}`, html, "projects", "true"));
 }
 
 if (fs.existsSync(path.join(ROOT, "404.html"))) {
-  outputs.set("404.html", withNavigation(readPage("404.html"), null));
+  outputs.set("404.html", withNavigation("404.html", readPage("404.html"), null));
 }
 
 // O redirecionador legado só recebe a versão do script, sem header ou canonical.

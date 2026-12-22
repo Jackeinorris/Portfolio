@@ -47,21 +47,49 @@ async function enterAbout(page, activate, expectMotion) {
 }
 
 async function checkContact(page, activate) {
-  const email = page.locator('#contact .contact-email[href^="mailto:"]');
-  await email.waitFor();
+  const area = page.locator("#contact");
+  await area.waitFor();
+  // Verifique a chegada antes que click() ou tap() role a página até o botão.
   await page.waitForFunction(() => {
-    const link = document.querySelector("#contact .contact-email");
-    const { x, y, width, height } = link.getBoundingClientRect();
-    return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    const area = document.getElementById("contact");
+    return ['a[href^="mailto:"]', "[data-copy-email]"].every(target => {
+      const action = area.querySelector(target);
+      const { x, y, width, height } = action.getBoundingClientRect();
+      return action.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    });
   });
-  const address = (await email.textContent()).trim();
-  assert.equal(await email.getAttribute("href"), "mailto:" + address);
-  await activate(page.locator("#contact [data-copy-email]"));
+  const address = (await area.locator(".contact-email").textContent()).trim();
+  assert.equal(await area.locator('a[href^="mailto:"]').getAttribute("href"), "mailto:" + address);
+  await activate(area.locator("[data-copy-email]"));
   await expectAction(page, { copy: address });
+}
+
+async function checkHeaderContact(page, activate, touch) {
+  const trigger = page.locator('.site-header.nav-ready a[href="#contact"]:visible');
+  await trigger.waitFor();
+  await page.evaluate(() => window.scrollTo({ top: innerHeight, behavior: "instant" }));
+  const url = page.url();
+  assert.ok(await page.evaluate(() => scrollY > 0), "O atalho deve funcionar no meio do projeto.");
+  // Clique no ponto visível da barra fixa sem o ajuste automático de rolagem do Playwright.
+  const { x, y, width, height } = await trigger.boundingBox();
+  if (touch) await page.touchscreen.tap(x + width / 2, y + height / 2);
+  else await page.mouse.click(x + width / 2, y + height / 2);
+  await page.waitForURL(url + "#contact");
+  await checkContact(page, activate);
+  await page.goBack();
+  await page.waitForURL(url);
 }
 
 async function portfolio(page, activate, touch) {
   await page.goto("/");
+  await activate(page.locator('.hero-action[href="#contact"]'));
+  await page.waitForURL("/#contact");
+  await checkContact(page, activate);
+  const photos = page.locator("#contact .montage img");
+  assert.equal(await photos.count(), 3);
+  await photos.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  console.log("Contato pela abertura e montagem da home • OK");
+
   const project = "/projects/maquina-de-guerra";
   await activate(page.locator(`.work-link[href="${project}"]`));
   await page.waitForURL(project);
@@ -70,9 +98,8 @@ async function portfolio(page, activate, touch) {
   await page.waitForURL("/projects/versao-brasileira");
   await activate(page.locator('a[rel="prev"]'));
   await page.waitForURL(project);
-  await headerLink(page, activate, "/#contact");
-  await checkContact(page, activate);
-  console.log("Projetos, compartilhamento e contato pela home • OK");
+  await checkHeaderContact(page, activate, touch);
+  console.log("Projetos, compartilhamento, contato pelo cabeçalho e retorno ao projeto • OK");
 
   await enterAbout(page, activate, false);
   const [download] = await Promise.all([
@@ -140,6 +167,19 @@ async function essays(page, activate, touch) {
     parseFloat(getComputedStyle(document.querySelector("#texto p")).fontSize) > initial, before);
   await figures(page, activate, touch);
   await checkShare(page, activate, touch);
+  // O ajuste de fonte muda a posição de Contato na barra compacta do ensaio.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  const contact = page.locator('.site-header:not(.nav-folded) a[href="#contact"]:visible');
+  if (touch) await contact.tap();
+  else await contact.press("Enter");
+  await page.waitForURL("/ensaios/" + entry.slug + "#contact");
+  await page.locator("#contact:focus").waitFor();
+  if (!touch) {
+    await page.keyboard.press("Tab");
+    await page.locator('#contact a[href^="mailto:"]:focus').waitFor();
+  }
+  await page.goBack();
+  await page.waitForURL("/ensaios/" + entry.slug);
   await page.goBack();
   await page.waitForURL("/ensaios/");
   assert.equal(await filter.inputValue(), "ilustrado");

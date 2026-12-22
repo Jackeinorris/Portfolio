@@ -49,21 +49,6 @@ if (plate && "IntersectionObserver" in window) {
   motion.addEventListener?.("change", watch);
 }
 
-const copyEmail = document.querySelector("[data-copy-email]");
-if (copyEmail && navigator.clipboard?.writeText) {
-  const email = document.querySelector(".contact-email").textContent.trim();
-  const status = document.querySelector(".copy-status");
-  copyEmail.hidden = false;
-  copyEmail.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      status.textContent = "E-mail copiado.";
-    } catch {
-      status.textContent = "Selecione o endereço acima para copiá-lo.";
-    }
-  });
-}
-
 // As imagens continuam disponíveis em pares se os controles não carregarem.
 const gradeViewer = document.querySelector(".grade-viewer");
 if (gradeViewer) {

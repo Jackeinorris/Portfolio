@@ -40,7 +40,7 @@ function fixture(t) {
   };
   const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
   const exists = (file) => fs.existsSync(path.join(root, file));
-  for (const name of ["build-site.mjs", "essay-covers.mjs", "optimized-pair.mjs"]) {
+  for (const name of ["build-site.mjs", "contact.mjs", "essay-covers.mjs", "optimized-pair.mjs"]) {
     write(`scripts/${name}`, fs.readFileSync(new URL(name, import.meta.url)));
   }
   const mark = "assets/images/optimized/rubrica.svg";
@@ -79,18 +79,21 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
   const pages = {
     "index.html": null,
     "about.html": "/about",
-    "projects/example.html": "/#works",
+    "projects/maquina-de-guerra.html": "/#works",
     "teleprompter/index.html": "/teleprompter/",
     "teleprompter/privacy.html": "/teleprompter/",
     "404.html": null,
   };
   const template = page.replace("Fixture</body>", [
     "", '  <header class="site-header">Antiga</header>',
-    '  <main><header class="other">Manter</header></main>', "</body>",
+    '  <main><header class="other">Manter</header></main>',
+    '  <footer class="site-footer">Rodapé</footer>', "</body>",
   ].join("\r\n"));
   for (const file of Object.keys(pages)) f.write(file, file === "index.html" ? withSlot(template) : template);
   f.write("assets/images/optimized/rubrica.svg", "<svg/>");
   f.write("js/navigation.js", "// navigation");
+  f.write("js/contato.js", "// contact");
+  f.write("css/contato.css", "#contact {}");
   f.build();
   for (const [file, active] of Object.entries({
     ...pages, "ensaios/index.html": "/ensaios/", "ensaios/first.html": "/ensaios/",
@@ -101,8 +104,16 @@ test("keeps the two navigation layouts in sync across authored pages and essays"
     assert.equal(html.match(/src="\/js\/navigation\.js\?v=[\da-f]{10}"/g)?.length, 1, file);
     assert.equal(header.match(/rubrica\.svg\?v=[\da-f]{10}#rubrica/g)?.length, 2, file);
     const home = file === "index.html";
+    assert.equal(html.match(/\bid="contact"/g)?.length, 1, file);
+    assert.doesNotMatch(html, /\bid="cartao"/, file);
+    const contact = html.match(/<section id="contact"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(contact, file);
+    assert.equal(contact.match(/<img\b/g)?.length ?? 0, home ? 3 : file.startsWith("projects/") ? 1 : 0, file);
+    assert.equal(html.match(/\bdata-copy-email\b/g)?.length, 1, file);
+    assert.equal(html.match(/href="\/css\/contato\.css\?v=[\da-f]{10}"/g)?.length, 1, file);
+    assert.equal(html.match(/src="\/js\/contato\.js\?v=[\da-f]{10}"/g)?.length, 1, file);
     const destinations = [home ? "#top" : "/", home ? "#works" : "/#works", "/ensaios/",
-      "/teleprompter/", "/mapa/", "/about", home || file === "about.html" ? "#contact" : "/#contact"];
+      "/teleprompter/", "/mapa/", "/about", "#contact"];
     const layouts = header.split(/<div class="nav-(?:wide|compact)">/).slice(1);
     assert.equal(layouts.length, 2);
     for (const layout of layouts) {

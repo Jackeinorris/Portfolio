@@ -327,7 +327,6 @@ h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); }
 }
 
 .end { padding: 2.3rem 0; }
-.footer-inner { padding-bottom: 3rem; }
 
 /* O player só é carregado quando o visitante pede para assistir. */
 body:has(#screen[open]) { overflow: hidden; }

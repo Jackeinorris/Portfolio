@@ -1,0 +1,328 @@
+/* O link da barra e os atalhos no corpo apontam para o mesmo rodapé. */
+html:has(#contact:target) { scroll-behavior: auto; }
+.site-footer {
+  --paper: #f0ebe2;
+  --brass: #f2d2a8;
+  --quiet: #e1d9d0;
+  --book: "Cormorant Garamond", Georgia, serif;
+  --ui: "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--contact-offset, 0px));
+  min-height: calc(100dvh - var(--contact-offset, 0px));
+  background: #080808;
+}
+.site-footer .footer-inner {
+  width: 100%;
+  max-width: none;
+  padding: clamp(1.5rem, 4svh, 3.6rem) 5%;
+  border-top: 1px solid rgb(234 230 223 / .08);
+}
+#contact {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center start;
+  flex: 1 0 auto;
+  width: 100%;
+  padding: clamp(4.5rem, 9svh, 8rem) 7%;
+  background: #090908;
+  color: var(--paper);
+  scroll-margin-top: var(--contact-offset, var(--nav-offset, 0px));
+}
+#contact:focus { outline: none; }
+.contact-content {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  font: 400 1rem/1.45 var(--ui);
+  container: contact / inline-size;
+}
+.contact-content svg { flex: none; display: block; }
+.contact-content [hidden] { display: none; }
+#contact-title {
+  font: 500 clamp(3.6rem, 7.4vw, 6rem)/1 var(--book);
+  letter-spacing: -.037em;
+}
+.contact-email {
+  margin-top: 1.05rem;
+  font: 500 clamp(2rem, 4.2vw, 3.8rem)/1.15 var(--book);
+  letter-spacing: -.022em;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.contact-email span { color: var(--brass); }
+.contact-actions {
+  width: min(100%, 23rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.3vw, 1rem);
+  margin-top: clamp(1.55rem, 3vw, 2.6rem);
+}
+.contact-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .56rem;
+  min-width: 0;
+  min-height: 3.15rem;
+  padding: .65rem .3rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--brass);
+  color: #1d150b;
+  cursor: pointer;
+  text-align: center;
+  font: 500 .95rem/1.36 var(--ui);
+  transition: background-color .16s, color .16s;
+}
+.contact-actions:has(button[hidden]) a { grid-column: 1/-1; }
+.contact-actions > :is(:hover, :focus-visible) { background: #fff1df; }
+.contact-actions > :active { filter: brightness(.9); }
+.contact-content :is(a, button):focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+.contact-actions .contact-tick, .contact-actions .copied .contact-copy { display: none; }
+.contact-actions .copied .contact-tick { display: block; }
+.contact-status { font-size: .88rem; color: var(--quiet); }
+.contact-status:not(:empty) { margin-top: .8rem; }
+.contact-actions:has(.copied) + .contact-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.contact-details, .contact-place, .contact-network { display: flex; align-items: center; }
+.contact-details { flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.contact-place, .contact-network {
+  min-height: 44px;
+  gap: .35rem;
+  color: var(--quiet);
+  font-size: .925rem;
+  line-height: 1.4;
+}
+.contact-place svg { width: 1.13em; height: 1.13em; }
+.contact-network { font-weight: 500; color: var(--paper); }
+.contact-network svg { width: 1.08em; height: 1.08em; transition: transform .18s; }
+.contact-network:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .3em; }
+.contact-network:is(:hover, :focus-visible) svg { transform: translate(2px,-2px); }
+.contact-place + .contact-network::before {
+  content: "";
+  height: 1.05em;
+  width: 1px;
+  background: rgb(242 210 168 / .52);
+  margin-right: .65rem;
+}
+@container contact (width < 23rem) {
+  .contact-actions > * { font-size: .875rem; gap: .44rem; }
+  .contact-actions svg { width: 1.2rem; height: 1.2rem; }
+}
+@container contact (width < 19rem) {
+  .contact-actions > * { font-size: .825rem; gap: .25rem; }
+  .contact-actions svg { width: 1.08rem; height: 1.08rem; }
+  .contact-details { gap: .6rem; }
+  .contact-place + .contact-network::before { margin-right: .25rem; }
+}
+@container contact (width < 17.1rem) {
+  .contact-actions { grid-template-columns: 1fr; }
+  .contact-details { gap: 0; flex-direction: column; align-items: flex-start; }
+  .contact-place + .contact-network::before { display: none; }
+}
+
+/* Imagens decorativas. Os textos e controles ficam sobre a área escura. */
+.contact-still, .contact-still::after, .contact-still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.contact-still { z-index: -1; overflow: hidden; pointer-events: none; }
+.contact-still img { object-fit: cover; object-position: var(--focal, 50% 50%); left: auto; width: 74%; }
+.contact-still::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #090908 31%, rgb(9 9 8 / .79) 41%, rgb(9 9 8 / .04) 65%, rgb(9 9 8 / .03)),
+    linear-gradient(0deg, #080808, rgb(8 8 8 / .2) 22%, transparent 44%, rgb(8 8 8 / .06) 74%, #080808);
+}
+/* Reserve a parte da entrevista acima das legendas da cópia do filme. */
+[data-scene="versao-documentario-thumb"] img {
+  --focal: 52% 0%;
+  transform: scale(1.22);
+  transform-origin: 62% top;
+  mask-image: linear-gradient(0deg, transparent 25%, black 44%);
+}
+[data-scene="coelho-vermelho"] { --focal: 63% 36%; }
+[data-scene="breach-montreal"] { --focal: 50% 10%; }
+[data-scene="frutap-luz"] { --focal: 55% 43%; }
+[data-scene="friboi-equipe"] { --focal: 52% 36%; }
+/* O fotograma ocupa a faixa de 490 a 790 px no cartaz de 450 × 864. */
+[data-scene="aprendi-vivendo-ep3"] { container-type: size; }
+[data-scene="aprendi-vivendo-ep3"] img {
+  --focal: 50% 87%;
+  width: min(74%, 155cqh);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  inset: 0 0 0 auto;
+  margin-block: auto;
+  mask-image: linear-gradient(0deg, transparent, black 30% 90%, transparent),
+              linear-gradient(90deg, transparent, black 26%);
+  mask-composite: intersect;
+}
+[data-scene="zen-thumb"] img {
+  height: 136%;
+  width: auto;
+  max-width: none;
+  top: -15%;
+  left: 72%;
+  right: auto;
+  transform: translateX(-25%);
+  mask-image: linear-gradient(90deg, transparent, black 16% 32%, transparent 38%),
+              linear-gradient(0deg, transparent 22%, black 47%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 54rem) and ((height > 29rem) or (aspect-ratio < 3/2)) {
+  #contact {
+    align-items: end;
+    padding: clamp(9rem, 32svh, 23rem) 6% 2.45rem;
+  }
+  /* Com os botões empilhados, a foto não deve crescer junto com o texto. */
+  .contact-still { max-height: max(129vw, 60svh); }
+  .contact-still img { inset: 0; width: 100%; height: 73%; object-position: var(--focal, center 42%); }
+  [data-scene="frutap-luz"] { --focal: 22% center; }
+  [data-scene="aprendi-vivendo-ep3"] img {
+    width: min(105%, 118cqh);
+    height: auto;
+    max-width: none;
+    margin: 0 auto;
+    mask-image: linear-gradient(0deg, transparent, black 28% 88%, transparent);
+  }
+  [data-scene="zen-thumb"] img { top: -8%; left: 50%; width: auto; height: 88%; }
+  .contact-still::after {
+    background: linear-gradient(0deg, #090908 27%, rgb(9 9 8 / .88) 42%, rgb(9 9 8 / .13) 73%, rgb(9 9 8 / .2) 94%, rgb(9 9 8 / .45));
+  }
+  #contact-title { font-size: min(29cqi, clamp(3rem, 10vw, 4.8rem)); }
+  #contact .contact-email { margin-top: .4rem; font-size: clamp(1.7rem, 8.1vw, 3.2rem); }
+  #contact .contact-actions { margin-top: 1.4rem; }
+  #contact .contact-details { margin-top: .6rem; align-items: flex-start; }
+}
+@media (max-width: 54rem) and (max-height: 40rem) {
+  #contact { padding-block: 8rem 1.25rem; }
+  .contact-still::after { background: linear-gradient(0deg, #090908 29%, rgb(9 9 8 / .77) 56%, rgb(9 9 8 / .09) 85%); }
+}
+@media (max-height: 29rem) and (min-aspect-ratio: 3/2) {
+  #contact { padding: 1.5rem 6%; align-items: center; }
+  .contact-still::after { background: linear-gradient(90deg, #090908 31%, rgb(9 9 8 / .78) 48%, rgb(9 9 8 / .12) 80%); }
+  #contact .contact-email { font-size: clamp(1.8rem, 4.4vw, 2.75rem); }
+  #contact-title { font-size: 2.45rem; }
+  #contact .contact-actions { margin-top: 1rem; }
+}
+
+/* Montagem da home. Os três planos compartilham uma única transição. */
+.montage {
+  position: absolute;
+  inset: 0 0 0 clamp(35%, 23rem, 45%);
+  max-height: 39vw;
+  margin-block: auto;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(0deg, transparent, black 22%, black 79%, transparent);
+}
+.montage[data-loading] { opacity: 0; }
+.montage picture, .montage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.montage img { object-fit: cover; }
+.montage picture:first-child {
+  width: 42%;
+  left: 2%;
+  height: 88%;
+  top: 6%;
+  --shade: linear-gradient(0deg, transparent, black 19%, black 79%, transparent);
+  mask-image: linear-gradient(90deg, transparent 9%, black 52%, black 72%, transparent), var(--shade);
+  mask-composite: intersect;
+}
+.montage picture:first-child img { object-position: 50% 50%; }
+.montage picture:nth-child(2) {
+  width: 48%;
+  left: 28%;
+  z-index: 1;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 76%, transparent);
+}
+.montage picture:nth-child(2) img { object-position: 52% 50%; }
+.montage picture:last-child {
+  width: 37%;
+  left: 64%;
+  opacity: .83;
+  mask-image: linear-gradient(90deg, transparent, black 34%, black 85%, rgba(0, 0, 0, .78));
+}
+.montage picture:last-child img { object-position: 31% center; }
+.montage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(98deg, #090908 0%, transparent 32% 69%, rgba(13, 6, 4, .22)), linear-gradient(0deg, rgba(9, 9, 8, .62), transparent 47%);
+}
+@media (max-width: 54rem) and ((height > 29rem) or (aspect-ratio < 3/2)) {
+  #contact:has(.montage) {
+    grid-template-rows: minmax(min(23svh, 52vw), 1fr) auto;
+    padding: 0 0 min(2.45rem, 5svh);
+  }
+  .montage + .contact-content { width: 88%; justify-self: center; }
+  .montage {
+    --fade: min(13vw, 3.75rem);
+    position: relative; inset: auto; width: 100%; max-height: 70vw;
+    height: calc(100% + var(--fade)); top: var(--fade); margin: 0;
+    mask-image: linear-gradient(0deg, transparent, black 32%, black 76%, transparent);
+  }
+  .montage picture:first-child { left: -6%; width: 45%; mask-image: linear-gradient(90deg, black 68%, transparent), var(--shade); }
+  .montage picture:first-child img { object-position: 47% 50%; }
+  .montage picture:nth-child(2) { left: 21%; width: 55%; }
+  .montage picture:last-child { left: 62%; width: 44%; }
+  .montage::after { background: linear-gradient(0deg, #090908, transparent 49%), linear-gradient(90deg, rgba(9, 9, 8, .35), transparent 43% 58%, rgba(9, 9, 8, .18)); }
+}
+
+/* Nas páginas sem cena própria, o contato acompanha o fim do texto. */
+.site-footer:has(.contact-plain) { min-height: 0; }
+#contact.contact-plain {
+  container: plain-footer / inline-size;
+  padding: clamp(3rem, 6vw, 6rem) 6%;
+  border-top: 1px solid rgb(234 230 223 / .14);
+  place-items: center;
+}
+.contact-plain .contact-content { max-width: 70rem; }
+.contact-plain #contact-title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+#contact.contact-plain .contact-email { margin-top: .55rem; }
+@container plain-footer (min-width: 42rem) {
+  .contact-plain .contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(23rem, 50%);
+    gap: 2rem;
+    align-items: center;
+  }
+  #contact .contact-email { font-size: clamp(2rem, 4.9cqi, 3.8rem); }
+  #contact .contact-actions { margin-top: 0; }
+  #contact .contact-details { margin-top: .6rem; }
+}
+@container contact (width < 15rem) {
+  .contact-actions > * { font-size: .8rem; padding-inline: 3px; }
+  .contact-actions svg { width: .86rem; }
+}
+@container contact (width < 14rem) {
+  .contact-actions svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .montage { transition: opacity .24s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-content * { transition: none; }
+  .contact-network:is(:hover, :focus-visible) svg { transform: none; }
+}

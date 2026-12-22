@@ -90,6 +90,8 @@
     const pinned = getComputedStyle(header).position === "sticky";
     // Reserve a altura aberta também nos saltos para cima.
     document.documentElement.style.setProperty("--nav-offset", (pinned ? height : 0) + "px");
+    const compactHeight = canFold ? height - secondary.offsetHeight : height;
+    document.documentElement.style.setProperty("--contact-offset", (pinned ? compactHeight : 0) + "px");
     syncTrack();
   }
 

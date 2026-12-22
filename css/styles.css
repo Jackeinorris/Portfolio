@@ -271,7 +271,6 @@ h1, h2, h3,
 .project-watch,
 .not-found-actions a,
 .footer-nav a,
-.footer-links a,
 .teleprompter-text-link {
   display: inline-flex;
   align-items: center;
@@ -320,8 +319,7 @@ main, a, button, input, iframe, #contact {
 .product-strip h2,
 .work-caption h3,
 .trailer-heading h2,
-.hero-trailer em,
-.contact-email {
+.hero-trailer em {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 450;
   letter-spacing: normal;
@@ -408,8 +406,7 @@ main, a, button, input, iframe, #contact {
 
 .hero-actions,
 .profile-links,
-.product-actions,
-.contact-actions {
+.product-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -558,8 +555,7 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 .works,
 .archive,
 .home-profile,
-.product-strip,
-.contact-cta {
+.product-strip {
   width: min(90%, 1320px);
   margin-inline: auto;
   scroll-margin-top: max(5rem, var(--nav-offset, 0px));
@@ -949,8 +945,7 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 
 .archive,
 .home-profile,
-.product-strip,
-.contact-cta {
+.product-strip {
   border-top: 1px solid rgba(234,230,223,.18);
   padding-block: clamp(3rem, 5vw, 5rem);
 }
@@ -1027,38 +1022,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 
 .product-strip h2 {
   margin: .55rem 0 .8rem;
-}
-
-.contact-cta {
-  text-align: center;
-  padding-block: clamp(4rem, 7vw, 7rem) 3rem;
-}
-
-.contact-email {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  min-height: 44px;
-  margin: 1rem 0;
-  font-size: clamp(1.6rem, 8.2vw, 5.65rem);
-  line-height: 1.2;
-}
-
-.contact-email:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .12em;
-  text-decoration-thickness: 1px;
-}
-
-.contact-actions {
-  justify-content: center;
-}
-
-.copy-status {
-  min-height: 1.65em;
-  margin-top: .75rem;
-  color: var(--text-secondary);
 }
 
 @media (max-width: 960px) {
@@ -1215,7 +1178,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   .archive,
   .home-profile,
   .product-strip,
-  .contact-cta,
   .museum {
     scroll-margin-top: var(--nav-offset, 0px);
   }
@@ -1323,11 +1285,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 }
 
 /* --- Site footer --- */
-.site-footer {
-  padding: 4rem 2rem 3.5rem;
-  border-top: 1px solid rgba(234, 230, 223, 0.08);
-}
-
 .footer-inner {
   container: rodape / inline-size;
   max-width: 1400px;
@@ -1335,18 +1292,16 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: .65rem;
 }
 
 .footer-name {
-  font-family: "Libre Baskerville", Baskerville, Georgia, serif;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
+  font: 500 1.35rem/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .01em;
+  opacity: .7;
 }
 
-.footer-nav,
-.footer-links {
+.footer-nav {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -1358,21 +1313,19 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   justify-content: center;
 }
 
-.footer-nav a,
-.footer-links a {
+.footer-nav a {
   font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  opacity: 0.65;
+  color: #b4aea7;
   border-bottom: 1px solid transparent;
   padding: 0 0.25rem;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.footer-nav a:is(:hover, :focus-visible),
-.footer-links a:is(:hover, :focus-visible) {
-  opacity: 1;
+.footer-nav a:is(:hover, :focus-visible) {
+  color: #f2d2a8;
   border-color: rgba(234, 230, 223, 0.4);
 }
 
@@ -2141,11 +2094,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   margin-top: .5rem;
 }
 
-.about-page .contact-cta {
-  width: 100%;
-  margin-top: clamp(3rem, 5.5vw, 5rem);
-}
-
 @media (max-width: 960px) {
   .project-opening:not(.project-opening--vertical),
   .about-hero,
@@ -2662,23 +2610,8 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 @media (max-width: 720px) {
 
   /* --- Footer --- */
-  .site-footer {
-    padding: 3rem 1.25rem 2.5rem;
-  }
-
   .footer-inner {
     max-width: 22rem;
-  }
-
-  .footer-links {
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .footer-links a {
-    justify-content: center;
-    padding: 0 .15rem;
-    text-align: center;
   }
 
   .ensaios-page,

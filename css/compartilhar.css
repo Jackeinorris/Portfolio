@@ -79,8 +79,8 @@ html:has(#compartilhar:target) { scroll-behavior: auto; }
   margin-bottom: calc(var(--air) * .75);
 }
 main > #compartilhar[data-postal] { width: min(90%, 62rem); }
-footer.wrap > #compartilhar[data-postal], .breach > #compartilhar[data-postal] { margin-top: var(--air); }
-footer.wrap > #compartilhar:not([hidden]) + .end { margin-top: 0; }
+.wrap > #compartilhar[data-postal], .breach > #compartilhar[data-postal] { margin-top: var(--air); }
+.wrap > #compartilhar:not([hidden]) + .end { margin-top: 0; }
 #compartilhar:not([hidden]) + .adjacent .project-nav {
   margin-top: 0;
   padding-top: 0;

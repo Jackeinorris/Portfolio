@@ -111,9 +111,10 @@
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="https://jvdiasfilms.com.br/ensaios/feed.xml">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-  <link rel="stylesheet" href="../css/styles.css?v=bfb67b838e">
+  <link rel="stylesheet" href="../css/styles.css?v=dce2484549">
+  <link rel="stylesheet" href="/css/contato.css?v=66a40b91b0">
   <link rel="stylesheet" href="../css/ensaio.css?v=6066151523">
-  <link rel="stylesheet" href="../css/compartilhar.css?v=6d82e2a2f4">
+  <link rel="stylesheet" href="../css/compartilhar.css?v=524a302257">
   <script defer src="../js/ensaio.js?v=041e8ddd48"></script>
   <script defer src="../js/compartilhar.js?v=814a96611e"></script>
 </head>
@@ -133,7 +134,7 @@
         <ul class="nav-links">
           <li><a href="/mapa/">Museu da Ilusão</a></li>
           <li><a href="/about">Sobre</a></li>
-          <li><a href="/#contact">Contato <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+          <li><a href="#contact">Contato</a></li>
         </ul>
         <span class="nav-track" aria-hidden="true"></span>
       </div>
@@ -141,7 +142,7 @@
         <div class="nav-primary">
           <a href="/#works"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7 7-7-7 7-7"/></svg> Projetos</a>
           <a class="nav-signature" href="/" aria-label="J. V. Dias, início"><svg viewBox="105 33 1130 320" aria-hidden="true" focusable="false"><use href="/assets/images/optimized/rubrica.svg?v=c46a88748f#rubrica"/></svg></a>
-          <a href="/#contact">Contato <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a href="#contact">Contato</a>
         </div>
         <ul class="nav-links">
           <li><a href="/ensaios/" aria-current="true">Ensaios</a></li>
@@ -151,7 +152,8 @@
         </ul>
       </div>
     </nav>
-    <script defer src="/js/navigation.js?v=36b9881aaf"></script>
+    <script defer src="/js/navigation.js?v=7fddd428c3"></script>
+    <script defer src="/js/contato.js?v=ffe2add8d5"></script>
   </header>
 
   <main class="reading landscape" id="conteudo">
@@ -234,6 +236,22 @@
   </main>
 
   <footer class="site-footer">
+    <section id="contact" class="contact-plain" tabindex="-1" aria-labelledby="contact-title">
+      <div class="contact-content">
+        <div>
+          <h2 id="contact-title">Contato</h2>
+          <p class="contact-email" dir="ltr">joaodias<wbr><span>@</span>jvdias.com</p>
+        </div>
+        <div>
+          <div class="contact-actions">
+            <a href="mailto:joaodias@jvdias.com"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Escrever e-mail</span></a>
+            <button type="button" data-copy-email hidden><svg class="contact-copy" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12.5" height="13.5" rx="1.5"/><path d="M5 16H3.5A1 1 0 0 1 2.5 15V4A1.5 1.5 0 0 1 4 2.5h10a1 1 0 0 1 1 1V5"/></svg><svg class="contact-tick" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12 5 5L20 6.5"/></svg><span>Copiar e-mail</span></button>
+          </div>
+          <p class="contact-status" role="status" aria-atomic="true"></p>
+          <div class="contact-details"><span class="contact-place"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>São Paulo, SP</span><a class="contact-network" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/JvDiasM">LinkedIn<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18.5 5.5m-12 0h12v12"/></svg></a></div>
+        </div>
+      </div>
+    </section>
     <div class="footer-inner">
       <span class="footer-name">J. V. Dias</span>
       <nav class="footer-nav" aria-label="Rodapé">
@@ -249,11 +267,6 @@
         <span class="footer-sep">·</span>
         <a href="/about">Sobre</a>
       </nav>
-      <div class="footer-links">
-        <a href="mailto:joaodias@jvdias.com">joaodias@jvdias.com</a>
-        <span class="footer-sep">·</span>
-        <a href="https://www.linkedin.com/in/JvDiasM" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
     </div>
   </footer>
 
