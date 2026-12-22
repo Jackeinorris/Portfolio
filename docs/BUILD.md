@@ -28,7 +28,7 @@ Se você rodar `npm run build` duas vezes seguidas, a segunda execução deve in
 | Comando | Uso |
 | --- | --- |
 | `npm run serve` | Prévia rápida da pasta de trabalho na porta 3000, inclusive os estudos em `output/`. |
-| `npm run check:comparator` | Mede o arraste em Máquina de Guerra a 1280 e 1920 px. Testa abertura, galeria, ampliação, troca de cena, teclado e botões. Falha se o desvio chegar a 1 px. |
+| `npm run check:comparator` | Mede o arraste em Máquina de Guerra a 1280 e 1920 px e nos três estudos do Sobre a 1024, 1280 e 1920 px. Testa teclado, porcentagens acessíveis, troca de cena e de técnica, ampliação e botões. Falha se o desvio chegar a 1 px. |
 | `npm run check:openings` | Mede o CLS de Sobre e Friboi em cinco aberturas sem cache a 360 e 1280 px. Inclui Friboi a 960 px. Alterna atrasos de fontes e controles e falha acima de 0,1. |
 | `npm run check:navigation` | Percorre a home, dois projetos, Sobre, contatos, currículo, ensaios e Museu. Usa toque emulado a 360 e 768 px e mouse e teclado a 1280 px. |
 | `npm run check:players` | Verifica os vídeos da home e dos projetos, a pausa do trecho de Coelho Vermelho, as galerias e os cartazes de Aprendi Vivendo. |

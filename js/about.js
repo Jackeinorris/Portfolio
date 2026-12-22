@@ -6,8 +6,9 @@ function enableComparison(panel) {
 
   function update() {
     const value = slider.valueAsNumber;
+    const percent = Math.round(value);
     image.style.setProperty("--split", value + "%");
-    slider.setAttribute("aria-valuetext", `${left} ${value}%, ${right} ${100 - value}%`);
+    slider.setAttribute("aria-valuetext", `${left} ${percent}%, ${right} ${100 - percent}%`);
   }
 
   slider.addEventListener("input", update);

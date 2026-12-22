@@ -283,7 +283,7 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .profile-image input::-webkit-slider-thumb {
@@ -392,6 +392,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* A duração global de movimento reduzido também afeta o arraste. */
+  .profile-layer, .profile-grip { transition-property: none; }
 }
 
 /* Experiência e formação */
