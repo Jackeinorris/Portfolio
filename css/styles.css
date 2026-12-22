@@ -1597,7 +1597,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 .grade-study,
 .light-study,
 .art-study,
-.project-series-strip,
 .project-nav,
 .about-page .about-section {
   margin-top: clamp(3rem, 5.5vw, 5rem);
@@ -1963,97 +1962,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
 
   .grade-dialog :is(.grade-scenes:not([hidden]), figcaption, .grade-note) {
     display: none;
-  }
-}
-
-.project-series-strip {
-  width: 100%;
-  margin-bottom: 3rem;
-}
-
-.poster-strip {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  /* proporcional à largura real de cada cartaz para a fileira ter altura única */
-  grid-template-columns: 483fr 481fr 450fr 480fr 482fr;
-}
-
-.poster-strip picture {
-  display: block;
-  background: #141414;
-}
-
-.poster-controls {
-  display: none;
-}
-
-.poster-strip img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.project-series-strip figcaption {
-  margin-top: 0.9rem;
-  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #eae6df;
-  opacity: 0.65;
-}
-
-@media (max-width: 720px) {
-  .poster-strip {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.5rem;
-  }
-
-  .poster-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
-  .poster-controls button {
-    min-height: 44px;
-    padding: 0.5rem;
-    border: 1px solid #68645e;
-    background: #141414;
-    color: #eae6df;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .poster-controls button:hover {
-    background: #262626;
-  }
-
-  .poster-strip li {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-  }
-
-  .poster-strip picture {
-    width: fit-content;
-    margin: 0 auto;
-  }
-
-  /* altura comum: 80vw de largura no cartaz mais largo (483/864 ≈ 143vw de altura) */
-  .poster-strip img {
-    width: auto;
-    height: min(143vw, 574px);
   }
 }
 

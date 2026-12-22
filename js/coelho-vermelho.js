@@ -2,38 +2,7 @@
   "use strict";
 
   const film = document.getElementById("filme");
-  const watch = document.querySelector("[data-watch]");
-  const player = film.querySelector(".screen");
   const clip = document.querySelector(".photogram video");
-
-  // O link direto continua disponível se o navegador não suportar o diálogo.
-  if (typeof film.showModal === "function") {
-    watch.setAttribute("aria-haspopup", "dialog");
-    watch.addEventListener("click", event => {
-      if (event.altKey || event.metaKey || event.shiftKey || event.ctrlKey) return;
-      event.preventDefault();
-      clip.pause();
-      const frame = document.createElement("iframe");
-      frame.title = "Coelho Vermelho";
-      frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = "https://player.vimeo.com/video/1182281611?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
-      player.replaceChildren(frame);
-      film.showModal();
-    });
-    film.querySelector("[data-close]").addEventListener("click", () => film.close());
-    film.addEventListener("click", event => {
-      if (event.target !== film) return;
-      const box = film.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) film.close();
-    });
-    film.addEventListener("close", () => {
-      player.replaceChildren();
-      watch.focus({ preventScroll: true });
-    });
-  }
 
   // O trecho de 92 quadros começa aos 97,08 segundos do curta.
   const fps = 25;
@@ -46,8 +15,14 @@
   const clipError = document.querySelector(".clip-error");
   const lastFrame = Number(slider.max);
   let tick = 0;
-  let request = 0;
+  let playRequest = 0;
   let loading;
+
+  // Ao abrir o curta, cancele também o início do trecho se ele ainda estiver carregando.
+  film.addEventListener("videoopen", () => {
+    playRequest++;
+    clip.pause();
+  });
 
   function stamp(frame) {
     const seconds = Math.floor(startTime + frame / fps);
@@ -87,7 +62,7 @@
   }
 
   play.addEventListener("click", async () => {
-    const action = ++request;
+    const action = ++playRequest;
     if (!clip.paused) {
       clip.pause();
       return;
@@ -95,7 +70,7 @@
     label.textContent = "Carregando";
     try {
       await loadClip();
-      if (action !== request || film.open || document.hidden) return;
+      if (action !== playRequest || film.open || document.hidden) return;
       if (clip.ended || clip.currentTime >= lastFrame / fps) clip.currentTime = 0;
       await clip.play();
     } catch (error) {
@@ -105,7 +80,7 @@
     }
   });
   slider.addEventListener("input", async () => {
-    const action = ++request;
+    playRequest++;
     cancelAnimationFrame(tick);
     clip.pause();
     const target = slider.valueAsNumber;
@@ -115,7 +90,8 @@
     } catch {
       return;
     }
-    if (action === request) clip.currentTime = target / fps;
+    // A abertura do filme pausa o trecho, mas preserva o último quadro escolhido.
+    if (slider.valueAsNumber === target && clip.paused) clip.currentTime = target / fps;
   });
   clip.addEventListener("loadeddata", () => clip.classList.add("loaded"));
   clip.addEventListener("playing", () => {
@@ -251,7 +227,7 @@
   });
 
   window.addEventListener("pagehide", event => {
-    request++;
+    playRequest++;
     clip.pause();
     if (!event.persisted && clip.src.startsWith("blob:")) URL.revokeObjectURL(clip.src);
     if (!reflected.hidden) changeMirror(false);

@@ -1,33 +1,3 @@
-// Sem suporte a dialog, os links continuam apontando para o filme e o trailer.
-const screenDialog = document.getElementById("screen");
-if (screenDialog?.showModal) {
-  const player = screenDialog.querySelector(".projection");
-  const external = screenDialog.querySelector(".external");
-  for (const link of document.querySelectorAll("[data-stream]")) {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      screenDialog.querySelector("#now").textContent = link.dataset.film;
-      external.href = link.href;
-      external.querySelector("span").textContent = link.hostname === "vimeo.com" ? "Abrir no Vimeo" : "Abrir no YouTube";
-      const frame = document.createElement("iframe");
-      frame.title = link.dataset.film;
-      frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = link.dataset.stream;
-      player.replaceChildren(frame);
-      screenDialog.showModal();
-    });
-  }
-  screenDialog.querySelector("button").addEventListener("click", () => screenDialog.close());
-  screenDialog.addEventListener("click", (event) => {
-    if (event.target === screenDialog) screenDialog.close();
-  });
-  screenDialog.addEventListener("close", () => player.replaceChildren());
-}
-
 // As legendas estáticas dão lugar às instruções quando há controles.
 for (const caption of document.querySelectorAll("figcaption[data-hint]")) {
   caption.textContent = caption.dataset.hint;

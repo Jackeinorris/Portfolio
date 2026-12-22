@@ -144,10 +144,11 @@
   <link rel="icon" type="image/png" href="../assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
-  <link rel="stylesheet" href="../css/styles.css?v=7f480b2993">
+  <link rel="stylesheet" href="../css/styles.css?v=bfb67b838e">
   <link rel="stylesheet" href="../css/filmes.css?v=b134d585b5">
   <link rel="stylesheet" href="../css/vr-zen-garden.css?v=f8146b4712">
-  <script defer src="../js/vr-zen-garden.js?v=90c892122e"></script>
+  <script defer src="../js/vr-zen-garden.js?v=ce9db80b30"></script>
+  <script defer src="../js/videos.js?v=fa64c3a3d2"></script>
   <link rel="stylesheet" href="../css/compartilhar.css?v=6d82e2a2f4">
   <script defer src="../js/compartilhar.js?v=814a96611e"></script>
 </head>
@@ -195,7 +196,7 @@
         <p class="credit"><strong>Lead Artist</strong> <span>Realidade virtual</span> 2024</p>
         <p class="lead">Modelei e texturizei o jardim em 3D. Criei os efeitos visuais que mostram ao jogador como o cenário reage a cada gesto.</p>
         <div class="actions">
-          <a class="watch" data-demo href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank"><span class="disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg></span>Ver demonstração</a>
+          <a class="watch" data-video="video" href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank"><span class="disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg></span>Ver demonstração</a>
           <a class="jump" href="#processo">Meu processo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
@@ -222,7 +223,7 @@
         <p>Liderei a equipe de arte e organizei a produção dos modelos. Cuidei da unidade visual do cenário e conduzi a otimização das peças para realidade virtual.</p>
         <a class="jump" href="/projects/versao-brasileira#trailer-3d">Explorar a sala 3D de Versão Brasileira <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <a class="cover" data-demo href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank" aria-label="Ver demonstração de VR Zen Garden">
+      <a class="cover" data-video="video" href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank" aria-label="Ver demonstração de VR Zen Garden">
         <picture>
           <source srcset="../assets/images/optimized/zen-thumb.webp" type="image/webp">
           <img decoding="async" src="../assets/images/optimized/zen-thumb.jpg" alt="Capa de Zen Garden Simulator com uma figura de chapéu segurando uma flor no jardim." width="1200" height="685">
@@ -250,10 +251,10 @@
 
     <dialog id="video" aria-label="Demonstração de VR Zen Garden">
       <div class="bar">
-        <a class="external" href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank">Abrir no Vimeo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        <button type="button" autofocus>Fechar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+        <a data-external class="external" href="https://vimeo.com/1182458238" rel="noopener noreferrer" target="_blank">Abrir no Vimeo <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" data-close autofocus>Fechar <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
       </div>
-      <div class="screen"></div>
+      <div class="screen" data-player></div>
     </dialog>
 
     <div class="wrap">

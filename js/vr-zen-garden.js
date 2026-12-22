@@ -581,41 +581,6 @@
     document.fonts.ready.then(() => requestAnimationFrame(play));
   }
 
-  // Os links continuam abrindo o Vimeo sem JavaScript.
-  function setupVideo() {
-    const dialog = document.getElementById("video");
-    if (!dialog.showModal) return;
-    const screen = dialog.querySelector(".screen");
-    let opener;
-    for (const link of document.querySelectorAll("a[data-demo]")) {
-      link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-        event.preventDefault();
-        opener = link;
-        const frame = document.createElement("iframe");
-        frame.title = "Demonstração de VR Zen Garden";
-        frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.src = "https://player.vimeo.com/video/1182458238?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
-        screen.replaceChildren(frame);
-        dialog.showModal();
-      });
-    }
-    dialog.querySelector("button").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("close", () => {
-      screen.replaceChildren();
-      opener?.focus({ preventScroll: true });
-    });
-    dialog.addEventListener("click", (event) => {
-      if (event.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientY < r.top || event.clientX > r.right || event.clientY > r.bottom) dialog.close();
-    });
-  }
-
-  setupVideo();
   const canvas = document.querySelector(".island canvas");
   const context = canvas.getContext("2d");
   if (context) {

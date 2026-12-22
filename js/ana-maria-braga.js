@@ -30,42 +30,20 @@
   steps.hidden = false;
   steps.removeAttribute("inert");
 
-  const film = document.getElementById("filme");
   const gallery = document.getElementById("galeria");
-  if (!film.showModal) return;
-
-  function configureDialog(dialog, trigger) {
-    trigger.setAttribute("aria-haspopup", "dialog");
-    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-    dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
-    window.addEventListener("pagehide", () => {
-      if (dialog.open) dialog.close();
-    });
-  }
-
-  // O link direto continua funcionando sem suporte a dialog e em nova aba.
-  const watch = document.querySelector("[data-watch]");
-  const projection = film.querySelector(".projection");
-  configureDialog(film, watch);
-  watch.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const frame = document.createElement("iframe");
-    frame.title = film.getAttribute("aria-label");
-    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = "https://player.vimeo.com/video" + watch.pathname + "?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
-    projection.replaceChildren(frame);
-    film.showModal();
+  if (!gallery.showModal) return;
+  opener.setAttribute("aria-haspopup", "dialog");
+  gallery.querySelector("[data-close]").addEventListener("click", () => gallery.close());
+  gallery.addEventListener("click", event => {
+    if (event.target !== gallery) return;
+    const rect = gallery.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) gallery.close();
   });
-  film.addEventListener("close", () => projection.replaceChildren());
+  gallery.addEventListener("close", () => opener.focus({ preventScroll: true }));
+  window.addEventListener("pagehide", () => {
+    if (gallery.open) gallery.close();
+  });
 
   const photos = [...gallery.querySelectorAll("[data-photo]")];
   const counter = gallery.querySelector("output");
@@ -76,7 +54,6 @@
     counter.textContent = (selected + 1) + " / " + photos.length;
   }
 
-  configureDialog(gallery, opener);
   opener.hidden = false;
   opener.addEventListener("click", () => {
     // A foto da etapa pode mudar ao girar a tela. Confira a composição ao abrir.

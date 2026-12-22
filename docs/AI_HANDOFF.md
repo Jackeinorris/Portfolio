@@ -6,6 +6,12 @@ Em 11 de dezembro de 2026, João definiu como prioridade principal ter um portf�
 
 Os ensaios continuam importantes para apresentar o olhar autoral de João sobre cinema e videogames. A próxima revisão de UX deve priorizar o caminho de quem recebe o portfólio, da home ou de um projeto compartilhado diretamente até o contato.
 
+## Vídeos da home e dos projetos
+
+`js/videos.js` cria os players sob demanda. Nas capas da home, mantenha o ID em `data-vimeo` ou `data-youtube`, o nome em `data-title` e o botão interno. Nos projetos, `data-video` aponta para o ID do diálogo e o endereço público do link determina o vídeo. Para o trailer da home, o link leva aos créditos sem JavaScript e o endereço do Vimeo vem de `data-external`. Cada diálogo tem uma área `data-player` e um link `data-external`. Quando mais de um título usa o mesmo diálogo, defina `data-film` em cada gatilho.
+
+O evento `videoopen` pausa o trecho de estudo de Coelho Vermelho. Preserve os controles das galerias e dos cartazes nos scripts dos projetos. O Museu e os ensaios têm implementações próprias. Confira as mudanças com `npm run check:players` e o [guia de testes](BUILD.md#testes-de-navegador).
+
 ## Filmes e navegação em 17 de dezembro de 2026
 
 João aprovou a abertura com cinco cartazes e o percurso interativo em `/projects/aprendi-vivendo`. A página usa `css/filmes.css`, `css/aprendi-vivendo.css` e `js/aprendi-vivendo.js`. A planta é ilustrativa e mostra como João liberava o caminho da câmera e repunha os objetos. A troca de cartazes é manual. Preserve o título “Eu gosto de gente” na lista do primeiro episódio e a frase “Eu gosto de aprender e gosto de ensinar” na arte. O build atualiza os endereços dos arquivos CSS e JS.

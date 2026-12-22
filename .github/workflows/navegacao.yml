@@ -38,5 +38,6 @@ jobs:
       - name: Verificar navegador do ambiente
         run: '"$CHROME_PATH" --version'
       - run: npm run check:navigation
+      - run: npm run check:players
       - run: npm run check:comparator
       - run: npm run check:openings

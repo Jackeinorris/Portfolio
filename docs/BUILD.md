@@ -13,7 +13,8 @@ O `lastBuildDate` do feed é a data do ensaio mais recente, não o horário do b
 | `npm run check:comparator` | Mede o arraste em Máquina de Guerra a 1280 e 1920 px. Testa abertura, galeria, ampliação, troca de cena, teclado e botões. Falha se o desvio chegar a 1 px. |
 | `npm run check:openings` | Mede o CLS de Sobre e Friboi em cinco aberturas sem cache a 360 e 1280 px. Inclui Friboi a 960 px. Alterna atrasos de fontes e controles e falha acima de 0,1. |
 | `npm run check:navigation` | Percorre a home, dois projetos, Sobre, contatos, currículo, ensaios e Museu. Usa toque emulado a 360 e 768 px e mouse e teclado a 1280 px. |
-| `npm run check:browser` | Executa em sequência navegação, comparador e estabilidade das aberturas. |
+| `npm run check:players` | Verifica os vídeos da home e dos projetos, a pausa do trecho de Coelho Vermelho, as galerias e os cartazes de Aprendi Vivendo. |
+| `npm run check:browser` | Executa em sequência navegação, vídeos, comparador e estabilidade das aberturas. |
 | `npm run check:site` | Gera as páginas, monta o pacote da edição local, confere referências e grava `output/publicacao/local.json`. Dispensa acesso ao GitHub. |
 | `npm run preview` | Faz a mesma validação e abre a cópia isolada em [localhost:3001](http://localhost:3001/) com o Wrangler local. Reinicie o comando para incluir novas alterações. |
 | `npm run deploy -- --check` | Confere o commit em `origin/master`, gera, testa, valida o pacote desse commit e reconfere o Git sem publicar. |
@@ -28,6 +29,10 @@ Em uma cópia limpa, use Node 24, Git e um navegador da família Chromium. Execu
 Cada roteiro usa Playwright Core, abre um servidor local em porta livre e uma sessão sem janela. Fecha ambos mesmo em caso de falha. As páginas usam o servidor de desenvolvimento com a rede externa bloqueada. Navegação e comparador usam movimento reduzido. A entrada do Sobre é testada nas duas preferências de movimento com o CSS atrasado em 140 ms. A medição de estabilidade mantém as animações.
 
 A navegação simula cópia e compartilhamento, confere os dados enviados a essas APIs e compara o PDF baixado com o arquivo do repositório. Verifica a contagem de fichas do Museu, recarrega o link do Taumatrópio e volta ao mapa e à seção de origem. Gestos, leitor de tela e menu de compartilhamento precisam de conferência em aparelho real.
+
+O teste dos vídeos simula as respostas de Vimeo e YouTube em 360 e 1280 px. Verifica o carregamento sob demanda, os endereços, o foco, a troca de filme e o fechamento. Também atrasa o MP4 local de Coelho Vermelho e confere a pausa e a posição do quadro. Use um navegador com suporte ao codec do arquivo. Para conferir áudio, reprodução externa e tela cheia, abra o trailer na home e alterne o documentário e o trailer em Versão Brasileira com a rede disponível.
+
+Para testar o YouTube neste computador, abra a [home](http://localhost:3001/) e [Versão Brasileira](http://localhost:3001/projects/versao-brasileira) por `localhost`. No Brave e no Edge, o documentário tocou nesse endereço e em produção. Em `127.0.0.1:3001`, o YouTube indicou que o vídeo estava indisponível mesmo com o conteúdo idêntico.
 
 O [fluxo de navegação](../.github/workflows/navegacao.yml) usa o Chrome do ambiente Ubuntu do GitHub Actions. Roda em envios à `master` e à branch de validação `codex/testes-navegacao` e em pull requests para `master`. Também verifica se a geração deixou arquivos alterados ou novos. Tem permissão de leitura, dispensa credenciais da Cloudflare e não publica. Os testes de navegador ficam separados de `npm test` para manter o deploy independente do navegador local.
 

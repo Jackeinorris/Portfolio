@@ -153,9 +153,10 @@
   <link rel="icon" type="image/png" href="assets/images/Favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Ensaios — J. V. Dias" href="https://jvdiasfilms.com.br/ensaios/feed.xml">
-  <link rel="stylesheet" href="css/styles.css?v=7f480b2993">
+  <link rel="stylesheet" href="css/styles.css?v=bfb67b838e">
   <!-- Na volta, a primeira pintura já deve incluir o destino da âncora. -->
-  <script defer blocking="render" src="js/main.js?v=35e1c601a0"></script>
+  <script defer blocking="render" src="js/main.js?v=87cdb1d4f4"></script>
+  <script defer src="js/videos.js?v=fa64c3a3d2"></script>
 </head>
 <body class="home" id="top">
 
@@ -213,7 +214,7 @@
         <a class="hero-action hero-action--primary" href="#works">Ver projetos <span aria-hidden="true">↓</span></a>
         <a class="hero-action hero-action--secondary" href="#contact">Entrar em contato</a>
       </div>
-      <a class="hero-trailer" href="/projects/versao-brasileira#trailer-3d" data-trailer>
+      <a class="hero-trailer" href="/projects/versao-brasileira#trailer-3d" data-video="trailer" data-film="Trailer 3D de Versão Brasileira">
         <svg aria-hidden="true" viewBox="0 0 48 48" width="50" height="50">
           <circle cx="24" cy="24" r="23" fill="none" stroke="currentColor"/>
           <path d="M20 16 33 24 20 32Z" fill="currentColor"/>
@@ -223,17 +224,17 @@
     </div>
   </section>
 
-  <dialog class="trailer-dialog" aria-labelledby="trailer-title">
+  <dialog id="trailer" class="trailer-dialog" aria-labelledby="trailer-title">
     <div class="trailer-heading">
       <h2 id="trailer-title">Versão Brasileira</h2>
       <form method="dialog">
         <button type="submit" autofocus>Fechar <span aria-hidden="true">×</span></button>
       </form>
     </div>
-    <div class="trailer-player" data-vimeo="1182320649" data-title="Trailer 3D de Versão Brasileira"></div>
+    <div class="trailer-player" data-player></div>
     <div class="trailer-links">
       <a href="/projects/versao-brasileira#trailer-3d">Ver créditos do trailer</a>
-      <a href="https://vimeo.com/1182320649" target="_blank" rel="noopener noreferrer">Abrir no Vimeo ↗</a>
+      <a data-external href="https://vimeo.com/1182320649" target="_blank" rel="noopener noreferrer">Abrir no Vimeo ↗</a>
     </div>
   </dialog>
 

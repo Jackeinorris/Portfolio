@@ -37,61 +37,36 @@
     chooser.hidden = false;
   }
 
-  const watch = document.querySelector("[data-watch]");
-  const dialog = document.querySelector("#screen");
-  if (!dialog?.showModal) return;
-  for (const modal of document.querySelectorAll("main dialog")) {
-    modal.querySelector("[data-close]").addEventListener("click", () => modal.close());
-    modal.addEventListener("click", event => {
-      if (event.target !== modal) return;
-      const rect = modal.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
-    });
-  }
-
   const viewer = document.querySelector("#ampliar");
-  if (viewer) {
-    const area = viewer.querySelector(".enlargement");
-    const heading = viewer.querySelector("#foto-titulo");
-    let trigger;
-    for (const button of document.querySelectorAll("[data-photo]")) {
-      button.disabled = false;
-      button.setAttribute("aria-label", "Ampliar foto. " + button.dataset.caption);
-      button.setAttribute("aria-haspopup", "dialog");
-      button.addEventListener("click", () => {
-        trigger = button;
-        const image = button.querySelector("img");
-        const full = new Image();
-        full.alt = image.alt;
-        full.src = image.currentSrc || image.src;
-        heading.textContent = button.dataset.caption;
-        area.replaceChildren(full);
-        viewer.showModal();
-      });
-    }
-    viewer.addEventListener("close", () => {
-      area.replaceChildren();
-      trigger?.focus({ preventScroll: true });
+  if (!viewer?.showModal) return;
+  viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+
+  const area = viewer.querySelector(".enlargement");
+  const heading = viewer.querySelector("#foto-titulo");
+  let trigger;
+  for (const button of document.querySelectorAll("[data-photo]")) {
+    button.disabled = false;
+    button.setAttribute("aria-label", "Ampliar foto. " + button.dataset.caption);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => {
+      trigger = button;
+      const image = button.querySelector("img");
+      const full = new Image();
+      full.alt = image.alt;
+      full.src = image.currentSrc || image.src;
+      heading.textContent = button.dataset.caption;
+      area.replaceChildren(full);
+      viewer.showModal();
     });
   }
-
-  // O link do trailer funciona mesmo sem o player incorporado.
-  const projection = dialog.querySelector(".projection");
-  watch.setAttribute("aria-haspopup", "dialog");
-  watch.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const frame = document.createElement("iframe");
-    frame.title = dialog.getAttribute("aria-label");
-    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = "https://player.vimeo.com/video" + watch.pathname + "?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
-    projection.replaceChildren(frame);
-    dialog.showModal();
-  });
-  dialog.addEventListener("close", () => {
-    projection.replaceChildren();
-    watch.focus({ preventScroll: true });
+  viewer.addEventListener("close", () => {
+    area.replaceChildren();
+    trigger?.focus({ preventScroll: true });
   });
 })();
