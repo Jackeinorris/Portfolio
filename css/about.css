@@ -100,6 +100,12 @@
 }
 
 .profile .profile-download:hover { background: #ffead0; }
+
+/* Preserve a abertura. Em telas curtas, revele o botão com espaço para o foco. */
+#curriculo:target {
+  scroll-margin-top: max(var(--nav-offset, 0px) + 1rem, 100svh - 4.5rem);
+}
+
 .profile .profile-link {
   color: var(--ink);
   gap: 0.45em;
@@ -544,6 +550,7 @@
   .profile-still img { object-position: center 9%; }
   .profile-still picture {
     height: clamp(228px, 76vw, 384px);
+    max-height: max(11.5rem, 100svh - 22.5rem);
     mask-image: linear-gradient(#000 53%, transparent 100%);
   }
   .profile-intro {
@@ -612,6 +619,21 @@
     max-width: 13rem;
     margin-top: 1rem;
   }
+}
+
+@container sobre (max-width: 22rem) {
+  .profile .profile-intro h1 { font-size: clamp(2.5rem, 13.25vw, 3rem); }
+  .profile .profile-actions { column-gap: 0.75rem; }
+  .profile .profile-actions .profile-download { padding-inline: 0.5em; gap: 0.4em; }
+}
+
+/* Em paisagem, mantenha título, retrato e download juntos na chegada. */
+@media (max-height: 28rem) and (min-aspect-ratio: 3/2) {
+  .profile-opening { min-height: 0; }
+  .profile-still img { object-position: center top; }
+  .profile-intro { padding-block: 1.5rem; }
+  .profile .profile-intro h1 { font-size: 3rem; }
+  .profile .profile-intro p, .profile .profile-actions { margin-top: 1rem; }
 }
 
 @container sobre (max-width: 19rem) {

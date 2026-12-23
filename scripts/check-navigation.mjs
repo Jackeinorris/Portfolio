@@ -80,6 +80,26 @@ async function checkHeaderContact(page, activate, touch) {
   await page.waitForURL(url);
 }
 
+async function checkResumeLinks(page, activate) {
+  for (const section of ["works", "perfil"]) {
+    await page.goto("/#" + section);
+    const link = page.locator("#" + section).getByRole("link", { name: /experiência e currículo/i });
+    assert.equal(await link.getAttribute("href"), "/about#curriculo");
+    await activate(link);
+    await page.waitForURL("/about#curriculo");
+    await page.locator(".site-header.nav-ready").waitFor();
+    // Verifique antes de clicar. O navegador de teste rolaria até um botão fora da tela.
+    await page.waitForFunction(() => {
+      const button = document.querySelector("#curriculo:target[download]");
+      if (!button) return false;
+      const { x, y, width, height } = button.getBoundingClientRect();
+      return y >= 0 && y + height <= innerHeight &&
+        button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    });
+  }
+  console.log("Atalhos da home e chegada ao botão de baixar currículo no Sobre • OK");
+}
+
 async function portfolio(page, activate, touch) {
   await page.goto("/");
   await activate(page.locator('.hero-action[href="#contact"]'));
@@ -236,6 +256,7 @@ await withBrowserPreview(async newPage => {
           window.aboutTransition = !!viewTransition;
         }, { once: true });
       });
+      await checkResumeLinks(page, activate);
       await portfolio(page, activate, touch);
       await essays(page, activate, touch);
       await museum(page, activate);

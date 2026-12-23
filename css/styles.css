@@ -405,7 +405,6 @@ main, a, button, input, iframe, #contact {
 }
 
 .hero-actions,
-.profile-links,
 .product-actions {
   display: flex;
   flex-wrap: wrap;
@@ -997,9 +996,16 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   margin-block: .8rem 1.5rem;
 }
 
-.home-profile p + p,
-.profile-links {
+.home-profile p + p {
   margin-top: 1rem;
+}
+
+.home-profile .home-link {
+  margin-top: .5rem;
+}
+
+.home-profile [data-latest-essay] {
+  margin-top: 1.25rem;
 }
 
 .home-profile p a {
@@ -1273,7 +1279,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
     font-size: .75rem;
   }
 
-  .profile-links,
   .product-actions {
     gap: .35rem 1.25rem;
   }
@@ -2009,10 +2014,6 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
   margin: .8rem 0 1.5rem;
 }
 
-.about-intro .profile-links {
-  margin-top: 1.65rem;
-}
-
 .about-page p a {
   color: #eae6df;
   text-decoration: underline;
@@ -2648,8 +2649,7 @@ body:has(.trailer-dialog[open], .grade-dialog[open]) {
     margin-top: 1rem;
   }
 
-  .project-actions,
-  .about-intro .profile-links {
+  .project-actions {
     margin-top: 1.2rem;
     gap: .5rem 1.2rem;
   }
