@@ -16,7 +16,7 @@ if (split) {
     split.querySelector(".right-caption").hidden = before > 75;
     split.querySelector(".blade").hidden = before === 0 || before === 100;
   }
-  range.addEventListener("input", updateSplit);
+  bindComparisonRange(range, updateSplit);
   updateSplit();
   split.querySelector(".comparison").hidden = false;
 }

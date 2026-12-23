@@ -49,6 +49,33 @@ if (plate && "IntersectionObserver" in window) {
   motion.addEventListener?.("change", watch);
 }
 
+// O range nativo muda no primeiro toque, antes de distinguir arraste e rolagem.
+// Nos dois comparadores, espere o gesto antes de pintar a nova posição.
+function bindComparisonRange(range, render) {
+  let touch;
+  range.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch" && event.isPrimary) {
+      touch = { id: event.pointerId, value: range.value, x: event.clientX, y: event.clientY };
+    }
+  });
+  range.addEventListener("pointermove", event => {
+    if (touch?.id !== event.pointerId || touch.dragging) return;
+    const dx = Math.abs(event.clientX - touch.x);
+    touch.dragging = dx > 4 && dx > Math.abs(event.clientY - touch.y);
+  });
+  function finish(event) {
+    if (touch?.id !== event.pointerId) return;
+    if (event.type === "pointercancel") range.value = touch.value;
+    touch = null;
+    render();
+  }
+  range.addEventListener("pointercancel", finish);
+  range.addEventListener("pointerup", finish);
+  range.addEventListener("input", () => {
+    if (!touch || touch.dragging) render();
+  });
+}
+
 // As imagens continuam disponíveis em pares se os controles não carregarem.
 const gradeViewer = document.querySelector(".grade-viewer");
 if (gradeViewer) {
@@ -81,7 +108,7 @@ if (gradeViewer) {
     divider.hidden = before === 0 || before === 100;
   }
 
-  slider.addEventListener("input", updateGradeSplit);
+  bindComparisonRange(slider, updateGradeSplit);
   function gradeButton(label, value) {
     const button = document.createElement("button");
     button.type = "button";
@@ -115,24 +142,47 @@ if (gradeViewer) {
   scenes.hidden = false;
   showGradePair(Math.max(0, pairs.findIndex(pair => "#" + pair.id === location.hash)));
 
+  function frameGallery() {
+    gradeViewer.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+
+  // Ao girar, reenquadre só a comparação em uso, sem tirar o leitor de outra seção.
+  const landscape = window.matchMedia("(orientation: landscape)");
+  landscape.addEventListener?.("change", () => {
+    // A barra retrátil e a ancoragem do navegador ainda se ajustam neste quadro.
+    requestAnimationFrame(() => {
+      if (dialog?.open || !gradeViewer.matches(":target, :focus-within")) return;
+      const { top, bottom } = slider.getBoundingClientRect();
+      if (top < innerHeight && bottom > 0) frameGallery();
+    });
+  });
+
   // O mesmo comparador mantém a cena e a posição da linha ao ampliar.
   if (dialog?.showModal) {
+    const slot = document.createElement("div");
     expand.hidden = false;
     expand.addEventListener("click", () => {
       if (dialog.open) {
         dialog.close();
         return;
       }
+      // Preserve o espaço da galeria para o navegador não ancorar a rolagem na seção seguinte.
+      slot.style.height = gradeViewer.getBoundingClientRect().height + "px";
+      slot.style.marginTop = getComputedStyle(gradeViewer).marginTop;
+      gradeViewer.replaceWith(slot);
       dialog.append(gradeViewer);
       expand.textContent = "Fechar";
       expand.removeAttribute("aria-haspopup");
       dialog.showModal();
     });
     dialog.addEventListener("close", () => {
-      dialog.before(gradeViewer);
+      slot.replaceWith(gradeViewer);
       expand.textContent = "Ampliar";
       expand.setAttribute("aria-haspopup", "dialog");
       expand.focus({ preventScroll: true });
+      // Uma rotação com o diálogo aberto pode deixar o ponto de retorno fora da tela.
+      const { top, bottom } = expand.getBoundingClientRect();
+      if (top < 0 || bottom > innerHeight) frameGallery();
     });
   }
 }

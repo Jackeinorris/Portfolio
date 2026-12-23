@@ -2,6 +2,61 @@
 import assert from "node:assert/strict";
 import { withBrowserPreview } from "./browser-preview.mjs";
 
+async function checkGalleryLink(newPage, width, height) {
+  const page = await newPage({
+    viewport: { width, height }, isMobile: true, hasTouch: true, reducedMotion: "reduce",
+  });
+  await page.goto("/#works");
+  const link = page.getByRole("link", { name: "Comparar a cor antes e depois" });
+  await link.tap();
+  await page.waitForURL("/projects/maquina-de-guerra#comparar-cor");
+  await page.locator(".site-header.nav-ready").waitFor();
+  // Medir antes de interagir. O arraste do teste de precisão reposiciona o quadro.
+  await page.waitForFunction(() => {
+    const gallery = document.querySelector(".grade-viewer:target");
+    if (!gallery) return false;
+    return [".grade-expand", '.grade-scenes [aria-pressed="true"]', "input"].every(selector => {
+      const control = gallery.querySelector(selector);
+      const { left, top, right, bottom, width, height } = control.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight &&
+        control.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+  });
+  await page.keyboard.press("Tab");
+  await page.locator(".grade-expand:focus").waitFor();
+  const range = page.locator(".grade-images input");
+  const expand = page.locator(".grade-expand");
+  const frame = await range.boundingBox();
+  await expand.tap();
+  await page.locator(".grade-dialog[open]").waitFor();
+  await expand.tap();
+  await page.locator(".grade-study > .grade-viewer").waitFor();
+  assert.ok(Math.abs((await range.boundingBox()).y - frame.y) < 1, "Fechar deve devolver a cena ao mesmo ponto.");
+
+  // No Chromium, um toque no range pode alterar o valor antes de iniciar a rolagem.
+  const client = await page.context().newCDPSession(page);
+  const touch = (type, touchPoints) => client.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const x = frame.x + frame.width * .25;
+  const y = frame.y + frame.height * .75;
+  const before = await page.evaluate(() => scrollY);
+  await touch("touchStart", [{ x, y }]);
+  await touch("touchMove", [{ x, y: y - 40 }]);
+  await touch("touchMove", [{ x, y: y - 80 }]);
+  await touch("touchEnd", []);
+  await page.waitForFunction(initial => scrollY > initial, before);
+  assert.equal(await range.inputValue(), "50", "Rolar sobre o quadro não deve alterar a divisão.");
+  await client.detach();
+  await page.goBack();
+  await page.waitForURL("/#works");
+  await page.waitForFunction(() => {
+    const link = document.querySelector('.work-secondary-link[href$="#comparar-cor"]');
+    const { left, top, width, height } = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  });
+  await page.close();
+  console.log(`${width} × ${height} • Comparador inteiro, teclado e volta ao cartão • OK`);
+}
+
 async function drag(page, area, label, sides) {
   const input = area.locator("input");
   await input.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -103,6 +158,9 @@ async function checkGallery(page) {
 }
 
 await withBrowserPreview(async newPage => {
+  for (const [width, height] of [[360, 640], [390, 844], [844, 390]]) {
+    await checkGalleryLink(newPage, width, height);
+  }
   const page = await newPage({ reducedMotion: "reduce" });
   const offsets = [];
   await page.setViewportSize({ width: 1024, height: 768 });
